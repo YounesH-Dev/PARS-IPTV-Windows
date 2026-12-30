@@ -218,7 +218,7 @@
                         Click="BtnAdminLogin_Click" />
             </StackPanel>
 
-            <TextBlock Text="بخش به‌روزرسانی و مدیریت کاربران فقط برای مدیر سیستم قابل مشاهده است."
+            <TextBlock Text="مدیریت کاربران و آدرس منبع به‌روزرسانی فقط برای مدیر سیستم قابل مشاهده است."
                        Foreground="{DynamicResource TextSecondary}"
                        FontSize="10.5"
                        HorizontalAlignment="Center"

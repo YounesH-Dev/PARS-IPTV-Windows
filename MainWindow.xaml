@@ -363,7 +363,7 @@
                                 FontSize="11"
                                 Click="BtnAdminUsers_Click" />
 
-                        <!-- Admin-Only Update Button -->
+                        <!-- Update Button (source URL hidden from non-admins) -->
                         <Button x:Name="BtnUpdate"
                                 Content="🔄 به‌روزرسانی"
                                 Style="{StaticResource ActionButtonStyle}"

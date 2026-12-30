@@ -45,7 +45,7 @@ public static class UpdateService
             {
                 return new UpdateCheckResult(
                     true, false, currentStr, currentStr, null, ReleasesPageUrl,
-                    "هنوز نسخه انتشار رسمی (Release) در گیت‌هاب ثبت نشده است."
+                    "هنوز نسخه جدیدی منتشر نشده است."
                 );
             }
 
@@ -88,7 +88,7 @@ public static class UpdateService
         {
             return new UpdateCheckResult(
                 false, false, currentStr, currentStr, null, ReleasesPageUrl,
-                $"خطا در بررسی به‌روزرسانی: {ex.Message}"
+                "خطا در بررسی به‌روزرسانی. لطفاً اتصال اینترنت را بررسی کنید."
             );
         }
     }

@@ -147,8 +147,9 @@ public partial class MainWindow : Window
             ? "خوش آمدید، مدیر سیستم"
             : $"خوش آمدید، {_session.DisplayName}";
 
-        // Update dialog & user management are strictly visible ONLY to Admin
-        BtnUpdate.Visibility = _session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+        // Update dialog is available to all users (source URL hidden from non-admins);
+        // User management is strictly visible ONLY to Admin
+        BtnUpdate.Visibility = Visibility.Visible;
         BtnAdminUsers.Visibility = _session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -940,7 +941,7 @@ public partial class MainWindow : Window
         });
         header.Children.Add(new TextBlock
         {
-            Text = "فقط مدیر سیستم به این بخش و بخش به‌روزرسانی دسترسی دارد.",
+            Text = "فقط مدیر سیستم به مدیریت کاربران و مشاهده آدرس منبع به‌روزرسانی دسترسی دارد.",
             Foreground = (Brush)FindResource("TextSecondary"),
             FontSize = 11,
             Margin = new Thickness(0, 3, 0, 0)
@@ -1020,15 +1021,13 @@ public partial class MainWindow : Window
         win.ShowDialog();
     }
 
-    // --- Admin-Only In-App Update ---
+    // --- In-App Update (Available to all users; source site URL visible ONLY to Admin) ---
     private void BtnUpdate_Click(object sender, RoutedEventArgs e)
     {
-        if (!_session.IsAdmin) return;
-
         var curVer = UpdateService.GetCurrentVersion();
         var win = new Window
         {
-            Title = "به‌روزرسانی PARS IPTV (ویژه مدیر)",
+            Title = "به‌روزرسانی PARS IPTV",
             Width = 430,
             SizeToContent = SizeToContent.Height,
             Owner = this,
@@ -1057,7 +1056,7 @@ public partial class MainWindow : Window
 
         var statusTxt = new TextBlock
         {
-            Text = "در حال اتصال به گیت‌هاب و بررسی آخرین نسخه...",
+            Text = "در حال اتصال به سرور و بررسی آخرین نسخه...",
             Foreground = (Brush)FindResource("AccentSky"),
             FontSize = 12.5,
             TextWrapping = TextWrapping.Wrap,
@@ -1085,15 +1084,19 @@ public partial class MainWindow : Window
         };
         panel.Children.Add(btnInstall);
 
-        var btnOpenGitHub = new Button
+        // Update source URL button is strictly visible ONLY to Admin
+        if (_session.IsAdmin)
         {
-            Content = "🌐 باز کردن صفحه انتشار گیت‌هاب",
-            Style = (Style)FindResource("ActionButtonStyle"),
-            Height = 38,
-            Margin = new Thickness(0, 0, 0, 8)
-        };
-        btnOpenGitHub.Click += (_, _) => UpdateService.LaunchUrl(UpdateService.ReleasesPageUrl);
-        panel.Children.Add(btnOpenGitHub);
+            var btnOpenSource = new Button
+            {
+                Content = "🌐 باز کردن صفحه منبع به‌روزرسانی (ویژه مدیر)",
+                Style = (Style)FindResource("ActionButtonStyle"),
+                Height = 38,
+                Margin = new Thickness(0, 0, 0, 8)
+            };
+            btnOpenSource.Click += (_, _) => UpdateService.LaunchUrl(UpdateService.ReleasesPageUrl);
+            panel.Children.Add(btnOpenSource);
+        }
 
         var btnClose = new Button
         {
@@ -1131,7 +1134,7 @@ public partial class MainWindow : Window
                     }
                     catch (Exception ex)
                     {
-                        statusTxt.Text = $"خطا در دانلود: {ex.Message}";
+                        statusTxt.Text = "خطا در دانلود نسخه جدید. لطفاً اتصال اینترنت را بررسی کنید.";
                         btnInstall.IsEnabled = true;
                     }
                 };
