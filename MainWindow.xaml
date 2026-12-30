@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="clr-namespace:ParsIptvWin.Services"
-        Title="PARS IPTV — نسخه ویندوز ۳.۴ (موتور MPV)"
+        Title="PARS IPTV — نسخه ویندوز ۴.۰ (موتور MPV)"
         Icon="Assets/app.ico"
         Width="1260"
         Height="760"
@@ -71,9 +71,10 @@
                     </Border>
                 </Grid>
 
-                <!-- Two Separate Sections Switcher: TV vs Radio -->
+                <!-- Three Separate Sections Switcher: TV | Radio | IRIB -->
                 <Grid Grid.Row="1" Margin="0,0,0,10">
                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
@@ -81,15 +82,15 @@
                     <Button x:Name="BtnModeTv"
                             Grid.Column="0"
                             Style="{StaticResource ActionButtonStyle}"
-                            Margin="0,0,4,0"
-                            Padding="10,9"
+                            Margin="0,0,3,0"
+                            Padding="6,8"
                             Click="BtnModeTv_Click">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="📺" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="📺" FontSize="14" Margin="0,0,4,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="TxtModeTvLabel"
                                        Text="تلویزیون (۷۴)"
                                        FontFamily="{StaticResource FontHeading}"
-                                       FontSize="12.5"
+                                       FontSize="11"
                                        FontWeight="Bold"
                                        VerticalAlignment="Center" />
                         </StackPanel>
@@ -98,15 +99,33 @@
                     <Button x:Name="BtnModeRadio"
                             Grid.Column="1"
                             Style="{StaticResource ActionButtonStyle}"
-                            Margin="4,0,0,0"
-                            Padding="10,9"
+                            Margin="2,0,2,0"
+                            Padding="6,8"
                             Click="BtnModeRadio_Click">
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                            <TextBlock Text="📻" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center" />
+                            <TextBlock Text="📻" FontSize="14" Margin="0,0,4,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="TxtModeRadioLabel"
                                        Text="رادیو (۳۵)"
                                        FontFamily="{StaticResource FontHeading}"
-                                       FontSize="12.5"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnModeIrib"
+                            Grid.Column="2"
+                            Style="{StaticResource ActionButtonStyle}"
+                            Margin="3,0,0,0"
+                            Padding="6,8"
+                            ToolTip="تلویزیون IRIB حکومت ملایان"
+                            Click="BtnModeIrib_Click">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="🏛" FontSize="14" Margin="0,0,4,0" VerticalAlignment="Center" />
+                            <TextBlock x:Name="TxtModeIribLabel"
+                                       Text="IRIB (۲۵)"
+                                       FontFamily="{StaticResource FontHeading}"
+                                       FontSize="11"
                                        FontWeight="Bold"
                                        VerticalAlignment="Center" />
                         </StackPanel>
@@ -404,10 +423,16 @@
                 </Grid>
             </Border>
 
-            <!-- Video Surface + Welcome Mode Selector + Radio Now Playing with Beat Visualizer -->
+            <!-- Video Surface + Middle-Side Quick Dock + Welcome Mode Selector + Radio Stage -->
             <Grid Grid.Row="1" Background="#070B14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
                 <!-- MPV Host: kept 1x1 during Welcome/Radio overlays to avoid Win32 airspace overlap while keeping audio & engine active -->
                 <Border x:Name="MpvHostBox"
+                        Grid.Column="0"
                         Width="1"
                         Height="1"
                         HorizontalAlignment="Left"
@@ -416,9 +441,69 @@
                     <svc:MpvPlayerHost x:Name="MpvPlayer" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
                 </Border>
 
+                <!-- Middle-Side Quick Controls Dock (Always visible & never clipped by bottom bar or video airspace) -->
+                <Border x:Name="SidePlayerDock"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        Margin="6,0,8,0"
+                        Padding="6,10"
+                        CornerRadius="16"
+                        Background="{DynamicResource SurfaceCard}"
+                        BorderBrush="{DynamicResource BorderSubtle}"
+                        BorderThickness="1"
+                        Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center">
+                        <Button x:Name="BtnVolUp"
+                                Content="🔊+"
+                                ToolTip="افزایش صدا"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Width="48"
+                                Height="36"
+                                Padding="0"
+                                Margin="0,0,0,4"
+                                Click="BtnVolUp_Click" />
+                        <TextBlock x:Name="TxtVolPercent"
+                                   Text="۱۰۰٪"
+                                   FontFamily="{StaticResource FontHeading}"
+                                   Foreground="{DynamicResource AccentSky}"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,4" />
+                        <Button x:Name="BtnVolDown"
+                                Content="🔉-"
+                                ToolTip="کاهش صدا"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Width="48"
+                                Height="36"
+                                Padding="0"
+                                Margin="0,0,0,8"
+                                Click="BtnVolDown_Click" />
+                        <Button x:Name="BtnStop"
+                                Content="⏹"
+                                ToolTip="توقف کامل پخش"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Foreground="{DynamicResource LiveRed}"
+                                Width="48"
+                                Height="36"
+                                Padding="0"
+                                Margin="0,0,0,8"
+                                Click="BtnStop_Click" />
+                        <Button x:Name="BtnShareChannel"
+                                Content="🔗"
+                                ToolTip="اشتراک‌گذاری لینک اختصاصی شبکه در برنامه"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Width="48"
+                                Height="36"
+                                Padding="0"
+                                Margin="0"
+                                Click="BtnShareChannel_Click" />
+                    </StackPanel>
+                </Border>
+
                 <!-- Welcome Home Selector (TV vs Radio big icon cards) -->
-                <Grid x:Name="WelcomeOverlay" Background="{DynamicResource BgDark}" Visibility="Visible">
-                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="620" Margin="24">
+                <Grid x:Name="WelcomeOverlay" Grid.ColumnSpan="2" Background="{DynamicResource BgDark}" Visibility="Visible">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="860" Margin="20">
                         <Image Source="Assets/app_logo.png" Width="64" Height="64" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
                         <TextBlock x:Name="TxtWelcomeGreeting"
                                    Text="خوش آمدید به PARS IPTV"
@@ -437,33 +522,35 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="18" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="14" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
 
                             <!-- TV Section Card -->
                             <Button Grid.Column="0"
                                     Style="{StaticResource ActionButtonStyle}"
-                                    Padding="24,22"
-                                    MinWidth="240"
+                                    Padding="18,20"
+                                    MinWidth="210"
                                     Click="BtnWelcomeTv_Click">
                                 <StackPanel HorizontalAlignment="Center">
-                                    <TextBlock Text="📺" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10" />
+                                    <TextBlock Text="📺" FontSize="44" HorizontalAlignment="Center" Margin="0,0,0,8" />
                                     <TextBlock Text="تلویزیون زنده"
                                                FontFamily="{StaticResource FontHeading}"
                                                Foreground="{DynamicResource TextPrimary}"
-                                               FontSize="18"
+                                               FontSize="16.5"
                                                FontWeight="Bold"
                                                HorizontalAlignment="Center" />
                                     <TextBlock x:Name="TxtWelcomeTvSub"
                                                Text="۷۴ شبکه در ۶ دسته موضوعی"
                                                Foreground="{DynamicResource AccentSky}"
-                                               FontSize="12"
+                                               FontSize="11.5"
                                                HorizontalAlignment="Center"
-                                               Margin="0,6,0,0" />
-                                    <TextBlock Text="خبری • فیلم و سریال • موسیقی • پرشیانا"
+                                               Margin="0,5,0,0" />
+                                    <TextBlock Text="خبری • فیلم • موسیقی • پرشیانا"
                                                Foreground="{DynamicResource TextSecondary}"
-                                               FontSize="10.5"
+                                               FontSize="10"
                                                HorizontalAlignment="Center"
                                                Margin="0,4,0,0" />
                                 </StackPanel>
@@ -472,26 +559,56 @@
                             <!-- Radio Section Card -->
                             <Button Grid.Column="2"
                                     Style="{StaticResource ActionButtonStyle}"
-                                    Padding="24,22"
-                                    MinWidth="240"
+                                    Padding="18,20"
+                                    MinWidth="210"
                                     Click="BtnWelcomeRadio_Click">
                                 <StackPanel HorizontalAlignment="Center">
-                                    <TextBlock Text="📻" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10" />
+                                    <TextBlock Text="📻" FontSize="44" HorizontalAlignment="Center" Margin="0,0,0,8" />
                                     <TextBlock Text="رادیو فارسی"
                                                FontFamily="{StaticResource FontHeading}"
                                                Foreground="{DynamicResource TextPrimary}"
-                                               FontSize="18"
+                                               FontSize="16.5"
                                                FontWeight="Bold"
                                                HorizontalAlignment="Center" />
                                     <TextBlock x:Name="TxtWelcomeRadioSub"
                                                Text="۳۵ ایستگاه در ۵ دسته موضوعی"
                                                Foreground="{DynamicResource AccentSky}"
-                                               FontSize="12"
+                                               FontSize="11.5"
                                                HorizontalAlignment="Center"
-                                               Margin="0,6,0,0" />
-                                    <TextBlock Text="خبری • گفتگو • موسیقی شاد • نوستالژی • قصه"
+                                               Margin="0,5,0,0" />
+                                    <TextBlock Text="خبری • گفتگو • پاپ • نوستالژی"
                                                Foreground="{DynamicResource TextSecondary}"
-                                               FontSize="10.5"
+                                               FontSize="10"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,4,0,0" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- IRIB Section Card -->
+                            <Button Grid.Column="4"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Padding="18,20"
+                                    MinWidth="210"
+                                    Click="BtnWelcomeIrib_Click">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="🏛" FontSize="44" HorizontalAlignment="Center" Margin="0,0,0,8" />
+                                    <TextBlock Text="تلویزیون IRIB حکومت ملایان"
+                                               FontFamily="{StaticResource FontHeading}"
+                                               Foreground="{DynamicResource TextPrimary}"
+                                               FontSize="15"
+                                               FontWeight="Bold"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap"
+                                               HorizontalAlignment="Center" />
+                                    <TextBlock x:Name="TxtWelcomeIribSub"
+                                               Text="۲۵ شبکه در ۵ دسته موضوعی"
+                                               Foreground="{DynamicResource AccentSky}"
+                                               FontSize="11.5"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,5,0,0" />
+                                    <TextBlock Text="سراسری • خبر • ورزش • فیلم • کودک"
+                                               Foreground="{DynamicResource TextSecondary}"
+                                               FontSize="10"
                                                HorizontalAlignment="Center"
                                                Margin="0,4,0,0" />
                                 </StackPanel>
@@ -501,7 +618,7 @@
                 </Grid>
 
                 <!-- Radio Now-Playing Visual Stage with Animated Beat Visualizer -->
-                <Grid x:Name="RadioNowPlayingOverlay" Background="{DynamicResource BgDark}" Visibility="Collapsed">
+                <Grid x:Name="RadioNowPlayingOverlay" Grid.Column="0" Background="{DynamicResource BgDark}" Visibility="Collapsed">
                     <Border VerticalAlignment="Center"
                             HorizontalAlignment="Center"
                             Background="{DynamicResource SurfaceCard}"

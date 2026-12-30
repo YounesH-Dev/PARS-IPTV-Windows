@@ -20,6 +20,7 @@ public static class M3uParser
         string? pendingExtInf = null;
         var tvIndex = 1;
         var radioIndex = 1;
+        var iribIndex = 1;
 
         foreach (var raw in lines)
         {
@@ -47,8 +48,9 @@ public static class M3uParser
                 var mediaType = attrs.GetValueOrDefault("media-type", "");
                 var isRadio = mediaType.Equals("radio", StringComparison.OrdinalIgnoreCase)
                     || group.Equals("رادیو", StringComparison.OrdinalIgnoreCase);
+                var isIrib = !isRadio && mediaType.Equals("irib", StringComparison.OrdinalIgnoreCase);
 
-                var currentNum = isRadio ? radioIndex++ : tvIndex++;
+                var currentNum = isRadio ? radioIndex++ : (isIrib ? iribIndex++ : tvIndex++);
 
                 var name = !string.IsNullOrEmpty(titleAfterComma)
                     ? titleAfterComma
@@ -65,6 +67,7 @@ public static class M3uParser
                     LogoUrl = attrs.GetValueOrDefault("tvg-logo", ""),
                     Group = group,
                     IsRadio = isRadio,
+                    IsIrib = isIrib,
                     StreamUrl = line
                 });
                 pendingExtInf = null;

@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Media;
+using Microsoft.Win32;
 using ParsIptvWin.Services;
 
 namespace ParsIptvWin;
@@ -9,6 +10,9 @@ public partial class App : Application
     private void Application_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        RegisterCustomUriProtocol();
+
+        string? deepLink = e.Args.FirstOrDefault(a => a.StartsWith("parsiptv://", StringComparison.OrdinalIgnoreCase));
 
         var saved = SettingsService.Load();
         ApplyThemeResources(saved.IsLightTheme);
@@ -25,10 +29,33 @@ public partial class App : Application
             session = login.AuthenticatedSession;
         }
 
-        var mainWin = new MainWindow(session);
+        var mainWin = new MainWindow(session, deepLink);
         MainWindow = mainWin;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWin.Show();
+    }
+
+    private static void RegisterCustomUriProtocol()
+    {
+        try
+        {
+            var exePath = Environment.ProcessPath;
+            if (string.IsNullOrWhiteSpace(exePath)) return;
+
+            using var key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\parsiptv");
+            key.SetValue("", "URL:PARS IPTV Protocol");
+            key.SetValue("URL Protocol", "");
+
+            using var iconKey = key.CreateSubKey("DefaultIcon");
+            iconKey.SetValue("", $""{exePath}",0");
+
+            using var cmdKey = key.CreateSubKey(@"shell\open\command");
+            cmdKey.SetValue("", $""{exePath}" "%1"");
+        }
+        catch
+        {
+            // Ignore registry permission errors
+        }
     }
 
     public static void ApplyThemeResources(bool isLight)

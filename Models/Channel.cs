@@ -13,9 +13,11 @@ public class Channel : INotifyPropertyChanged
     public string LogoUrl { get; set; } = "";
     public string Group { get; set; } = "سایر";
     public bool IsRadio { get; set; }
+    public bool IsIrib { get; set; }
     public string StreamUrl { get; set; } = "";
 
-    public string MediaKindLabel => IsRadio ? "رادیو" : "تلویزیون";
+    public string MediaSection => IsRadio ? "radio" : (IsIrib ? "irib" : "tv");
+    public string MediaKindLabel => IsRadio ? "رادیو" : (IsIrib ? "IRIB حکومت ملایان" : "تلویزیون");
 
     public string Initials
     {

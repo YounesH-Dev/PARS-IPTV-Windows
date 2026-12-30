@@ -217,3 +217,56 @@ https://streams.radio.co/s44c31f45b/listen
 https://audio.radiogheseh.com/gheseh
 #EXTINF:-1 tvg-id="RadioShemroon.ir" tvg-name="رادیو شمیرون (Radio Shemroon)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو شمیرون (Radio Shemroon)
 https://stream.zenolive.com/845mwpfnhvduv
+# =====================================================================
+# بخش تلویزیون IRIB حکومت ملایان (۲۵ شبکه با لینک مستقیم بدون توکن)
+# =====================================================================
+#EXTINF:-1 tvg-id="IRIB1.ir" tvg-name="شبکه یک سیما" tvg-logo="https://i.imgur.com/rad9Guw.png" media-type="irib" group-title="سراسری",شبکه یک سیما
+https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIB2.ir" tvg-name="شبکه دو سیما" tvg-logo="https://i.imgur.com/FKiTd3O.png" media-type="irib" group-title="سراسری",شبکه دو سیما
+https://ncdn.telewebion.ir/tv2/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIB3.ir" tvg-name="شبکه سه سیما" tvg-logo="https://i.imgur.com/6cIaH0c.png" media-type="irib" group-title="سراسری",شبکه سه سیما
+https://ncdn.telewebion.ir/tv3/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIB4.ir" tvg-name="شبکه چهار سیما" tvg-logo="https://i.imgur.com/fsdz81l.png" media-type="irib" group-title="سراسری",شبکه چهار سیما
+https://ncdn.telewebion.ir/tv4/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIB5.ir" tvg-name="شبکه تهران (پنج)" tvg-logo="https://i.imgur.com/VdOFcN4.png" media-type="irib" group-title="سراسری",شبکه تهران (پنج)
+https://ncdn.telewebion.ir/tehran/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBUHD.ir" tvg-name="شبکه فراتر (UHD)" tvg-logo="https://i.imgur.com/qZ98jaa.png" media-type="irib" group-title="سراسری",شبکه فراتر (UHD)
+https://ncdn.telewebion.ir/faratar/live/playlist.m3u8
+#EXTINF:-1 tvg-id="iFilmPersian.ir" tvg-name="آی‌فیلم فارسی" tvg-logo="https://i.imgur.com/4Z9L1AW.png" media-type="irib" group-title="فیلم، سریال و سرگرمی",آی‌فیلم فارسی
+https://live.presstv.co.uk/hls/ifilmfa.m3u8
+#EXTINF:-1 tvg-id="NamayeshTV.ir" tvg-name="شبکه نمایش" tvg-logo="https://i.imgur.com/Nq0pCGr.png" media-type="irib" group-title="فیلم، سریال و سرگرمی",شبکه نمایش
+https://ncdn.telewebion.ir/namayesh/live/playlist.m3u8
+#EXTINF:-1 tvg-id="Tamasha.ir" tvg-name="شبکه تماشا" tvg-logo="https://i.imgur.com/YffSCWH.png" media-type="irib" group-title="فیلم، سریال و سرگرمی",شبکه تماشا
+https://ncdn.telewebion.ir/hdtest/live/playlist.m3u8
+#EXTINF:-1 tvg-id="Nasim.ir" tvg-name="شبکه نسیم" tvg-logo="https://i.imgur.com/EqjQN83.png" media-type="irib" group-title="فیلم، سریال و سرگرمی",شبکه نسیم
+https://ncdn.telewebion.ir/nasim/live/playlist.m3u8
+#EXTINF:-1 tvg-id="iFilm2.ir" tvg-name="آی‌فیلم ۲" tvg-logo="https://i.imgur.com/WZrGsFb.png" media-type="irib" group-title="فیلم، سریال و سرگرمی",آی‌فیلم ۲
+https://live.presstv.co.uk/hls/ifilm2.m3u8
+#EXTINF:-1 tvg-id="IRINN.ir" tvg-name="شبکه خبر (IRINN)" tvg-logo="https://i.imgur.com/7HL4joq.png" media-type="irib" group-title="خبری و برون‌مرزی",شبکه خبر (IRINN)
+http://185.9.2.18/chid_926/index.m3u8
+#EXTINF:-1 tvg-id="OfoghTV.ir" tvg-name="شبکه افق" tvg-logo="https://i.imgur.com/fhqeYGb.png" media-type="irib" group-title="خبری و برون‌مرزی",شبکه افق
+https://ncdn.telewebion.ir/ofogh/live/playlist.m3u8
+#EXTINF:-1 tvg-id="PressTV.ir" tvg-name="پرس تی‌وی (Press TV)" tvg-logo="https://i.imgur.com/X3YP2Gg.png" media-type="irib" group-title="خبری و برون‌مرزی",پرس تی‌وی (Press TV)
+https://live.presstv.co.uk/hls/presstv.m3u8
+#EXTINF:-1 tvg-id="PressTVFrench.ir" tvg-name="پرس تی‌وی فرانسه" tvg-logo="https://i.imgur.com/X3YP2Gg.png" media-type="irib" group-title="خبری و برون‌مرزی",پرس تی‌وی فرانسه
+https://live4.presstv.ir/live/smil:presstvfr.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="AlalamNewsChannel.ir" tvg-name="شبکه العالم" tvg-logo="https://i.imgur.com/UbD0Ndr.png" media-type="irib" group-title="خبری و برون‌مرزی",شبکه العالم
+https://live2.alalam.ir/alalam.m3u8
+#EXTINF:-1 tvg-id="iFilmArabic.ir" tvg-name="آی‌فیلم عربی" tvg-logo="https://i.imgur.com/D3cXTpJ.png" media-type="irib" group-title="خبری و برون‌مرزی",آی‌فیلم عربی
+https://live.presstv.co.uk/hls/ifilmar.m3u8
+#EXTINF:-1 tvg-id="iFilmEnglish.ir" tvg-name="آی‌فیلم انگلیسی" tvg-logo="https://i.imgur.com/RdC0DQk.png" media-type="irib" group-title="خبری و برون‌مرزی",آی‌فیلم انگلیسی
+https://live.presstv.co.uk/hls/ifilmen.m3u8
+#EXTINF:-1 tvg-id="VarzeshTV.ir" tvg-name="شبکه ورزش" tvg-logo="https://i.imgur.com/tRLSrxa.png" media-type="irib" group-title="ورزش و مستند",شبکه ورزش
+https://ncdn.telewebion.ir/varzesh/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBMostanad.ir" tvg-name="شبکه مستند" tvg-logo="https://i.imgur.com/lRDgugZ.png" media-type="irib" group-title="ورزش و مستند",شبکه مستند
+https://ncdn.telewebion.ir/mostanad/live/playlist.m3u8
+#EXTINF:-1 tvg-id="PooyaTV.ir" tvg-name="شبکه پویا و نهال" tvg-logo="https://i.imgur.com/hjeQUtg.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه پویا و نهال
+https://ncdn.telewebion.ir/pooya/live/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBOmid.ir" tvg-name="شبکه امید" tvg-logo="https://i.imgur.com/s9iUe1l.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه امید
+https://ncdn.telewebion.ir/omid/live/playlist.m3u8
+#EXTINF:-1 tvg-id="AmouzeshTV.ir" tvg-name="شبکه آموزش" tvg-logo="https://i.imgur.com/qox2azH.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه آموزش
+https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8
+#EXTINF:-1 tvg-id="SalamatTV.ir" tvg-name="شبکه سلامت" tvg-logo="https://i.imgur.com/K0YUhne.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه سلامت
+https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
+#EXTINF:-1 tvg-id="QuranTV.ir" tvg-name="شبکه قرآن و معارف" tvg-logo="https://i.imgur.com/nmOKBaK.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه قرآن و معارف
+https://ncdn.telewebion.ir/quran/live/playlist.m3u8

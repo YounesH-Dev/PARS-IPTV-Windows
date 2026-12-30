@@ -26,7 +26,7 @@ jobs:
         run: |
           [xml]$proj = Get-Content "PARS-IPTV.csproj"
           $v = $proj.Project.PropertyGroup.Version | Select-Object -First 1
-          if (-not $v) { $v = "3.4.0" }
+          if (-not $v) { $v = "4.0.0" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "tag=v$v" >> $env:GITHUB_OUTPUT
 

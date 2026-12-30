@@ -239,11 +239,25 @@ public sealed class MpvPlayerHost : HwndHost
         RunCommand("seek", seconds.ToString(), "relative");
     }
 
+    public int CurrentVolume { get; private set; } = 100;
+
+    public int AdjustVolume(int delta)
+    {
+        CurrentVolume = Math.Clamp(CurrentVolume + delta, 0, 200);
+        if (_mpv != IntPtr.Zero)
+        {
+            SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
+            SetProperty("volume", CurrentVolume.ToString());
+        }
+        return CurrentVolume;
+    }
+
     public void SetAudioBoost(int volumePercent, string afFilter)
     {
+        CurrentVolume = Math.Clamp(volumePercent, 0, 200);
         if (_mpv == IntPtr.Zero) return;
-        SetProperty("mute", "no");
-        SetProperty("volume", Math.Clamp(volumePercent, 0, 200).ToString());
+        SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
+        SetProperty("volume", CurrentVolume.ToString());
         SetProperty("af", afFilter ?? "");
     }
 
