@@ -93,7 +93,6 @@ public partial class MainWindow : Window
                 "--live-caching=1500",
                 "--http-reconnect",
                 "--aout=mmdevice,directsound",
-                "--audio-track=0",
                 $"--http-user-agent={HttpHelper.UserAgent}"
             );
             _mediaPlayer = new VlcMediaPlayer(_libVlc);
@@ -289,7 +288,6 @@ public partial class MainWindow : Window
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
         using var media = new Media(_libVlc, new Uri(urlToPlay));
-        media.AddOption(":audio-track=0");
         if (!string.IsNullOrWhiteSpace(audioSlaveUrl))
             media.AddOption($":input-slave={audioSlaveUrl}");
 

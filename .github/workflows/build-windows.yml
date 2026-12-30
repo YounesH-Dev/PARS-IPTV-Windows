@@ -57,7 +57,7 @@ jobs:
             Write-Host "LibVLC not in publish dir; locating VideoLAN.LibVLC.Windows x64 binaries..."
             $candidates = @(
               "bin/Release/net8.0-windows/win-x64/libvlc/win-x64",
-              (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows/3.0.21/build/x64")
+              (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows/3.0.24/build/x64")
             )
             $src = $null
             foreach ($c in $candidates) {
