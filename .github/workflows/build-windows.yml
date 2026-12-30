@@ -1,0 +1,61 @@
+name: Build PARS IPTV Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows 10/11 EXE (x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet packages
+        run: dotnet restore PARS-IPTV.csproj -r win-x64
+
+      - name: Publish self-contained Windows EXE
+        run: >
+          dotnet publish PARS-IPTV.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -o publish/PARS-IPTV
+
+      - name: Verify output files
+        shell: pwsh
+        run: |
+          if (!(Test-Path "publish/PARS-IPTV/PARS-IPTV.exe")) { throw "PARS-IPTV.exe not found!" }
+          if (!(Test-Path "publish/PARS-IPTV/IR_IPTV_final.m3u")) { throw "IR_IPTV_final.m3u not found!" }
+          New-Item -ItemType Directory -Force -Path release_win | Out-Null
+          Compress-Archive -Path "publish/PARS-IPTV/*" -DestinationPath "release_win/PARS-IPTV-Windows-x64.zip" -Force
+
+      - name: Upload PARS IPTV Windows EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PARS-IPTV-Windows-EXE
+          path: release_win/PARS-IPTV-Windows-x64.zip
+          retention-days: 30
+
+      - name: Create GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_win/PARS-IPTV-Windows-x64.zip

@@ -1,0 +1,7 @@
+bin/
+obj/
+publish/
+release_win/
+.vs/
+*.user
+*.suo
