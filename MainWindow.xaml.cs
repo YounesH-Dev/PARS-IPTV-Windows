@@ -641,26 +641,35 @@ public partial class MainWindow : Window
         BtnRecord.Content = "⏹ توقف ضبط";
         BtnRecord.Foreground = (Brush)FindResource("LiveRed");
 
+        var isRadioRec = _currentChannel.IsRadio;
         _recorder.Start(
             _currentChannel.StreamUrl,
             _currentChannel.Name,
+            isRadio: isRadioRec,
             onProgress: (elapsed, bytes) => Dispatcher.Invoke(() =>
             {
                 var mm = (int)elapsed.TotalMinutes;
                 var ss = elapsed.Seconds;
                 var mb = bytes / (1024.0 * 1024.0);
-                TxtRecStatus.Text = $"● ضبط {M3uParser.ToPersianDigits($"{mm:00}:{ss:00}")} ({mb:0.1} MB)";
+                var fmt = isRadioRec ? "MP3 " : "";
+                TxtRecStatus.Text = $"● ضبط {fmt}{M3uParser.ToPersianDigits($"{mm:00}:{ss:00}")} ({mb:0.1} MB)";
             }),
             onFinished: (ok, path, bytes, err) => Dispatcher.Invoke(() =>
             {
                 RecBadge.Visibility = Visibility.Collapsed;
-                BtnRecord.Content = "⏺ ضبط ویدیو";
+                BtnRecord.Content = (_currentChannel?.IsRadio == true) ? "⏺ ضبط MP3" : "⏺ ضبط ویدیو";
                 BtnRecord.Foreground = (Brush)FindResource("TextPrimary");
 
+                var title = isRadioRec ? "ضبط صدای رادیو (MP3)" : "ضبط ویدیو";
                 if (ok)
-                    MessageBox.Show($"ویدیو با موفقیت ذخیره شد:\n{path}\nحجم: {bytes / (1024.0 * 1024.0):0.2} مگابایت", "ضبط ویدیو", MessageBoxButton.OK, MessageBoxImage.Information);
+                {
+                    var kind = isRadioRec ? "فایل صوتی MP3 با موفقیت ذخیره شد" : "ویدیو با موفقیت ذخیره شد";
+                    MessageBox.Show($"{kind}:\n{path}\nحجم: {bytes / (1024.0 * 1024.0):0.2} مگابایت", title, MessageBoxButton.OK, MessageBoxImage.Information);
+                }
                 else
-                    MessageBox.Show($"ضبط انجام نشد: {err ?? "خطای نامشخص"}", "ضبط ویدیو", MessageBoxButton.OK, MessageBoxImage.Warning);
+                {
+                    MessageBox.Show($"ضبط انجام نشد: {err ?? "خطای نامشخص"}", title, MessageBoxButton.OK, MessageBoxImage.Warning);
+                }
             })
         );
     }

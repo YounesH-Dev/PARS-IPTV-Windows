@@ -16,23 +16,26 @@ public class HlsStreamRecorder
     public void Start(
         string streamUrl,
         string channelName,
+        bool isRadio,
         Action<TimeSpan, long> onProgress,
         Action<bool, string, long, string?> onFinished)
     {
         if (IsRecording) return;
 
-        var videosDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyVideos),
-            "PARS-IPTV"
-        );
-        Directory.CreateDirectory(videosDir);
+        var targetBase = isRadio
+            ? Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)
+            : Environment.GetFolderPath(Environment.SpecialFolder.MyVideos);
+        var saveDir = Path.Combine(targetBase, "PARS-IPTV");
+        Directory.CreateDirectory(saveDir);
 
         var safeName = Regex.Replace(channelName, @"[^\p{L}\p{N}_-]+", "_").Trim('_');
         if (safeName.Length > 28) safeName = safeName[..28];
-        if (string.IsNullOrEmpty(safeName)) safeName = "Channel";
+        if (string.IsNullOrEmpty(safeName)) safeName = isRadio ? "Radio" : "Channel";
 
         var stamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
-        OutputPath = Path.Combine(videosDir, $"PARS_IPTV_{safeName}_{stamp}.ts");
+        OutputPath = isRadio
+            ? Path.Combine(saveDir, $"PARS_Radio_{safeName}_{stamp}.mp3")
+            : Path.Combine(saveDir, $"PARS_IPTV_{safeName}_{stamp}.ts");
         BytesWritten = 0;
 
         _cts = new CancellationTokenSource();

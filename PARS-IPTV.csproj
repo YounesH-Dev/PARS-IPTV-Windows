@@ -8,10 +8,10 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>PARS-IPTV</AssemblyName>
     <RootNamespace>ParsIptvWin</RootNamespace>
-    <Version>3.1.0</Version>
+    <Version>3.4.0</Version>
     <Product>PARS IPTV</Product>
-    <Company>PARS IPTV</Company>
-    <Authors>Younes Hantoush</Authors>
+    <Company>Parsi Media Tech</Company>
+    <Authors>Parsi Media Tech</Authors>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
