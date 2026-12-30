@@ -64,7 +64,13 @@ public partial class MainWindow : Window
     {
         try
         {
-            Core.Initialize();
+            var libvlcDir = Path.Combine(AppContext.BaseDirectory, "libvlc", "win-x64");
+            if (File.Exists(Path.Combine(libvlcDir, "libvlc.dll")))
+                Core.Initialize(libvlcDir);
+            else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "libvlc.dll")))
+                Core.Initialize(AppContext.BaseDirectory);
+            else
+                Core.Initialize();
             _libVlc = new LibVLC(
                 "--network-caching=1500",
                 "--http-reconnect",
@@ -186,14 +192,17 @@ public partial class MainWindow : Window
 
     private async Task LoadLogosAsync()
     {
-        foreach (var ch in _allChannels)
+        using var gate = new SemaphoreSlim(8);
+        var tasks = _allChannels.Select(async ch =>
         {
             if (string.IsNullOrWhiteSpace(ch.LogoUrl) || ch.LogoUrl.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
-                continue;
+                return;
 
+            await gate.WaitAsync();
             try
             {
-                var bytes = await HttpHelper.Client.GetByteArrayAsync(ch.LogoUrl);
+                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(6));
+                var bytes = await HttpHelper.Client.GetByteArrayAsync(ch.LogoUrl, cts.Token);
                 await Dispatcher.InvokeAsync(() =>
                 {
                     try
@@ -212,7 +221,12 @@ public partial class MainWindow : Window
                 });
             }
             catch { }
-        }
+            finally
+            {
+                gate.Release();
+            }
+        });
+        await Task.WhenAll(tasks);
     }
 
     private async Task PrefetchEpgAsync()

@@ -39,11 +39,41 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o publish/PARS-IPTV
 
-      - name: Verify output files
+      - name: Ensure LibVLC native runtime is bundled and verify output
         shell: pwsh
         run: |
+          $targetLibVlc = "publish/PARS-IPTV/libvlc/win-x64"
+          if (!(Test-Path "$targetLibVlc/libvlc.dll")) {
+            Write-Host "LibVLC not in publish dir; locating VideoLAN.LibVLC.Windows x64 binaries..."
+            $candidates = @(
+              "bin/Release/net8.0-windows/win-x64/libvlc/win-x64",
+              (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows/3.0.21/build/x64")
+            )
+            $src = $null
+            foreach ($c in $candidates) {
+              if (Test-Path (Join-Path $c "libvlc.dll")) {
+                $src = $c
+                break
+              }
+            }
+            if (-not $src) {
+              $found = Get-ChildItem -Path (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows") -Recurse -Filter "libvlc.dll" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match "x64" } | Select-Object -First 1
+              if ($found) { $src = $found.DirectoryName }
+            }
+            if (-not $src) {
+              throw "Could not locate x64 libvlc.dll in build output or NuGet cache!"
+            }
+            Write-Host "Copying LibVLC x64 runtime from $src to $targetLibVlc"
+            New-Item -ItemType Directory -Force -Path $targetLibVlc | Out-Null
+            Copy-Item -Path (Join-Path $src "*") -Destination $targetLibVlc -Recurse -Force
+          }
+
           if (!(Test-Path "publish/PARS-IPTV/PARS-IPTV.exe")) { throw "PARS-IPTV.exe not found!" }
           if (!(Test-Path "publish/PARS-IPTV/IR_IPTV_final.m3u")) { throw "IR_IPTV_final.m3u not found!" }
+          if (!(Test-Path "$targetLibVlc/libvlc.dll")) { throw "libvlc.dll missing!" }
+          if (!(Test-Path "$targetLibVlc/libvlccore.dll")) { throw "libvlccore.dll missing!" }
+          if (!(Test-Path "$targetLibVlc/plugins")) { throw "LibVLC plugins directory missing!" }
+
           New-Item -ItemType Directory -Force -Path release_win | Out-Null
           Compress-Archive -Path "publish/PARS-IPTV/*" -DestinationPath "release_win/PARS-IPTV-Windows-x64.zip" -Force
 
