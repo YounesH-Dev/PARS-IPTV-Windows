@@ -270,3 +270,73 @@ https://ncdn.telewebion.ir/amouzesh/live/playlist.m3u8
 https://ncdn.telewebion.ir/salamat/live/playlist.m3u8
 #EXTINF:-1 tvg-id="QuranTV.ir" tvg-name="شبکه قرآن و معارف" tvg-logo="https://i.imgur.com/nmOKBaK.png" media-type="irib" group-title="کودک، آموزش و سلامت",شبکه قرآن و معارف
 https://ncdn.telewebion.ir/quran/live/playlist.m3u8
+
+# --- IRIB Provincial Channels (شبکه‌های استانی) ---
+#EXTINF:-1 tvg-id="AbadanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AbadanTV.ir.png" group-title="استانی" media-type="irib",شبکه آبادان
+https://live-aburayhan1105.telewebion.ir/ek/abadan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="AflakTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AflakTV.ir.png" group-title="استانی" media-type="irib",شبکه افلاک
+https://live-aburayhan1101.telewebion.ir/ek/aflak/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="AftabTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AftabTV.ir.png" group-title="استانی" media-type="irib",شبکه آفتاب
+https://live-aburayhan1101.telewebion.ir/ek/aftab/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="AlborzTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AlborzTV.ir.png" group-title="استانی" media-type="irib",شبکه البرز
+https://live-aburayhan1113.telewebion.ir/ek/alborz/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="AtrakTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AtrakTV.ir.png" group-title="استانی" media-type="irib",شبکه اترک
+https://live-aburayhan1104.telewebion.ir/ek/atrak/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="BaranTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/BaranTV.ir.png" group-title="استانی" media-type="irib",شبکه باران
+https://live-aburayhan1104.telewebion.ir/ek/baran/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="BoushehrTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/BoushehrTV.ir.png" group-title="استانی" media-type="irib",شبکه بوشهر
+https://live-aburayhan1112.telewebion.ir/ek/bushehr/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="DenaTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/DenaTV.ir.png" group-title="استانی" media-type="irib",شبکه دنا
+https://live-aburayhan1109.telewebion.ir/ek/dena/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="EshraghNetwork.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/EshraghNetwork.ir.jpg" group-title="استانی" media-type="irib",شبکه اشراق
+https://live-aburayhan1112.telewebion.ir/ek/eshragh/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="FarsTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/FarsTV.ir.png" group-title="استانی" media-type="irib",شبکه فارس
+https://live-aburayhan1111.telewebion.ir/ek/fars/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="HamedanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/HamedanTV.ir.png" group-title="استانی" media-type="irib",شبکه همدان
+https://live-aburayhan1103.telewebion.ir/ek/sina/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="HamoonTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/HamoonTV.ir.png" group-title="استانی" media-type="irib",شبکه هامون
+https://live-aburayhan1112.telewebion.ir/ek/hamoon/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="IlamTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/IlamTV.ir.png" group-title="استانی" media-type="irib",شبکه ایلام
+https://live-aburayhan1103.telewebion.ir/ek/ilam/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="IsfahanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/IsfahanTV.ir.png" group-title="استانی" media-type="irib",شبکه اصفهان
+https://live-aburayhan1113.telewebion.ir/ek/esfahan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="JahanbinTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/JahanbinTV.ir.png" group-title="استانی" media-type="irib",شبکه جهان‌بین
+https://live-aburayhan1104.telewebion.ir/ek/jahanbin/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KermanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KermanTV.ir.png" group-title="استانی" media-type="irib",شبکه کرمان
+https://live-aburayhan1104.telewebion.ir/ek/kerman/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KhalijeFarsTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhalijeFarsTV.ir.png" group-title="استانی" media-type="irib",شبکه خلیج فارس
+https://live-aburayhan1108.telewebion.ir/ek/khalijefars/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KhavaranTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhavaranTV.ir.png" group-title="استانی" media-type="irib",شبکه خاوران
+https://live-aburayhan1112.telewebion.ir/ek/khavaran/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KhorasanRazaviTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhorasanRazaviTV.ir.png" group-title="استانی" media-type="irib",شبکه خراسان رضوی
+https://live-aburayhan1108.telewebion.ir/ek/khorasanrazavi/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="KhozestanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhozestanTV.ir.png" group-title="استانی" media-type="irib",شبکه خوزستان
+https://live-aburayhan1109.telewebion.ir/ek/khoozestan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KishTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KishTV.ir.png" group-title="استانی" media-type="irib",شبکه کیش
+https://live-aburayhan1106.telewebion.ir/ek/kish/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="KordestanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KordestanTV.ir.png" group-title="استانی" media-type="irib",شبکه کردستان
+https://live-aburayhan1104.telewebion.ir/ek/kordestan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="MahabadTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/MahabadTV.ir.png" group-title="استانی" media-type="irib",شبکه مهاباد
+https://live-aburayhan1109.telewebion.ir/ek/mahabad/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="MakranTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/MakranTV.ir.png" group-title="استانی" media-type="irib",شبکه مکران
+https://live-aburayhan1107.telewebion.ir/ek/makran/live/1080p/index.m3u8
+#EXTINF:-1 tvg-id="NoorTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/NoorTV.ir.png" group-title="استانی" media-type="irib",شبکه نور
+https://live-aburayhan1103.telewebion.ir/ek/noor/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="QazvinTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/QazvinTV.ir.png" group-title="استانی" media-type="irib",شبکه قزوین
+https://live-aburayhan1102.telewebion.ir/ek/qazvin/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="SabalanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SabalanTV.ir.png" group-title="استانی" media-type="irib",شبکه سبلان
+https://live-aburayhan1111.telewebion.ir/ek/sabalan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="SabzTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SabzTV.ir.png" group-title="استانی" media-type="irib",شبکه سبز
+https://live-aburayhan1111.telewebion.ir/ek/sabz/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="SahandTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SahandTV.ir.png" group-title="استانی" media-type="irib",شبکه سهند
+https://live-aburayhan1102.telewebion.ir/ek/sahand/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="SemnanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SemnanTV.ir.png" group-title="استانی" media-type="irib",شبکه سمنان
+https://live-aburayhan1106.telewebion.ir/ek/semnan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="TabarestanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/TabarestanTV.ir.png" group-title="استانی" media-type="irib",شبکه تبرستان
+https://live-aburayhan1105.telewebion.ir/ek/tabarestan/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="WestAzerbaijanTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/WestAzerbaijanTV.ir.png" group-title="استانی" media-type="irib",شبکه آذربایجان غربی
+https://live-aburayhan1107.telewebion.ir/ek/azarbayjangharbi/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="YazdTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/YazdTV.ir.png" group-title="استانی" media-type="irib",شبکه تابان یزد
+https://live-aburayhan1106.telewebion.ir/ek/taban/live/576p/index.m3u8
+#EXTINF:-1 tvg-id="ZagrosTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/ZagrosTV.ir.png" group-title="استانی" media-type="irib",شبکه زاگرس
+https://live-aburayhan1109.telewebion.ir/ek/zagros/live/576p/index.m3u8

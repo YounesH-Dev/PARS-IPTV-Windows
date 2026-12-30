@@ -241,6 +241,17 @@ public sealed class MpvPlayerHost : HwndHost
 
     public int CurrentVolume { get; private set; } = 100;
 
+    public int SetVolume(int volumePercent)
+    {
+        CurrentVolume = Math.Clamp(volumePercent, 0, 200);
+        if (_mpv != IntPtr.Zero)
+        {
+            SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
+            SetProperty("volume", CurrentVolume.ToString());
+        }
+        return CurrentVolume;
+    }
+
     public int AdjustVolume(int delta)
     {
         CurrentVolume = Math.Clamp(CurrentVolume + delta, 0, 200);

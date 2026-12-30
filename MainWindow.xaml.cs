@@ -33,11 +33,13 @@ public partial class MainWindow : Window
     private bool _isLightTheme = false;
     private int _aspectIndex = 0;
     private bool _isFullscreen = false;
+    private bool _updatingVolumeSlider = false;
     private WindowState _prevWindowState = WindowState.Normal;
     private WindowStyle _prevWindowStyle = WindowStyle.SingleBorderWindow;
     private ResizeMode _prevResizeMode = ResizeMode.CanResize;
     private DispatcherTimer? _fsHoverTimer;
     private DateTime _fsLastHoverUtc = DateTime.MinValue;
+    private Window? _centerRotateOverlay;
 
     // Radio Beat Visualizer state
     private const int BeatBarCount = 28;
@@ -81,6 +83,10 @@ public partial class MainWindow : Window
         _session = session;
         _initialDeepLink = initialDeepLink;
         InitializeComponent();
+        LocationChanged += (_, _) => UpdateCenterRotateOverlay();
+        SizeChanged += (_, _) => UpdateCenterRotateOverlay();
+        StateChanged += (_, _) => UpdateCenterRotateOverlay();
+        Closed += (_, _) => { try { _centerRotateOverlay?.Close(); } catch { } };
         Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
     }
@@ -374,7 +380,8 @@ public partial class MainWindow : Window
     private void SetPlayerStageVisual(Channel channel)
     {
         WelcomeOverlay.Visibility = Visibility.Collapsed;
-        SidePlayerDock.Visibility = Visibility.Visible;
+        SidePlayerDock.Visibility = _isFullscreen ? Visibility.Collapsed : Visibility.Visible;
+        Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(UpdateCenterRotateOverlay));
         _isStopped = false;
         if (channel.IsRadio)
         {
@@ -576,15 +583,33 @@ public partial class MainWindow : Window
         MpvPlayer.TogglePause();
     }
 
+    private void SyncVolumeUi(int vol)
+    {
+        TxtVolPercent.Text = $"{M3uParser.ToPersianDigits(vol.ToString())}٪";
+        if (SideVolumeSlider != null)
+        {
+            _updatingVolumeSlider = true;
+            SideVolumeSlider.Value = Math.Clamp(vol, (int)SideVolumeSlider.Minimum, (int)SideVolumeSlider.Maximum);
+            _updatingVolumeSlider = false;
+        }
+    }
+
     private void BtnVolUp_Click(object sender, RoutedEventArgs e)
     {
         var vol = MpvPlayer.AdjustVolume(+10);
-        TxtVolPercent.Text = $"{M3uParser.ToPersianDigits(vol.ToString())}٪";
+        SyncVolumeUi(vol);
     }
 
     private void BtnVolDown_Click(object sender, RoutedEventArgs e)
     {
         var vol = MpvPlayer.AdjustVolume(-10);
+        SyncVolumeUi(vol);
+    }
+
+    private void SideVolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (_updatingVolumeSlider || !IsLoaded) return;
+        var vol = MpvPlayer.SetVolume((int)Math.Round(e.NewValue));
         TxtVolPercent.Text = $"{M3uParser.ToPersianDigits(vol.ToString())}٪";
     }
 
@@ -935,6 +960,7 @@ public partial class MainWindow : Window
             SidebarPanel.Visibility = Visibility.Collapsed;
             TopBar.Visibility = Visibility.Collapsed;
             BottomDeck.Visibility = Visibility.Collapsed;
+            SidePlayerDock.Visibility = Visibility.Collapsed;
 
             WindowState = WindowState.Normal;
             WindowStyle = WindowStyle.None;
@@ -943,6 +969,7 @@ public partial class MainWindow : Window
 
             BtnFullscreen.Content = "🗗 خروج از تمام‌صفحه (Esc)";
             _isFullscreen = true;
+            UpdateCenterRotateOverlay();
             StartFullscreenHoverMonitor();
         }
         else
@@ -953,6 +980,7 @@ public partial class MainWindow : Window
             SidebarPanel.Visibility = Visibility.Visible;
             TopBar.Visibility = Visibility.Visible;
             BottomDeck.Visibility = Visibility.Visible;
+            SidePlayerDock.Visibility = _currentChannel != null ? Visibility.Visible : Visibility.Collapsed;
 
             ResizeMode = _prevResizeMode;
             WindowStyle = _prevWindowStyle;
@@ -960,6 +988,7 @@ public partial class MainWindow : Window
 
             BtnFullscreen.Content = "🗖 تمام‌صفحه (F11)";
             _isFullscreen = false;
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(UpdateCenterRotateOverlay));
         }
     }
 
@@ -975,18 +1004,29 @@ public partial class MainWindow : Window
 
             var source = PresentationSource.FromVisual(this);
             double dpiY = source?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
+            double dpiX = source?.CompositionTarget?.TransformToDevice.M11 ?? dpiY;
             double screenBottomPx = (Top + ActualHeight) * dpiY;
-            double triggerZonePx = BottomDeck.Visibility == Visibility.Visible ? 150 * dpiY : 36 * dpiY;
+            double screenLeftPx = Left * dpiX;
+            double screenRightPx = (Left + ActualWidth) * dpiX;
+            bool hudShowing = BottomDeck.Visibility == Visibility.Visible || SidePlayerDock.Visibility == Visibility.Visible;
+            double triggerBottomPx = hudShowing ? 150 * dpiY : 36 * dpiY;
+            double triggerSidePx = hudShowing ? 96 * dpiX : 28 * dpiX;
 
-            if (pt.Y >= screenBottomPx - triggerZonePx)
+            bool nearBottom = pt.Y >= screenBottomPx - triggerBottomPx;
+            bool nearSide = pt.X <= screenLeftPx + triggerSidePx || pt.X >= screenRightPx - triggerSidePx;
+
+            if (nearBottom || nearSide)
             {
                 _fsLastHoverUtc = DateTime.UtcNow;
                 if (BottomDeck.Visibility != Visibility.Visible)
                     BottomDeck.Visibility = Visibility.Visible;
+                if (_currentChannel != null && SidePlayerDock.Visibility != Visibility.Visible)
+                    SidePlayerDock.Visibility = Visibility.Visible;
             }
-            else if (BottomDeck.Visibility == Visibility.Visible && (DateTime.UtcNow - _fsLastHoverUtc).TotalSeconds >= 2.2)
+            else if (hudShowing && (DateTime.UtcNow - _fsLastHoverUtc).TotalSeconds >= 2.2)
             {
                 BottomDeck.Visibility = Visibility.Collapsed;
+                SidePlayerDock.Visibility = Visibility.Collapsed;
             }
         };
         _fsHoverTimer.Start();
@@ -1318,5 +1358,96 @@ public partial class MainWindow : Window
 
         win.Content = panel;
         win.ShowDialog();
+    }
+
+    private void EnsureCenterRotateOverlay()
+    {
+        if (_centerRotateOverlay != null) return;
+
+        var iconPath = new System.Windows.Shapes.Path
+        {
+            Data = Geometry.Parse("M16.48,2.52c3.27,1.55 5.61,4.72 5.97,8.48h1.5C23.44,4.84 18.29,0 12,0l-0.66,0.03 3.81,3.81 1.33,-1.32zM10.23,1.75c-0.59,-0.59 -1.54,-0.59 -2.12,0L1.75,8.11c-0.59,0.59 -0.59,1.54 0,2.12l12.02,12.02c0.59,0.59 1.54,0.59 2.12,0l6.36,-6.36c0.59,-0.59 0.59,-1.54 0,-2.12L10.23,1.75zM14.83,21.19L2.81,9.17l6.36,-6.36 12.02,12.02 -6.36,6.36zM7.52,21.48C4.25,19.94 1.91,16.76 1.55,13H0.05C0.56,19.16 5.71,24 12,24l0.66,-0.03 -3.81,-3.81 -1.33,1.32z"),
+            Fill = Brushes.White,
+            Width = 28,
+            Height = 28,
+            Stretch = Stretch.Uniform,
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+
+        var btn = new Button
+        {
+            Content = iconPath,
+            Width = 56,
+            Height = 56,
+            Cursor = Cursors.Hand,
+            ToolTip = "تمام‌صفحه / چرخش تصویر",
+            Background = new SolidColorBrush(Color.FromArgb(185, 15, 23, 42)),
+            BorderBrush = new SolidColorBrush(Color.FromArgb(140, 56, 189, 248)),
+            BorderThickness = new Thickness(1.5),
+            Padding = new Thickness(12)
+        };
+        var borderTemplate = new ControlTemplate(typeof(Button));
+        var borderFactory = new FrameworkElementFactory(typeof(Border));
+        borderFactory.SetValue(Border.CornerRadiusProperty, new CornerRadius(28));
+        borderFactory.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.TemplatedParent) });
+        borderFactory.SetBinding(Border.BorderBrushProperty, new System.Windows.Data.Binding("BorderBrush") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.TemplatedParent) });
+        borderFactory.SetBinding(Border.BorderThicknessProperty, new System.Windows.Data.Binding("BorderThickness") { RelativeSource = new System.Windows.Data.RelativeSource(System.Windows.Data.RelativeSourceMode.TemplatedParent) });
+        var presenter = new FrameworkElementFactory(typeof(ContentPresenter));
+        presenter.SetValue(ContentPresenter.HorizontalAlignmentProperty, HorizontalAlignment.Center);
+        presenter.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
+        borderFactory.AppendChild(presenter);
+        borderTemplate.VisualTree = borderFactory;
+        btn.Template = borderTemplate;
+
+        btn.Click += (_, _) => ToggleFullscreen();
+
+        _centerRotateOverlay = new Window
+        {
+            Width = 60,
+            Height = 60,
+            WindowStyle = WindowStyle.None,
+            AllowsTransparency = true,
+            Background = Brushes.Transparent,
+            ResizeMode = ResizeMode.NoResize,
+            ShowInTaskbar = false,
+            ShowActivated = false,
+            Owner = this,
+            Content = btn
+        };
+    }
+
+    private void UpdateCenterRotateOverlay()
+    {
+        bool shouldShow = IsLoaded
+            && IsVisible
+            && WindowState != WindowState.Minimized
+            && !_isFullscreen
+            && _currentChannel != null
+            && !_currentChannel.IsRadio
+            && WelcomeOverlay.Visibility != Visibility.Visible
+            && MpvHostBox.ActualWidth > 40
+            && MpvHostBox.ActualHeight > 40;
+
+        if (!shouldShow)
+        {
+            try { _centerRotateOverlay?.Hide(); } catch { }
+            return;
+        }
+
+        try
+        {
+            EnsureCenterRotateOverlay();
+            var source = PresentationSource.FromVisual(this);
+            if (source?.CompositionTarget == null || _centerRotateOverlay == null) return;
+            double dpiX = source.CompositionTarget.TransformToDevice.M11;
+            double dpiY = source.CompositionTarget.TransformToDevice.M22;
+            var topLeftPx = MpvHostBox.PointToScreen(new Point(0, 0));
+            _centerRotateOverlay.Left = (topLeftPx.X / dpiX) + (MpvHostBox.ActualWidth / 2.0) - (_centerRotateOverlay.Width / 2.0);
+            _centerRotateOverlay.Top = (topLeftPx.Y / dpiY) + (MpvHostBox.ActualHeight / 2.0) - (_centerRotateOverlay.Height / 2.0);
+            if (!_centerRotateOverlay.IsVisible)
+                _centerRotateOverlay.Show();
+        }
+        catch { }
     }
 }
