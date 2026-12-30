@@ -6,6 +6,9 @@ namespace ParsIptvWin.Services;
 public class AppSettings
 {
     public bool IsLightTheme { get; set; } = false;
+    public string? RememberedUser { get; set; }
+    public string? RememberedDisplayName { get; set; }
+    public bool RememberedIsAdmin { get; set; } = false;
 }
 
 public static class SettingsService

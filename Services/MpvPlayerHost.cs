@@ -217,6 +217,13 @@ public sealed class MpvPlayerHost : HwndHost
         RunCommand("loadfile", url, "replace");
     }
 
+    public void StopPlayback()
+    {
+        if (_mpv == IntPtr.Zero) return;
+        RunCommand("stop");
+        IsPaused = false;
+    }
+
     public void TogglePause()
     {
         if (_mpv == IntPtr.Zero) return;

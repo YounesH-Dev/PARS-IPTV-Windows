@@ -12,14 +12,17 @@ public class Channel : INotifyPropertyChanged
     public string TvgId { get; set; } = "";
     public string LogoUrl { get; set; } = "";
     public string Group { get; set; } = "سایر";
+    public bool IsRadio { get; set; }
     public string StreamUrl { get; set; } = "";
+
+    public string MediaKindLabel => IsRadio ? "رادیو" : "تلویزیون";
 
     public string Initials
     {
         get
         {
             var trimmed = (Name ?? "").Trim();
-            if (trimmed.Length == 0) return "TV";
+            if (trimmed.Length == 0) return IsRadio ? "FM" : "TV";
             var parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length >= 2)
                 return $"{parts[0][0]}{parts[1][0]}";

@@ -1,0 +1,228 @@
+<Window x:Class="ParsIptvWin.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ورود به PARS IPTV"
+        Icon="Assets/app.ico"
+        Width="470"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        FontFamily="{StaticResource FontBody}"
+        Background="{DynamicResource BgDark}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Border Margin="18"
+            Background="{DynamicResource SurfaceCard}"
+            BorderBrush="{DynamicResource BorderSubtle}"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="22">
+        <StackPanel>
+            <!-- Header -->
+            <StackPanel HorizontalAlignment="Center" Margin="0,0,0,16">
+                <Image Source="Assets/app_logo.png" Width="58" Height="58" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality" />
+                <TextBlock Text="🔒 PARS IPTV"
+                           FontFamily="{StaticResource FontHeading}"
+                           Foreground="{DynamicResource TextPrimary}"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center"
+                           Margin="0,8,0,2" />
+                <TextBlock Text="برنامه قفل است — برای استفاده وارد حساب کاربری شوید"
+                           Foreground="{DynamicResource TextSecondary}"
+                           FontSize="11.5"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+
+            <!-- Mode Tabs -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="TabUserLogin"
+                        Grid.Column="0"
+                        Content="👤 ورود کاربر"
+                        FontFamily="{StaticResource FontHeading}"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Margin="0,0,4,0"
+                        Padding="8,8"
+                        FontSize="11.5"
+                        Click="TabUserLogin_Click" />
+                <Button x:Name="TabUserRegister"
+                        Grid.Column="1"
+                        Content="✉ ساخت حساب جیمیل"
+                        FontFamily="{StaticResource FontHeading}"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Margin="2,0,2,0"
+                        Padding="8,8"
+                        FontSize="11.5"
+                        Click="TabUserRegister_Click" />
+                <Button x:Name="TabAdminLogin"
+                        Grid.Column="2"
+                        Content="👑 ورود مدیر"
+                        FontFamily="{StaticResource FontHeading}"
+                        Style="{StaticResource ActionButtonStyle}"
+                        Margin="4,0,0,0"
+                        Padding="8,8"
+                        FontSize="11.5"
+                        Click="TabAdminLogin_Click" />
+            </Grid>
+
+            <!-- Error Banner -->
+            <Border x:Name="ErrorBanner"
+                    Visibility="Collapsed"
+                    Background="#3B1117"
+                    BorderBrush="#EF4444"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="10,8"
+                    Margin="0,0,0,12">
+                <TextBlock x:Name="TxtError"
+                           Foreground="#FCA5A5"
+                           FontSize="11.5"
+                           TextWrapping="Wrap" />
+            </Border>
+
+            <!-- PANEL 1: GMAIL USER LOGIN -->
+            <StackPanel x:Name="PanelUserLogin" Visibility="Visible">
+                <TextBlock Text="آدرس جیمیل (Gmail):" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtLoginEmail"
+                         FlowDirection="LeftToRight"
+                         Background="{DynamicResource BgDark}"
+                         Foreground="{DynamicResource TextPrimary}"
+                         CaretBrush="{DynamicResource AccentSky}"
+                         BorderBrush="{DynamicResource BorderSubtle}"
+                         BorderThickness="1"
+                         Padding="10,8"
+                         FontSize="13"
+                         Margin="0,0,0,10" />
+
+                <TextBlock Text="رمز عبور:" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PwdLoginPassword"
+                             FlowDirection="LeftToRight"
+                             Background="{DynamicResource BgDark}"
+                             Foreground="{DynamicResource TextPrimary}"
+                             CaretBrush="{DynamicResource AccentSky}"
+                             BorderBrush="{DynamicResource BorderSubtle}"
+                             BorderThickness="1"
+                             Padding="10,8"
+                             FontSize="13"
+                             Margin="0,0,0,10" />
+
+                <CheckBox x:Name="ChkRememberUser"
+                          Content="مرا به خاطر بسپار (ورود خودکار در اجرای بعدی)"
+                          Foreground="{DynamicResource TextSecondary}"
+                          FontSize="11.5"
+                          Margin="0,0,0,14" />
+
+                <Button Content="🔓 ورود با حساب جیمیل"
+                        Style="{StaticResource PrimaryPlayButtonStyle}"
+                        Height="42"
+                        Click="BtnUserLogin_Click" />
+            </StackPanel>
+
+            <!-- PANEL 2: GMAIL USER REGISTER -->
+            <StackPanel x:Name="PanelUserRegister" Visibility="Collapsed">
+                <TextBlock Text="نام و نام خانوادگی:" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtRegName"
+                         Background="{DynamicResource BgDark}"
+                         Foreground="{DynamicResource TextPrimary}"
+                         CaretBrush="{DynamicResource AccentSky}"
+                         BorderBrush="{DynamicResource BorderSubtle}"
+                         BorderThickness="1"
+                         Padding="10,7"
+                         FontSize="13"
+                         Margin="0,0,0,8" />
+
+                <TextBlock Text="آدرس جیمیل (باید با @gmail.com تمام شود):" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtRegEmail"
+                         FlowDirection="LeftToRight"
+                         Background="{DynamicResource BgDark}"
+                         Foreground="{DynamicResource TextPrimary}"
+                         CaretBrush="{DynamicResource AccentSky}"
+                         BorderBrush="{DynamicResource BorderSubtle}"
+                         BorderThickness="1"
+                         Padding="10,7"
+                         FontSize="13"
+                         Margin="0,0,0,8" />
+
+                <TextBlock Text="رمز عبور (حداقل ۶ کاراکتر):" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PwdRegPassword"
+                             FlowDirection="LeftToRight"
+                             Background="{DynamicResource BgDark}"
+                             Foreground="{DynamicResource TextPrimary}"
+                             CaretBrush="{DynamicResource AccentSky}"
+                             BorderBrush="{DynamicResource BorderSubtle}"
+                             BorderThickness="1"
+                             Padding="10,7"
+                             FontSize="13"
+                             Margin="0,0,0,8" />
+
+                <TextBlock Text="تکرار رمز عبور:" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PwdRegConfirm"
+                             FlowDirection="LeftToRight"
+                             Background="{DynamicResource BgDark}"
+                             Foreground="{DynamicResource TextPrimary}"
+                             CaretBrush="{DynamicResource AccentSky}"
+                             BorderBrush="{DynamicResource BorderSubtle}"
+                             BorderThickness="1"
+                             Padding="10,7"
+                             FontSize="13"
+                             Margin="0,0,0,12" />
+
+                <Button Content="✨ ایجاد حساب کاربری و ورود"
+                        Style="{StaticResource PrimaryPlayButtonStyle}"
+                        Height="42"
+                        Click="BtnUserRegister_Click" />
+            </StackPanel>
+
+            <!-- PANEL 3: ADMIN LOGIN -->
+            <StackPanel x:Name="PanelAdminLogin" Visibility="Collapsed">
+                <TextBlock Text="نام کاربری مدیر:" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <TextBox x:Name="TxtAdminUser"
+                         Text="admin"
+                         FlowDirection="LeftToRight"
+                         Background="{DynamicResource BgDark}"
+                         Foreground="{DynamicResource TextPrimary}"
+                         CaretBrush="{DynamicResource AccentSky}"
+                         BorderBrush="{DynamicResource BorderSubtle}"
+                         BorderThickness="1"
+                         Padding="10,8"
+                         FontSize="13"
+                         Margin="0,0,0,10" />
+
+                <TextBlock Text="رمز عبور مدیر:" Foreground="{DynamicResource TextSecondary}" FontSize="11.5" Margin="0,0,0,5" />
+                <PasswordBox x:Name="PwdAdminPassword"
+                             FlowDirection="LeftToRight"
+                             Background="{DynamicResource BgDark}"
+                             Foreground="{DynamicResource TextPrimary}"
+                             CaretBrush="{DynamicResource AccentSky}"
+                             BorderBrush="{DynamicResource BorderSubtle}"
+                             BorderThickness="1"
+                             Padding="10,8"
+                             FontSize="13"
+                             Margin="0,0,0,10" />
+
+                <CheckBox x:Name="ChkRememberAdmin"
+                          Content="مرا به خاطر بسپار (دسترسی مدیر در اجرای بعدی)"
+                          Foreground="{DynamicResource TextSecondary}"
+                          FontSize="11.5"
+                          Margin="0,0,0,14" />
+
+                <Button Content="👑 ورود به عنوان مدیر سیستم"
+                        Style="{StaticResource PrimaryPlayButtonStyle}"
+                        Height="42"
+                        Click="BtnAdminLogin_Click" />
+            </StackPanel>
+
+            <TextBlock Text="بخش به‌روزرسانی و مدیریت کاربران فقط برای مدیر سیستم قابل مشاهده است."
+                       Foreground="{DynamicResource TextSecondary}"
+                       FontSize="10.5"
+                       HorizontalAlignment="Center"
+                       Margin="0,14,0,0" />
+        </StackPanel>
+    </Border>
+</Window>

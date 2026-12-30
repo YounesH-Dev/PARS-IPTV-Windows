@@ -14,10 +14,15 @@ namespace ParsIptvWin;
 
 public partial class MainWindow : Window
 {
+    private AuthSession _session;
     private List<Channel> _allChannels = new();
+    private List<Channel> _tvChannels = new();
+    private List<Channel> _radioChannels = new();
     private List<Channel> _filteredChannels = new();
     private Channel? _currentChannel;
-    private string _selectedGroup = "همه شبکه‌ها";
+
+    private bool _isRadioMode = false;
+    private string _selectedGroup = "همه";
 
     private List<HlsQualityOption> _currentVariants = new();
     private ChannelEpg? _currentEpg;
@@ -32,6 +37,16 @@ public partial class MainWindow : Window
     private ResizeMode _prevResizeMode = ResizeMode.CanResize;
     private DispatcherTimer? _fsHoverTimer;
     private DateTime _fsLastHoverUtc = DateTime.MinValue;
+
+    // Radio Beat Visualizer state
+    private const int BeatBarCount = 28;
+    private readonly List<Border> _beatBars = new();
+    private readonly double[] _beatHeights = new double[BeatBarCount];
+    private readonly double[] _beatTargets = new double[BeatBarCount];
+    private readonly Random _beatRng = new();
+    private DispatcherTimer? _beatTimer;
+    private double _beatPhase = 0.0;
+    private bool _isRadioPlaying = false;
 
     [StructLayout(LayoutKind.Sequential)]
     private struct NativePoint { public int X; public int Y; }
@@ -55,8 +70,11 @@ public partial class MainWindow : Window
         ("⛶ ۲۱:۹", "21:9")
     };
 
-    public MainWindow()
+    public MainWindow() : this(new AuthSession("guest", "کاربر", false)) { }
+
+    public MainWindow(AuthSession session)
     {
+        _session = session;
         InitializeComponent();
         Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
@@ -66,6 +84,7 @@ public partial class MainWindow : Window
     {
         var savedSettings = SettingsService.Load();
         ApplyTheme(savedSettings.IsLightTheme, save: false);
+        ApplySessionPermissions();
 
         MpvPlayer.EngineInitFailed += msg => Dispatcher.Invoke(() =>
             MessageBox.Show(msg, "PARS IPTV", MessageBoxButton.OK, MessageBoxImage.Error));
@@ -73,15 +92,27 @@ public partial class MainWindow : Window
         MpvPlayer.PlaybackStarted += () => Dispatcher.Invoke(() =>
         {
             BtnPlayPause.Content = "⏸ توقف";
+            if (_currentChannel?.IsRadio == true)
+            {
+                _isRadioPlaying = true;
+                TxtRadioLivePill.Text = "📻 پخش زنده رادیو";
+            }
             if (_currentChannel != null)
-                TxtNowMeta.Text = $"{_currentChannel.Group} • در حال پخش (MPV)";
+                TxtNowMeta.Text = $"{_currentChannel.MediaKindLabel} • {_currentChannel.Group} • در حال پخش (MPV)";
         });
 
         MpvPlayer.PausedChanged += paused => Dispatcher.Invoke(() =>
         {
             BtnPlayPause.Content = paused ? "▶ پخش" : "⏸ توقف";
+            if (_currentChannel?.IsRadio == true)
+            {
+                _isRadioPlaying = !paused;
+                TxtRadioLivePill.Text = paused ? "⏸ پخش متوقف شد" : "📻 پخش زنده رادیو";
+            }
             if (_currentChannel != null)
-                TxtNowMeta.Text = paused ? $"{_currentChannel.Group} • متوقف‌شده" : $"{_currentChannel.Group} • در حال پخش (MPV)";
+                TxtNowMeta.Text = paused
+                    ? $"{_currentChannel.MediaKindLabel} • {_currentChannel.Group} • متوقف‌شده"
+                    : $"{_currentChannel.MediaKindLabel} • {_currentChannel.Group} • در حال پخش (MPV)";
         });
 
         MpvPlayer.PlaybackError += err => Dispatcher.Invoke(() =>
@@ -90,24 +121,97 @@ public partial class MainWindow : Window
         });
 
         _allChannels = M3uParser.LoadChannels();
-        BuildCategoryButtons();
-        ApplyFilter();
+        _tvChannels = _allChannels.Where(c => !c.IsRadio).ToList();
+        _radioChannels = _allChannels.Where(c => c.IsRadio).ToList();
+
+        var tvCountFa = M3uParser.ToPersianDigits(_tvChannels.Count.ToString());
+        var radioCountFa = M3uParser.ToPersianDigits(_radioChannels.Count.ToString());
+        var tvCatCountFa = M3uParser.ToPersianDigits(_tvChannels.Select(c => c.Group).Distinct().Count().ToString());
+        var radioCatCountFa = M3uParser.ToPersianDigits(_radioChannels.Select(c => c.Group).Distinct().Count().ToString());
+
+        TxtModeTvLabel.Text = $"تلویزیون ({tvCountFa})";
+        TxtModeRadioLabel.Text = $"رادیو ({radioCountFa})";
+        TxtWelcomeTvSub.Text = $"{tvCountFa} شبکه در {tvCatCountFa} دسته موضوعی";
+        TxtWelcomeRadioSub.Text = $"{radioCountFa} ایستگاه در {radioCatCountFa} دسته موضوعی";
+
+        InitRadioBeatVisualizer();
+        SelectMediaMode(isRadio: false);
         _ = LoadLogosAsync();
         _ = PrefetchEpgAsync();
+    }
+
+    private void ApplySessionPermissions()
+    {
+        TxtUserBadge.Text = _session.IsAdmin ? "👑 مدیر" : $"👤 {_session.DisplayName}";
+        TxtWelcomeGreeting.Text = _session.IsAdmin
+            ? "خوش آمدید، مدیر سیستم"
+            : $"خوش آمدید، {_session.DisplayName}";
+
+        // Update dialog & user management are strictly visible ONLY to Admin
+        BtnUpdate.Visibility = _session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
+        BtnAdminUsers.Visibility = _session.IsAdmin ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         StopFullscreenHoverMonitor();
+        StopRadioBeatVisualizer();
         if (_recorder.IsRecording) _recorder.Stop();
         MpvPlayer.ShutdownMpv();
+    }
+
+    // --- Separate TV vs Radio Mode Switching ---
+    private void BtnModeTv_Click(object sender, RoutedEventArgs e) => SelectMediaMode(isRadio: false);
+    private void BtnModeRadio_Click(object sender, RoutedEventArgs e) => SelectMediaMode(isRadio: true);
+
+    private void BtnWelcomeTv_Click(object sender, RoutedEventArgs e)
+    {
+        SelectMediaMode(isRadio: false);
+        if (_filteredChannels.Count > 0)
+            ChannelListBox.ScrollIntoView(_filteredChannels[0]);
+    }
+
+    private void BtnWelcomeRadio_Click(object sender, RoutedEventArgs e)
+    {
+        SelectMediaMode(isRadio: true);
+        if (_filteredChannels.Count > 0)
+            ChannelListBox.ScrollIntoView(_filteredChannels[0]);
+    }
+
+    private void SelectMediaMode(bool isRadio)
+    {
+        _isRadioMode = isRadio;
+        _selectedGroup = isRadio ? "همه رادیوها" : "همه شبکه‌ها";
+        TxtSearchPlaceholder.Text = isRadio ? "جستجوی ایستگاه رادیویی..." : "جستجوی شبکه تلویزیونی...";
+
+        UpdateModeSwitcherStyles();
+        BuildCategoryButtons();
+        ApplyFilter();
+    }
+
+    private void UpdateModeSwitcherStyles()
+    {
+        void StyleModeBtn(Button btn, bool active)
+        {
+            btn.Background = (Brush)FindResource(active ? "AccentSky" : "SurfaceElevated");
+            btn.Foreground = active
+                ? new SolidColorBrush(Color.FromRgb(7, 16, 30))
+                : (Brush)FindResource("TextPrimary");
+            btn.BorderBrush = (Brush)FindResource(active ? "AccentSky" : "BorderSubtle");
+        }
+
+        StyleModeBtn(BtnModeTv, !_isRadioMode);
+        StyleModeBtn(BtnModeRadio, _isRadioMode);
     }
 
     private void BuildCategoryButtons()
     {
         CategoryButtonsPanel.Children.Clear();
-        var groups = new List<string> { "همه شبکه‌ها" };
-        foreach (var g in _allChannels.Select(c => c.Group).Distinct())
+        var activePool = _isRadioMode ? _radioChannels : _tvChannels;
+        var allLabel = _isRadioMode ? "همه رادیوها" : "همه شبکه‌ها";
+        var groups = new List<string> { allLabel };
+
+        foreach (var g in activePool.Select(c => c.Group).Distinct())
         {
             if (!string.IsNullOrWhiteSpace(g) && !groups.Contains(g))
                 groups.Add(g);
@@ -148,10 +252,13 @@ public partial class MainWindow : Window
 
     private void ApplyFilter()
     {
+        var activePool = _isRadioMode ? _radioChannels : _tvChannels;
+        var allLabel = _isRadioMode ? "همه رادیوها" : "همه شبکه‌ها";
         var q = TxtSearch.Text.Trim();
-        _filteredChannels = _allChannels.Where(c =>
+
+        _filteredChannels = activePool.Where(c =>
         {
-            var okGroup = _selectedGroup == "همه شبکه‌ها" || c.Group == _selectedGroup;
+            var okGroup = _selectedGroup == allLabel || c.Group == _selectedGroup;
             var okQuery = string.IsNullOrEmpty(q)
                 || c.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
                 || c.Group.Contains(q, StringComparison.OrdinalIgnoreCase)
@@ -161,7 +268,8 @@ public partial class MainWindow : Window
         }).ToList();
 
         ChannelListBox.ItemsSource = _filteredChannels;
-        TxtChannelCount.Text = $"{M3uParser.ToPersianDigits(_filteredChannels.Count.ToString())} شبکه";
+        var unit = _isRadioMode ? "رادیو" : "شبکه";
+        TxtChannelCount.Text = $"{M3uParser.ToPersianDigits(_filteredChannels.Count.ToString())} {unit}";
     }
 
     private async Task LoadLogosAsync()
@@ -169,13 +277,19 @@ public partial class MainWindow : Window
         using var gate = new SemaphoreSlim(6);
         var tasks = _allChannels.Select(async ch =>
         {
-            if (string.IsNullOrWhiteSpace(ch.LogoUrl)) return;
             await gate.WaitAsync();
             try
             {
-                var bmp = await LogoLoaderService.LoadLogoAsync(ch.LogoUrl);
+                var bmp = await LogoLoaderService.LoadOrGenerateLogoAsync(ch.LogoUrl, ch.Name, ch.Group, ch.IsRadio);
                 if (bmp != null)
-                    await Dispatcher.InvokeAsync(() => ch.LogoImage = bmp);
+                {
+                    await Dispatcher.InvokeAsync(() =>
+                    {
+                        ch.LogoImage = bmp;
+                        if (_currentChannel == ch && ch.IsRadio)
+                            ImgRadioStageLogo.Source = bmp;
+                    });
+                }
             }
             catch { }
             finally
@@ -196,7 +310,7 @@ public partial class MainWindow : Window
 
             await Dispatcher.InvokeAsync(() =>
             {
-                foreach (var ch in _allChannels.Where(c => c.TvgId.Equals(id, StringComparison.OrdinalIgnoreCase)))
+                foreach (var ch in _tvChannels.Where(c => c.TvgId.Equals(id, StringComparison.OrdinalIgnoreCase)))
                     ch.EpgNow = $"اکنون: {now.Title}";
             });
         }
@@ -218,14 +332,46 @@ public partial class MainWindow : Window
             PlayChannel(ch);
     }
 
+    private void SetPlayerStageVisual(Channel channel)
+    {
+        WelcomeOverlay.Visibility = Visibility.Collapsed;
+        if (channel.IsRadio)
+        {
+            // Keep MPV host 1x1 so audio streams smoothly while Radio visual stage is cleanly visible
+            MpvHostBox.Width = 1;
+            MpvHostBox.Height = 1;
+            MpvHostBox.HorizontalAlignment = HorizontalAlignment.Left;
+            MpvHostBox.VerticalAlignment = VerticalAlignment.Top;
+
+            TxtRadioStageName.Text = channel.Name;
+            TxtRadioStageGroup.Text = channel.Group;
+            ImgRadioStageLogo.Source = channel.LogoImage
+                ?? LogoLoaderService.CreateBrandedFallbackLogo(channel.Name, channel.Group, true);
+            TxtRadioLivePill.Text = "📻 پخش زنده رادیو";
+            RadioNowPlayingOverlay.Visibility = Visibility.Visible;
+            StartRadioBeatVisualizer();
+        }
+        else
+        {
+            StopRadioBeatVisualizer();
+            RadioNowPlayingOverlay.Visibility = Visibility.Collapsed;
+            MpvHostBox.Width = double.NaN;
+            MpvHostBox.Height = double.NaN;
+            MpvHostBox.HorizontalAlignment = HorizontalAlignment.Stretch;
+            MpvHostBox.VerticalAlignment = VerticalAlignment.Stretch;
+        }
+    }
+
     private void PlayChannel(Channel channel, string? overrideStreamUrl = null, string? qualityShortLabel = null, string? audioSlaveUrl = null)
     {
         if (!MpvPlayer.IsInitialized) return;
         if (_recorder.IsRecording && overrideStreamUrl == null) _recorder.Stop();
 
         _currentChannel = channel;
+        SetPlayerStageVisual(channel);
+
         TxtNowChannel.Text = $"{channel.NumberPersian}. {channel.Name}";
-        TxtNowMeta.Text = $"{channel.Group} • در حال اتصال...";
+        TxtNowMeta.Text = $"{channel.MediaKindLabel} • {channel.Group} • در حال اتصال...";
         BtnQuality.Content = qualityShortLabel != null ? $"🎞 کیفیت: {qualityShortLabel}" : "🎞 کیفیت: خودکار";
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
@@ -241,13 +387,18 @@ public partial class MainWindow : Window
 
     private async Task LoadVariantsForCurrentChannelAsync(Channel channel)
     {
+        if (channel.IsRadio)
+        {
+            _currentVariants = new List<HlsQualityOption>();
+            return;
+        }
         _currentVariants = await HlsVariantService.FetchVariantsAsync(channel.StreamUrl);
     }
 
     private async Task LoadEpgForCurrentChannelAsync(Channel channel, bool forceRefresh = false)
     {
         _currentEpg = null;
-        var supported = EpgService.IsSupported(channel.TvgId);
+        var supported = !channel.IsRadio && EpgService.IsSupported(channel.TvgId);
         BtnEpg.Visibility = supported ? Visibility.Visible : Visibility.Collapsed;
         EpgBanner.Visibility = Visibility.Collapsed;
         if (!supported) return;
@@ -270,6 +421,109 @@ public partial class MainWindow : Window
         EpgBanner.Visibility = Visibility.Visible;
     }
 
+    // --- Radio Animated Beat Visualizer (رقص بیت) ---
+    private void InitRadioBeatVisualizer()
+    {
+        RadioBeatBarsPanel.Children.Clear();
+        _beatBars.Clear();
+
+        var barBrush = new LinearGradientBrush
+        {
+            StartPoint = new Point(0, 1),
+            EndPoint = new Point(0, 0)
+        };
+        barBrush.GradientStops.Add(new GradientStop(Color.FromRgb(56, 189, 248), 0.0));   // Sky Cyan
+        barBrush.GradientStops.Add(new GradientStop(Color.FromRgb(139, 92, 246), 0.55));  // Violet
+        barBrush.GradientStops.Add(new GradientStop(Color.FromRgb(236, 72, 153), 1.0));   // Pink Peak
+        barBrush.Freeze();
+
+        for (int i = 0; i < BeatBarCount; i++)
+        {
+            var bar = new Border
+            {
+                Width = 7,
+                Height = 6,
+                CornerRadius = new CornerRadius(3.5),
+                Margin = new Thickness(2, 0, 2, 0),
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Background = barBrush
+            };
+            _beatBars.Add(bar);
+            _beatHeights[i] = 6;
+            _beatTargets[i] = 6;
+            RadioBeatBarsPanel.Children.Add(bar);
+        }
+    }
+
+    private void StartRadioBeatVisualizer()
+    {
+        _isRadioPlaying = true;
+        if (_beatTimer != null) return;
+
+        _beatTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(45) };
+        _beatTimer.Tick += (_, _) => UpdateRadioBeatFrame();
+        _beatTimer.Start();
+    }
+
+    private void StopRadioBeatVisualizer()
+    {
+        _isRadioPlaying = false;
+        if (_beatTimer != null)
+        {
+            _beatTimer.Stop();
+            _beatTimer = null;
+        }
+        for (int i = 0; i < _beatBars.Count; i++)
+        {
+            _beatHeights[i] = 6;
+            _beatBars[i].Height = 6;
+        }
+        RadioLogoRing.Opacity = 1.0;
+    }
+
+    private void UpdateRadioBeatFrame()
+    {
+        if (RadioNowPlayingOverlay.Visibility != Visibility.Visible || _beatBars.Count == 0)
+            return;
+
+        if (!_isRadioPlaying || MpvPlayer.IsPaused)
+        {
+            for (int i = 0; i < _beatBars.Count; i++)
+            {
+                _beatHeights[i] += (6.0 - _beatHeights[i]) * 0.25;
+                _beatBars[i].Height = Math.Max(6.0, _beatHeights[i]);
+            }
+            RadioLogoRing.Opacity = 0.72;
+            return;
+        }
+
+        _beatPhase += 0.26;
+        double boostEnergy = 1.0 + (_boostLevel * 0.08);
+        double kickPulse = Math.Pow((Math.Sin(_beatPhase * 1.45) + 1.0) * 0.5, 2.2);
+        double mid = (BeatBarCount - 1) / 2.0;
+
+        for (int i = 0; i < BeatBarCount; i++)
+        {
+            double distNorm = Math.Abs(i - mid) / mid; // 0 at center (bass), 1 at edges (treble)
+            double bellEnvelope = 1.0 - 0.58 * distNorm * distNorm;
+
+            double wave1 = (Math.Sin(_beatPhase * 1.3 + i * 0.42) + 1.0) * 0.5;
+            double wave2 = (Math.Cos(_beatPhase * 2.1 - i * 0.65) + 1.0) * 0.5;
+            double jitter = _beatRng.NextDouble() * 0.35;
+
+            double level = (0.38 * wave1 + 0.27 * wave2 + 0.35 * kickPulse * (1.0 - 0.4 * distNorm) + jitter) * bellEnvelope * boostEnergy;
+            double target = Math.Clamp(8.0 + level * 54.0, 6.0, 66.0);
+
+            // Fast attack, smooth musical decay
+            double alpha = target > _beatHeights[i] ? 0.52 : 0.24;
+            _beatHeights[i] += (target - _beatHeights[i]) * alpha;
+            _beatBars[i].Height = _beatHeights[i];
+        }
+
+        // Subtle rhythmic glow pulse on the radio logo ring
+        RadioLogoRing.Opacity = 0.78 + (0.22 * kickPulse);
+    }
+
     // --- Transport Controls ---
     private void BtnPlayPause_Click(object sender, RoutedEventArgs e) => MpvPlayer.TogglePause();
     private void BtnSeekBack_Click(object sender, RoutedEventArgs e) => MpvPlayer.SeekRelative(-10);
@@ -282,20 +536,22 @@ public partial class MainWindow : Window
 
     private void BtnPrev_Click(object sender, RoutedEventArgs e)
     {
-        if (_allChannels.Count == 0) return;
-        var idx = _currentChannel != null ? _allChannels.IndexOf(_currentChannel) : 0;
-        var prev = idx > 0 ? idx - 1 : _allChannels.Count - 1;
-        ChannelListBox.SelectedItem = _allChannels[prev];
-        PlayChannel(_allChannels[prev]);
+        var pool = _filteredChannels.Count > 0 ? _filteredChannels : (_isRadioMode ? _radioChannels : _tvChannels);
+        if (pool.Count == 0) return;
+        var idx = _currentChannel != null ? pool.IndexOf(_currentChannel) : 0;
+        var prev = idx > 0 ? idx - 1 : pool.Count - 1;
+        ChannelListBox.SelectedItem = pool[prev];
+        PlayChannel(pool[prev]);
     }
 
     private void BtnNext_Click(object sender, RoutedEventArgs e)
     {
-        if (_allChannels.Count == 0) return;
-        var idx = _currentChannel != null ? _allChannels.IndexOf(_currentChannel) : -1;
-        var next = (idx + 1) % _allChannels.Count;
-        ChannelListBox.SelectedItem = _allChannels[next];
-        PlayChannel(_allChannels[next]);
+        var pool = _filteredChannels.Count > 0 ? _filteredChannels : (_isRadioMode ? _radioChannels : _tvChannels);
+        if (pool.Count == 0) return;
+        var idx = _currentChannel != null ? pool.IndexOf(_currentChannel) : -1;
+        var next = (idx + 1) % pool.Count;
+        ChannelListBox.SelectedItem = pool[next];
+        PlayChannel(pool[next]);
     }
 
     // --- Studio Audio Boost + Audio Track Picker ---
@@ -350,6 +606,12 @@ public partial class MainWindow : Window
     private void BtnScreenshot_Click(object sender, RoutedEventArgs e)
     {
         if (!MpvPlayer.IsInitialized || _currentChannel == null) return;
+        if (_currentChannel.IsRadio)
+        {
+            MessageBox.Show("اسکرین‌شات فقط برای شبکه‌های تلویزیونی در دسترس است.", "اسکرین‌شات", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
         var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PARS-IPTV");
         Directory.CreateDirectory(dir);
         var safe = Regex.Replace(_currentChannel.Name, @"[^\p{L}\p{N}_-]+", "_").Trim('_');
@@ -426,6 +688,7 @@ public partial class MainWindow : Window
             Owner = this,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             FlowDirection = FlowDirection.RightToLeft,
+            FontFamily = (FontFamily)FindResource("FontBody"),
             Background = (Brush)FindResource("SurfaceCard"),
             ResizeMode = ResizeMode.NoResize
         };
@@ -555,7 +818,7 @@ public partial class MainWindow : Window
         {
             StopFullscreenHoverMonitor();
 
-            SidebarColumn.Width = new GridLength(340);
+            SidebarColumn.Width = new GridLength(350);
             SidebarPanel.Visibility = Visibility.Visible;
             TopBar.Visibility = Visibility.Visible;
             BottomDeck.Visibility = Visibility.Visible;
@@ -613,58 +876,165 @@ public partial class MainWindow : Window
     private void ApplyTheme(bool isLight, bool save = true)
     {
         _isLightTheme = isLight;
-        var res = Application.Current.Resources;
+        App.ApplyThemeResources(isLight);
+        BtnTheme.Content = isLight ? "🌙 تم شب" : "☀️ تم روز";
 
-        void SetBrush(string key, string hex) =>
-            res[key] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
-
-        if (isLight)
+        if (save)
         {
-            SetBrush("BgDark", "#F1F5F9");
-            SetBrush("SurfaceCard", "#FFFFFF");
-            SetBrush("SurfaceElevated", "#E2E8F0");
-            SetBrush("BorderSubtle", "#CBD5E1");
-            SetBrush("ChannelSelectedBg", "#DBEAFE");
-            SetBrush("ChannelNumBg", "#E0F2FE");
-            SetBrush("LogoPlaceholderBg", "#E2E8F0");
-            SetBrush("ScrollThumbBrush", "#94A3B8");
-            SetBrush("TextPrimary", "#0F172A");
-            SetBrush("TextSecondary", "#475569");
-            SetBrush("AccentSky", "#0284C7");
-            BtnTheme.Content = "🌙 تم شب";
+            var s = SettingsService.Load();
+            s.IsLightTheme = isLight;
+            SettingsService.Save(s);
+        }
+    }
+
+    // --- Lock / Switch Account ---
+    private void BtnLock_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isFullscreen) ToggleFullscreen();
+        if (_recorder.IsRecording) _recorder.Stop();
+        StopRadioBeatVisualizer();
+        MpvPlayer.StopPlayback();
+        AuthService.SaveRememberedSession(null);
+
+        Hide();
+        var login = new LoginWindow();
+        if (login.ShowDialog() == true && login.AuthenticatedSession != null)
+        {
+            _session = login.AuthenticatedSession;
+            ApplySessionPermissions();
+            Show();
+            Activate();
         }
         else
         {
-            SetBrush("BgDark", "#070B14");
-            SetBrush("SurfaceCard", "#101726");
-            SetBrush("SurfaceElevated", "#182338");
-            SetBrush("BorderSubtle", "#243450");
-            SetBrush("ChannelSelectedBg", "#1E3554");
-            SetBrush("ChannelNumBg", "#0B1220");
-            SetBrush("LogoPlaceholderBg", "#1E293B");
-            SetBrush("ScrollThumbBrush", "#334155");
-            SetBrush("TextPrimary", "#F8FAFC");
-            SetBrush("TextSecondary", "#94A3B8");
-            SetBrush("AccentSky", "#38BDF8");
-            BtnTheme.Content = "☀️ تم روز";
+            Application.Current.Shutdown();
         }
-
-        if (save)
-            SettingsService.Save(new AppSettings { IsLightTheme = isLight });
     }
 
-    // --- In-App Update ---
+    // --- Admin-Only Registered Gmail Users Manager ---
+    private void BtnAdminUsers_Click(object sender, RoutedEventArgs e)
+    {
+        if (!_session.IsAdmin) return;
+
+        var win = new Window
+        {
+            Title = "مدیریت کاربران ثبت‌نام‌شده (جیمیل)",
+            Width = 480,
+            Height = 440,
+            Owner = this,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            FlowDirection = FlowDirection.RightToLeft,
+            FontFamily = (FontFamily)FindResource("FontBody"),
+            Background = (Brush)FindResource("SurfaceCard"),
+            ResizeMode = ResizeMode.NoResize
+        };
+
+        var root = new DockPanel { Margin = new Thickness(16) };
+        var header = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
+        header.Children.Add(new TextBlock
+        {
+            Text = "👥 کاربران دارای حساب جیمیل",
+            Foreground = (Brush)FindResource("TextPrimary"),
+            FontSize = 15,
+            FontWeight = FontWeights.Bold
+        });
+        header.Children.Add(new TextBlock
+        {
+            Text = "فقط مدیر سیستم به این بخش و بخش به‌روزرسانی دسترسی دارد.",
+            Foreground = (Brush)FindResource("TextSecondary"),
+            FontSize = 11,
+            Margin = new Thickness(0, 3, 0, 0)
+        });
+        DockPanel.SetDock(header, Dock.Top);
+        root.Children.Add(header);
+
+        var btnRow = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Left,
+            Margin = new Thickness(0, 12, 0, 0)
+        };
+        var btnDelete = new Button
+        {
+            Content = "🗑 حذف کاربر انتخاب‌شده",
+            Style = (Style)FindResource("ActionButtonStyle"),
+            Margin = new Thickness(0, 0, 8, 0)
+        };
+        var btnClose = new Button
+        {
+            Content = "بستن",
+            Style = (Style)FindResource("PrimaryPlayButtonStyle")
+        };
+        btnClose.Click += (_, _) => win.Close();
+        btnRow.Children.Add(btnDelete);
+        btnRow.Children.Add(btnClose);
+        DockPanel.SetDock(btnRow, Dock.Bottom);
+        root.Children.Add(btnRow);
+
+        var list = new ListBox
+        {
+            Background = (Brush)FindResource("BgDark"),
+            BorderBrush = (Brush)FindResource("BorderSubtle"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            FontSize = 12.5
+        };
+
+        void RefreshUsers()
+        {
+            list.Items.Clear();
+            var users = AuthService.GetRegisteredUsers();
+            if (users.Count == 0)
+            {
+                list.Items.Add("هنوز کاربری با جیمیل ثبت‌نام نکرده است.");
+                btnDelete.IsEnabled = false;
+                return;
+            }
+            btnDelete.IsEnabled = true;
+            foreach (var u in users)
+            {
+                list.Items.Add(new ListBoxItem
+                {
+                    Content = $"{u.DisplayName}  —  {u.Email}",
+                    Tag = u.Email,
+                    Foreground = (Brush)FindResource("TextPrimary"),
+                    Padding = new Thickness(8, 6, 8, 6)
+                });
+            }
+        }
+
+        btnDelete.Click += (_, _) =>
+        {
+            if (list.SelectedItem is ListBoxItem item && item.Tag is string email)
+            {
+                if (MessageBox.Show($"حساب کاربری {email} حذف شود؟", "حذف کاربر", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                {
+                    AuthService.DeleteUser(email);
+                    RefreshUsers();
+                }
+            }
+        };
+
+        RefreshUsers();
+        root.Children.Add(list);
+        win.Content = root;
+        win.ShowDialog();
+    }
+
+    // --- Admin-Only In-App Update ---
     private void BtnUpdate_Click(object sender, RoutedEventArgs e)
     {
+        if (!_session.IsAdmin) return;
+
         var curVer = UpdateService.GetCurrentVersion();
         var win = new Window
         {
-            Title = "به‌روزرسانی PARS IPTV",
+            Title = "به‌روزرسانی PARS IPTV (ویژه مدیر)",
             Width = 430,
             SizeToContent = SizeToContent.Height,
             Owner = this,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             FlowDirection = FlowDirection.RightToLeft,
+            FontFamily = (FontFamily)FindResource("FontBody"),
             Background = (Brush)FindResource("SurfaceCard"),
             ResizeMode = ResizeMode.NoResize
         };
@@ -782,6 +1152,7 @@ public partial class MainWindow : Window
             Owner = this,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             FlowDirection = FlowDirection.RightToLeft,
+            FontFamily = (FontFamily)FindResource("FontBody"),
             Background = (Brush)FindResource("SurfaceCard"),
             ResizeMode = ResizeMode.NoResize
         };
@@ -799,13 +1170,18 @@ public partial class MainWindow : Window
                 Margin = new Thickness(0, 0, 0, 8),
                 Height = 40
             };
+            var action = opt.OnClick;
             btn.Click += (_, _) =>
             {
-                opt.OnClick();
+                action();
                 win.Close();
             };
             panel.Children.Add(btn);
         }
+
+        var cancel = new Button { Content = "بستن", Style = (Style)FindResource("ActionButtonStyle"), Height = 36, Margin = new Thickness(0, 4, 0, 0) };
+        cancel.Click += (_, _) => win.Close();
+        panel.Children.Add(cancel);
 
         win.Content = panel;
         win.ShowDialog();

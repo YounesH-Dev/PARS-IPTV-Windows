@@ -18,7 +18,8 @@ public static class M3uParser
         var lines = File.ReadAllLines(path, Encoding.UTF8);
         var result = new List<Channel>();
         string? pendingExtInf = null;
-        var index = 1;
+        var tvIndex = 1;
+        var radioIndex = 1;
 
         foreach (var raw in lines)
         {
@@ -42,21 +43,30 @@ public static class M3uParser
                     ? pendingExtInf[(commaIdx + 1)..].Trim()
                     : "";
 
+                var group = attrs.TryGetValue("group-title", out var g) && !string.IsNullOrEmpty(g) ? g : "سایر";
+                var mediaType = attrs.GetValueOrDefault("media-type", "");
+                var isRadio = mediaType.Equals("radio", StringComparison.OrdinalIgnoreCase)
+                    || group.Equals("رادیو", StringComparison.OrdinalIgnoreCase);
+
+                var currentNum = isRadio ? radioIndex++ : tvIndex++;
+
                 var name = !string.IsNullOrEmpty(titleAfterComma)
                     ? titleAfterComma
-                    : (attrs.TryGetValue("tvg-name", out var tn) && !string.IsNullOrEmpty(tn) ? tn : $"شبکه {index}");
+                    : (attrs.TryGetValue("tvg-name", out var tn) && !string.IsNullOrEmpty(tn)
+                        ? tn
+                        : (isRadio ? $"رادیو {currentNum}" : $"شبکه {currentNum}"));
 
                 result.Add(new Channel
                 {
-                    Number = index,
-                    NumberPersian = ToPersianDigits(index.ToString()),
+                    Number = currentNum,
+                    NumberPersian = ToPersianDigits(currentNum.ToString()),
                     TvgId = attrs.GetValueOrDefault("tvg-id", ""),
                     Name = name,
                     LogoUrl = attrs.GetValueOrDefault("tvg-logo", ""),
-                    Group = attrs.TryGetValue("group-title", out var g) && !string.IsNullOrEmpty(g) ? g : "سایر",
+                    Group = group,
+                    IsRadio = isRadio,
                     StreamUrl = line
                 });
-                index++;
                 pendingExtInf = null;
             }
         }

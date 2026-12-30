@@ -1,219 +1,219 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="IranInternational.uk" tvg-name="ایران اینترنشنال" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Iran_International.svg/960px-Iran_International.svg.png" tvg-country="GB" tvg-language="Persian" group-title="خبری",ایران اینترنشنال
+#EXTINF:-1 tvg-id="IranInternational.uk" tvg-name="ایران اینترنشنال" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Iran_International.svg/960px-Iran_International.svg.png" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="خبری",ایران اینترنشنال
 https://d234zyvf3b6a4t.cloudfront.net/out/v1/abe3211a88b84dafa7a48b8fb2678895/index.m3u8
-#EXTINF:-1 tvg-id="BBCPersian.uk" tvg-name="بی‌بی‌سی فارسی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/31/Logo_BBC_Persian.png" tvg-country="GB" tvg-language="Persian" group-title="خبری",بی‌بی‌سی فارسی
+#EXTINF:-1 tvg-id="BBCPersian.uk" tvg-name="بی‌بی‌سی فارسی" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/31/Logo_BBC_Persian.png" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="خبری",بی‌بی‌سی فارسی
 https://vs-hls-pushb-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_persian_tv/iptv_hd_abr_v1.m3u8
-#EXTINF:-1 tvg-id="VOAPersian.us" tvg-name="صدای آمریکا فارسی" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/VOA_logo_%28Tricolor%29.svg/250px-VOA_logo_%28Tricolor%29.svg.png" tvg-country="US" tvg-language="Persian" group-title="خبری",صدای آمریکا فارسی
+#EXTINF:-1 tvg-id="VOAPersian.us" tvg-name="صدای آمریکا فارسی" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/VOA_logo_%28Tricolor%29.svg/250px-VOA_logo_%28Tricolor%29.svg.png" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="خبری",صدای آمریکا فارسی
 https://voa-ingest.akamaized.net/hls/live/2033876/tvmc07/playlist.m3u8
-#EXTINF:-1 tvg-id="SimayeAzadi.uk" tvg-name="سیمای آزادی (تلویزیون ملی ایران)" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/0/09/Simaye_azadi_intv.jpg" tvg-country="GB" tvg-language="Persian" group-title="خبری",سیمای آزادی (تلویزیون ملی ایران)
+#EXTINF:-1 tvg-id="SimayeAzadi.uk" tvg-name="سیمای آزادی (تلویزیون ملی ایران)" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/0/09/Simaye_azadi_intv.jpg" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="خبری",سیمای آزادی (تلویزیون ملی ایران)
 https://simaytv.akamaized.net/hls/live/a162cb6c-3be1-4e57-87dc-a75a50b3b8d9/simayhls/index.m3u8
-#EXTINF:-1 tvg-id="RadioFarda.cz" tvg-name="رادیو فردا" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/6e/Radio_Farda_logo.png" tvg-country="CZ" tvg-language="Persian" group-title="خبری",رادیو فردا
+#EXTINF:-1 tvg-id="RadioFarda.cz" tvg-name="رادیو فردا" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/6e/Radio_Farda_logo.png" tvg-country="CZ" tvg-language="Persian" media-type="tv" group-title="خبری",رادیو فردا
 https://rferl-ingest.akamaized.net/hls/live/2121768/tvmc01/playlist_0360.m3u8
-#EXTINF:-1 tvg-id="IranWire.ir" tvg-name="ایران‌وایر" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/IranWire.svg/960px-IranWire.svg.png" tvg-country="IR" tvg-language="Persian" group-title="خبری",ایران‌وایر
+#EXTINF:-1 tvg-id="IranWire.ir" tvg-name="ایران‌وایر" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/IranWire.svg/960px-IranWire.svg.png" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری",ایران‌وایر
 https://irwhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ZedTV.ir" tvg-name="ضد تی‌وی" tvg-logo="https://thumb.wikimedia.org/wikipedia/fa/thumb/b/bc/ZED-LOGO-Farsi.png/250px-ZED-LOGO-Farsi.png" tvg-country="IR" tvg-language="Persian" group-title="خبری",ضد تی‌وی
+#EXTINF:-1 tvg-id="ZedTV.ir" tvg-name="ضد تی‌وی" tvg-logo="https://thumb.wikimedia.org/wikipedia/fa/thumb/b/bc/ZED-LOGO-Farsi.png/250px-ZED-LOGO-Farsi.png" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری",ضد تی‌وی
 https://zedhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="IraneFardaTV.uk" tvg-name="ایران فردا (دکتر نوری‌زاده)" tvg-logo="https://iranefardalive.com/wp-content/uploads/2026/03/icon-1-300x300.png" tvg-country="GB" tvg-language="Persian" group-title="خبری و سیاسی",ایران فردا (دکتر نوری‌زاده)
+#EXTINF:-1 tvg-id="IraneFardaTV.uk" tvg-name="ایران فردا (دکتر نوری‌زاده)" tvg-logo="https://iranefardalive.com/wp-content/uploads/2026/03/icon-1-300x300.png" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",ایران فردا (دکتر نوری‌زاده)
 https://iranefardalive.com/stream/live.m3u8
-#EXTINF:-1 tvg-id="ChannelOne.us" tvg-name="کانال یک (شهرام همایون)" tvg-logo="https://yt3.ggpht.com/vuynBjRjwEnAd9MRlRHzwv-WsV9WaeMadPjEDCEZB2w5ZqMCvGi2VggeU_AMZaFQqrW-kmFVwVU=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="خبری و سیاسی",کانال یک (شهرام همایون)
+#EXTINF:-1 tvg-id="ChannelOne.us" tvg-name="کانال یک (شهرام همایون)" tvg-logo="https://yt3.ggpht.com/vuynBjRjwEnAd9MRlRHzwv-WsV9WaeMadPjEDCEZB2w5ZqMCvGi2VggeU_AMZaFQqrW-kmFVwVU=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",کانال یک (شهرام همایون)
 https://spf-onetv-9i4j.cfberry.workers.dev/?url=https://ca-rt.onetv.app:8443/ChannelOne/index-0.m3u8
-#EXTINF:-1 tvg-id="ParsTV.ir" tvg-name="تلویزیون پارس" tvg-logo="https://yt3.googleusercontent.com/tDy44S_9x8RpkvtssU3iBfg5A1reDtCFBKeQKTca38hEyssErqyvwylC_lI0D2rnmMCC6lKz=s900-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="خبری و سیاسی",تلویزیون پارس
+#EXTINF:-1 tvg-id="ParsTV.ir" tvg-name="تلویزیون پارس" tvg-logo="https://yt3.googleusercontent.com/tDy44S_9x8RpkvtssU3iBfg5A1reDtCFBKeQKTca38hEyssErqyvwylC_lI0D2rnmMCC6lKz=s900-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون پارس
 https://livestream.5centscdn.com/parstvtvweb1/e8ac8f595b3003ea3d22178c05c67593.sdp/chunks.m3u8
-#EXTINF:-1 tvg-id="MihanTV.us" tvg-name="تلویزیون میهن" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nvTnjh6WRGzTazwgLwPATde_qpfRizpS67LUZO4Uv6qxQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="خبری و سیاسی",تلویزیون میهن
+#EXTINF:-1 tvg-id="MihanTV.us" tvg-name="تلویزیون میهن" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nvTnjh6WRGzTazwgLwPATde_qpfRizpS67LUZO4Uv6qxQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون میهن
 https://iptv.mihantv.com/mihantv/playlist_low/index.m3u8
-#EXTINF:-1 tvg-id="PulseTV.uk" tvg-name="پالس تی‌وی (سیما ثابت)" tvg-logo="https://yt3.ggpht.com/cYB0S5N6Q-baAEbRlVcLcZiZFgUi4cAP59Q-2WnjeEFhDqifvuMvYASYfbJr9B55q4Ro90jSwQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="GB" tvg-language="Persian" group-title="خبری و سیاسی",پالس تی‌وی (سیما ثابت)
+#EXTINF:-1 tvg-id="PulseTV.uk" tvg-name="پالس تی‌وی (سیما ثابت)" tvg-logo="https://yt3.ggpht.com/cYB0S5N6Q-baAEbRlVcLcZiZFgUi4cAP59Q-2WnjeEFhDqifvuMvYASYfbJr9B55q4Ro90jSwQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",پالس تی‌وی (سیما ثابت)
 https://pulsehls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="AmirFakhravarTV.us" tvg-name="تلویزیون امیر فخرآور (کنگره ملی ایرانیان)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_kf3eVUFZ-JRryF7XG4vVBvfTnYNDbIJJFiyTOeu4NjEhA=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="خبری و سیاسی",تلویزیون امیر فخرآور (کنگره ملی ایرانیان)
+#EXTINF:-1 tvg-id="AmirFakhravarTV.us" tvg-name="تلویزیون امیر فخرآور (کنگره ملی ایرانیان)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_kf3eVUFZ-JRryF7XG4vVBvfTnYNDbIJJFiyTOeu4NjEhA=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون امیر فخرآور (کنگره ملی ایرانیان)
 https://tv.iraniancongress.com/stream/tv.m3u8
-#EXTINF:-1 tvg-id="OmidDanaTV.ir" tvg-name="امید دانا تی‌وی (رودست)" tvg-logo="https://yt3.ggpht.com/KfCmioaxuN2wm_Oc-NyTx9_ZWaOMqo4RSb62CogI9Win4oK2bgRLflGSfhIJnz98OgOiFEx6GA=s88-c-k-c0x00ffffff-no-rj" tvg-country="SE" tvg-language="Persian" group-title="خبری و سیاسی",امید دانا تی‌وی (رودست)
+#EXTINF:-1 tvg-id="OmidDanaTV.ir" tvg-name="امید دانا تی‌وی (رودست)" tvg-logo="https://yt3.ggpht.com/KfCmioaxuN2wm_Oc-NyTx9_ZWaOMqo4RSb62CogI9Win4oK2bgRLflGSfhIJnz98OgOiFEx6GA=s88-c-k-c0x00ffffff-no-rj" tvg-country="SE" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",امید دانا تی‌وی (رودست)
 https://odhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="IraneAryaee.ir" tvg-name="ایران آریایی" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_m2JDfYsdbCZvgbefdF6OsYqduWynC_MabldwwhyQMBvA=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",ایران آریایی
+#EXTINF:-1 tvg-id="IraneAryaee.ir" tvg-name="ایران آریایی" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_m2JDfYsdbCZvgbefdF6OsYqduWynC_MabldwwhyQMBvA=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",ایران آریایی
 https://iranaryai.persiran.org/iranearyaeesd/index.m3u8
-#EXTINF:-1 tvg-id="DejTV.ir" tvg-name="دژ تی‌وی" tvg-logo="https://yt3.googleusercontent.com/u0EJjqfZxF5FZFbld5K7KpO3CbeO7_27YUAnY35Lje5FLl0p8pTAQsHelJM03adCgaCMPbT3=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",دژ تی‌وی
+#EXTINF:-1 tvg-id="DejTV.ir" tvg-name="دژ تی‌وی" tvg-logo="https://yt3.googleusercontent.com/u0EJjqfZxF5FZFbld5K7KpO3CbeO7_27YUAnY35Lje5FLl0p8pTAQsHelJM03adCgaCMPbT3=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",دژ تی‌وی
 https://rdejhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="MelligTV.ir" tvg-name="ملیگ تی‌وی (ملی‌گرایان مردم‌گرا)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_k9opBoBRTGUw0SxdRhk7fCrc0rQDiw3rEayatbeXs3qA=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",ملیگ تی‌وی (ملی‌گرایان مردم‌گرا)
+#EXTINF:-1 tvg-id="MelligTV.ir" tvg-name="ملیگ تی‌وی (ملی‌گرایان مردم‌گرا)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_k9opBoBRTGUw0SxdRhk7fCrc0rQDiw3rEayatbeXs3qA=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",ملیگ تی‌وی (ملی‌گرایان مردم‌گرا)
 https://mellihls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ProjectLeonTV.ir" tvg-name="پراجکت لئون" tvg-logo="https://yt3.ggpht.com/LlAYgTXCU05siOigmn_D9OSHGTsqjSgjUJbPCWKV6C_GlnuiY3GruyJcHT71roJ1dTUs08X1wg=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",پراجکت لئون
+#EXTINF:-1 tvg-id="ProjectLeonTV.ir" tvg-name="پراجکت لئون" tvg-logo="https://yt3.ggpht.com/LlAYgTXCU05siOigmn_D9OSHGTsqjSgjUJbPCWKV6C_GlnuiY3GruyJcHT71roJ1dTUs08X1wg=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",پراجکت لئون
 https://pleonhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="IranRepublicTV.ir" tvg-name="تلویزیون جمهوری ایران" tvg-logo="https://yt3.ggpht.com/okDMtgdGgVglb0LRQCruRiMkYMNw5B9pd94lm7xNRAJ_qQAikHU31LXeqCJaT23WjTku1ZBUWg=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",تلویزیون جمهوری ایران
+#EXTINF:-1 tvg-id="IranRepublicTV.ir" tvg-name="تلویزیون جمهوری ایران" tvg-logo="https://yt3.ggpht.com/okDMtgdGgVglb0LRQCruRiMkYMNw5B9pd94lm7xNRAJ_qQAikHU31LXeqCJaT23WjTku1ZBUWg=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون جمهوری ایران
 https://irrephls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="NahadeAzadi.ir" tvg-name="نهاد آزادی" tvg-logo="https://yt3.googleusercontent.com/qgPfpeRgJyhMus0OpJoKsV1aCwMph9YbS-VLdPwRxGra_jbS0A6jkNLHHjhgtADxfQx59S39OA=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="خبری و سیاسی",نهاد آزادی
+#EXTINF:-1 tvg-id="NahadeAzadi.ir" tvg-name="نهاد آزادی" tvg-logo="https://yt3.googleusercontent.com/qgPfpeRgJyhMus0OpJoKsV1aCwMph9YbS-VLdPwRxGra_jbS0A6jkNLHHjhgtADxfQx59S39OA=s900-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",نهاد آزادی
 https://livestream.5centscdn.com/nahadeazadi/14a66ff6dca989d3a2eb0dc8cdb50892.sdp/chunks.m3u8
-#EXTINF:-1 tvg-id="IranianIsraelTV.il" tvg-name="تلویزیون ایرانیان اسرائیل (رادیو رن)" tvg-logo="https://radioran.co.il/images/logo-radioran.jpg" tvg-country="IL" tvg-language="Persian" group-title="خبری و سیاسی",تلویزیون ایرانیان اسرائیل (رادیو رن)
+#EXTINF:-1 tvg-id="IranianIsraelTV.il" tvg-name="تلویزیون ایرانیان اسرائیل (رادیو رن)" tvg-logo="https://radioran.co.il/images/logo-radioran.jpg" tvg-country="IL" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون ایرانیان اسرائیل (رادیو رن)
 https://streaminglive.co.il:3730/live/vdo/short.m3u8
-#EXTINF:-1 tvg-id="GrandCinema.ir" tvg-name="سینکس (گرند سینما)" tvg-logo="https://www.aparatchii.com/images/chanells-logo/grand-cinema.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",سینکس (گرند سینما)
+#EXTINF:-1 tvg-id="GrandCinema.ir" tvg-name="سینکس (گرند سینما)" tvg-logo="https://www.aparatchii.com/images/chanells-logo/grand-cinema.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",سینکس (گرند سینما)
 https://gcinemahls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="MetaFilmTV.ir" tvg-name="متافیلم تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/metafilm.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",متافیلم تی‌وی
+#EXTINF:-1 tvg-id="MetaFilmTV.ir" tvg-name="متافیلم تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/metafilm.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",متافیلم تی‌وی
 https://metafilmhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="T2Movies.us" tvg-name="طپش ۲ فیلم" tvg-logo="https://yt3.ggpht.com/RkeMn_bcoZln1x7U1llNpdpE-oEDeWFdrvOjV6IXgKVqbRNNPY3gDR20lzqM0p8gDQmOKymycg=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="فیلم و سریال",طپش ۲ فیلم
+#EXTINF:-1 tvg-id="T2Movies.us" tvg-name="طپش ۲ فیلم" tvg-logo="https://yt3.ggpht.com/RkeMn_bcoZln1x7U1llNpdpE-oEDeWFdrvOjV6IXgKVqbRNNPY3gDR20lzqM0p8gDQmOKymycg=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",طپش ۲ فیلم
 https://spf-onetv-9i4j.cfberry.workers.dev/?url=https://ca-rt.onetv.app/T2Movies/index-0.m3u8
-#EXTINF:-1 tvg-id="AVASeries.ir" tvg-name="آوا سریز" tvg-logo="https://yt3.googleusercontent.com/8htYIakRJnnyIymW9dKwuwZSYav5YND6wlQlQ-v6NelcyAmpNmOZDFAngGImtaa3O4pAVgMk6w=s72-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",آوا سریز
+#EXTINF:-1 tvg-id="AVASeries.ir" tvg-name="آوا سریز" tvg-logo="https://yt3.googleusercontent.com/8htYIakRJnnyIymW9dKwuwZSYav5YND6wlQlQ-v6NelcyAmpNmOZDFAngGImtaa3O4pAVgMk6w=s72-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",آوا سریز
 https://avaserieshls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="AfraFilm.ir" tvg-name="افرا فیلم" tvg-logo="https://yt3.ggpht.com/ppK_6YT-FfNphQRjj3PtJ2cccx5jLnINvxngEsSW5AnYJu3i6G9aRXLEuv0R0eYC2XzDYi6cAAc=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",افرا فیلم
+#EXTINF:-1 tvg-id="AfraFilm.ir" tvg-name="افرا فیلم" tvg-logo="https://yt3.ggpht.com/ppK_6YT-FfNphQRjj3PtJ2cccx5jLnINvxngEsSW5AnYJu3i6G9aRXLEuv0R0eYC2XzDYi6cAAc=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",افرا فیلم
 https://afrafhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="CafeFilm.ir" tvg-name="کافه فیلم" tvg-logo="https://www.aparatchii.com/images/chanells-logo/cafe-film.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",کافه فیلم
+#EXTINF:-1 tvg-id="CafeFilm.ir" tvg-name="کافه فیلم" tvg-logo="https://www.aparatchii.com/images/chanells-logo/cafe-film.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",کافه فیلم
 https://cafefhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ClassicTV.ir" tvg-name="کلاسیک تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/classic-tv.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",کلاسیک تی‌وی
+#EXTINF:-1 tvg-id="ClassicTV.ir" tvg-name="کلاسیک تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/classic-tv.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",کلاسیک تی‌وی
 https://clshls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="247Box.ir" tvg-name="۲۴۷ باکس (247BOX)" tvg-logo="https://i.imgur.com/t5AUthL.png" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",۲۴۷ باکس (247BOX)
+#EXTINF:-1 tvg-id="247Box.ir" tvg-name="۲۴۷ باکس (247BOX)" tvg-logo="https://i.imgur.com/t5AUthL.png" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",۲۴۷ باکس (247BOX)
 https://hls.247box.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="GoldStarTV.ir" tvg-name="گلد استار تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/gold-star-tv.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",گلد استار تی‌وی
+#EXTINF:-1 tvg-id="GoldStarTV.ir" tvg-name="گلد استار تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/gold-star-tv.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",گلد استار تی‌وی
 https://moviethls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="SL1.ir" tvg-name="اس‌ال ۱ (SL1)" tvg-logo="https://i.imgur.com/n9cuM2W.jpg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",اس‌ال ۱ (SL1)
+#EXTINF:-1 tvg-id="SL1.ir" tvg-name="اس‌ال ۱ (SL1)" tvg-logo="https://i.imgur.com/n9cuM2W.jpg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",اس‌ال ۱ (SL1)
 https://slonehls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="SL2.ir" tvg-name="اس‌ال ۲ (SL2)" tvg-logo="https://i.imgur.com/BVuUx5R.jpg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",اس‌ال ۲ (SL2)
+#EXTINF:-1 tvg-id="SL2.ir" tvg-name="اس‌ال ۲ (SL2)" tvg-logo="https://i.imgur.com/BVuUx5R.jpg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",اس‌ال ۲ (SL2)
 https://sltwohls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="OXIRTV.ir" tvg-name="اوکسیر تی‌وی" tvg-logo="https://i.imgur.com/q3cxxW3.jpg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",اوکسیر تی‌وی
+#EXTINF:-1 tvg-id="OXIRTV.ir" tvg-name="اوکسیر تی‌وی" tvg-logo="https://i.imgur.com/q3cxxW3.jpg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",اوکسیر تی‌وی
 https://hls.oxir.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="MaahTV.my" tvg-name="ماه تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/maah-live-tv.svg" tvg-country="MY" tvg-language="Persian" group-title="فیلم و سریال",ماه تی‌وی
+#EXTINF:-1 tvg-id="MaahTV.my" tvg-name="ماه تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/maah-live-tv.svg" tvg-country="MY" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",ماه تی‌وی
 https://hls.maahtv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="AraxTV.ir" tvg-name="آراکس تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/araxtv.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",آراکس تی‌وی
+#EXTINF:-1 tvg-id="AraxTV.ir" tvg-name="آراکس تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/araxtv.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",آراکس تی‌وی
 https://araxhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ArkoTV.ir" tvg-name="آرکو تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/arko.svg" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",آرکو تی‌وی
+#EXTINF:-1 tvg-id="ArkoTV.ir" tvg-name="آرکو تی‌وی" tvg-logo="https://www.aparatchii.com/images/chanells-logo/arko.svg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",آرکو تی‌وی
 https://arkhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="MTCTV.ir" tvg-name="ام‌تی‌سی تی‌وی (MTC)" tvg-logo="https://i.imgur.com/JxoAR4j.png" tvg-country="IR" tvg-language="Persian" group-title="فیلم و سریال",ام‌تی‌سی تی‌وی (MTC)
+#EXTINF:-1 tvg-id="MTCTV.ir" tvg-name="ام‌تی‌سی تی‌وی (MTC)" tvg-logo="https://i.imgur.com/JxoAR4j.png" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",ام‌تی‌سی تی‌وی (MTC)
 https://mtchls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PMC.ae" tvg-name="پی ام سی (PMC)" tvg-logo="https://www.aparatchii.com/images/chanells-logo/pmc.png" tvg-country="AE" tvg-language="Persian" group-title="موسیقی",پی ام سی (PMC)
+#EXTINF:-1 tvg-id="PMC.ae" tvg-name="پی ام سی (PMC)" tvg-logo="https://www.aparatchii.com/images/chanells-logo/pmc.png" tvg-country="AE" tvg-language="Persian" media-type="tv" group-title="موسیقی",پی ام سی (PMC)
 https://pmchls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PMCRoyale.ae" tvg-name="پی ام سی رویال" tvg-logo="https://www.aparatchii.com/images/chanells-logo/pmc.png" tvg-country="AE" tvg-language="Persian" group-title="موسیقی",پی ام سی رویال
+#EXTINF:-1 tvg-id="PMCRoyale.ae" tvg-name="پی ام سی رویال" tvg-logo="https://www.aparatchii.com/images/chanells-logo/pmc.png" tvg-country="AE" tvg-language="Persian" media-type="tv" group-title="موسیقی",پی ام سی رویال
 https://pmcrohls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="Navahang.us" tvg-name="نواهنگ" tvg-logo="" tvg-country="US" tvg-language="Persian" group-title="موسیقی",نواهنگ
+#EXTINF:-1 tvg-id="Navahang.us" tvg-name="نواهنگ" tvg-logo="" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="موسیقی",نواهنگ
 https://hls.navahang.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="SunMusic.ir" tvg-name="سان موزیک" tvg-logo="" tvg-country="US" tvg-language="Persian" group-title="موسیقی",سان موزیک
+#EXTINF:-1 tvg-id="SunMusic.ir" tvg-name="سان موزیک" tvg-logo="" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="موسیقی",سان موزیک
 https://hls.sunmusic.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="AFNMusic.us" tvg-name="آ اف ان موزیک (تصویر ایران ۲)" tvg-logo="" tvg-country="US" tvg-language="Persian" group-title="موسیقی",آ اف ان موزیک (تصویر ایران ۲)
+#EXTINF:-1 tvg-id="AFNMusic.us" tvg-name="آ اف ان موزیک (تصویر ایران ۲)" tvg-logo="" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="موسیقی",آ اف ان موزیک (تصویر ایران ۲)
 https://bozztv.com/1gbw5/tintv2/tintv2/playlist.m3u8
-#EXTINF:-1 tvg-id="T2America.us" tvg-name="تی ۲ (T2)" tvg-logo="" tvg-country="US" tvg-language="Persian" group-title="موسیقی",تی ۲ (T2)
+#EXTINF:-1 tvg-id="T2America.us" tvg-name="تی ۲ (T2)" tvg-logo="" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="موسیقی",تی ۲ (T2)
 https://spf-onetv-9i4j.cfberry.workers.dev/?url=https://ca-rt.onetv.app/T2America/index-0.m3u8
-#EXTINF:-1 tvg-id="PersianaFamily.fr" tvg-name="پرشیانا خانواده (Family)" tvg-logo="https://persianagroup.tv/assets/logos/family.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا خانواده (Family)
+#EXTINF:-1 tvg-id="PersianaFamily.fr" tvg-name="پرشیانا خانواده (Family)" tvg-logo="https://persianagroup.tv/assets/logos/family.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا خانواده (Family)
 https://familyhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaSeries.fr" tvg-name="پرشیانا سریال (Series)" tvg-logo="https://persianagroup.tv/assets/logos/series.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا سریال (Series)
+#EXTINF:-1 tvg-id="PersianaSeries.fr" tvg-name="پرشیانا سریال (Series)" tvg-logo="https://persianagroup.tv/assets/logos/series.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا سریال (Series)
 https://onehls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaCinema.fr" tvg-name="پرشیانا سینما (Cinema)" tvg-logo="https://persianagroup.tv/assets/logos/cinema.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا سینما (Cinema)
+#EXTINF:-1 tvg-id="PersianaCinema.fr" tvg-name="پرشیانا سینما (Cinema)" tvg-logo="https://persianagroup.tv/assets/logos/cinema.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا سینما (Cinema)
 https://cinehls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaKorea.fr" tvg-name="پرشیانا کره (Korea)" tvg-logo="https://persianagroup.tv/assets/logos/korea.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا کره (Korea)
+#EXTINF:-1 tvg-id="PersianaKorea.fr" tvg-name="پرشیانا کره (Korea)" tvg-logo="https://persianagroup.tv/assets/logos/korea.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا کره (Korea)
 https://korhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaPlus.fr" tvg-name="پرشیانا پلاس (Persiana+)" tvg-logo="https://persianagroup.tv/assets/logos/plus.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا پلاس (Persiana+)
+#EXTINF:-1 tvg-id="PersianaPlus.fr" tvg-name="پرشیانا پلاس (Persiana+)" tvg-logo="https://persianagroup.tv/assets/logos/plus.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا پلاس (Persiana+)
 https://euhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaIranian.fr" tvg-name="پرشیانا ایرانی (Iranian)" tvg-logo="https://persianagroup.tv/assets/logos/iranian.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا ایرانی (Iranian)
+#EXTINF:-1 tvg-id="PersianaIranian.fr" tvg-name="پرشیانا ایرانی (Iranian)" tvg-logo="https://persianagroup.tv/assets/logos/iranian.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا ایرانی (Iranian)
 https://irhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaComedy.fr" tvg-name="پرشیانا کمدی (Comedy)" tvg-logo="https://persianagroup.tv/assets/logos/comedy.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا کمدی (Comedy)
+#EXTINF:-1 tvg-id="PersianaComedy.fr" tvg-name="پرشیانا کمدی (Comedy)" tvg-logo="https://persianagroup.tv/assets/logos/comedy.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا کمدی (Comedy)
 https://comedyhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaReality.fr" tvg-name="پرشیانا ریلیتی (Reality)" tvg-logo="https://persianagroup.tv/assets/logos/reality.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا ریلیتی (Reality)
+#EXTINF:-1 tvg-id="PersianaReality.fr" tvg-name="پرشیانا ریلیتی (Reality)" tvg-logo="https://persianagroup.tv/assets/logos/reality.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا ریلیتی (Reality)
 https://realhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaTurkiye.fr" tvg-name="پرشیانا ترکیه (Türkiye)" tvg-logo="https://persianagroup.tv/assets/logos/turkey.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا ترکیه (Türkiye)
+#EXTINF:-1 tvg-id="PersianaTurkiye.fr" tvg-name="پرشیانا ترکیه (Türkiye)" tvg-logo="https://persianagroup.tv/assets/logos/turkey.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا ترکیه (Türkiye)
 https://turkhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaMedical.fr" tvg-name="پرشیانا پزشکی (Medical)" tvg-logo="https://persianagroup.tv/assets/logos/medical.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا پزشکی (Medical)
+#EXTINF:-1 tvg-id="PersianaMedical.fr" tvg-name="پرشیانا پزشکی (Medical)" tvg-logo="https://persianagroup.tv/assets/logos/medical.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا پزشکی (Medical)
 https://phd2hls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaDocs.fr" tvg-name="پرشیانا مستند (Docs)" tvg-logo="https://persianagroup.tv/assets/logos/docs.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا مستند (Docs)
+#EXTINF:-1 tvg-id="PersianaDocs.fr" tvg-name="پرشیانا مستند (Docs)" tvg-logo="https://persianagroup.tv/assets/logos/docs.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا مستند (Docs)
 https://scihls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaJunior.fr" tvg-name="پرشیانا کودک (Junior)" tvg-logo="https://persianagroup.tv/assets/logos/junior.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا کودک (Junior)
+#EXTINF:-1 tvg-id="PersianaJunior.fr" tvg-name="پرشیانا کودک (Junior)" tvg-logo="https://persianagroup.tv/assets/logos/junior.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا کودک (Junior)
 https://junhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaFight.fr" tvg-name="پرشیانا رزمی (Fight)" tvg-logo="https://persianagroup.tv/assets/logos/fight.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا رزمی (Fight)
+#EXTINF:-1 tvg-id="PersianaFight.fr" tvg-name="پرشیانا رزمی (Fight)" tvg-logo="https://persianagroup.tv/assets/logos/fight.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا رزمی (Fight)
 https://fighthls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaMusic.fr" tvg-name="پرشیانا موزیک (Music)" tvg-logo="https://persianagroup.tv/assets/logos/music.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا موزیک (Music)
+#EXTINF:-1 tvg-id="PersianaMusic.fr" tvg-name="پرشیانا موزیک (Music)" tvg-logo="https://persianagroup.tv/assets/logos/music.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا موزیک (Music)
 https://musichls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaNostalgia.fr" tvg-name="پرشیانا نوستالژی (Nostalgia)" tvg-logo="https://persianagroup.tv/assets/logos/nostalgia.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا نوستالژی (Nostalgia)
+#EXTINF:-1 tvg-id="PersianaNostalgia.fr" tvg-name="پرشیانا نوستالژی (Nostalgia)" tvg-logo="https://persianagroup.tv/assets/logos/nostalgia.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا نوستالژی (Nostalgia)
 https://noshls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaFolk.fr" tvg-name="پرشیانا سنتی (Folk)" tvg-logo="https://persianagroup.tv/assets/logos/folk.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا سنتی (Folk)
+#EXTINF:-1 tvg-id="PersianaFolk.fr" tvg-name="پرشیانا سنتی (Folk)" tvg-logo="https://persianagroup.tv/assets/logos/folk.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا سنتی (Folk)
 https://sonhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaSetMix.fr" tvg-name="پرشیانا ست میکس (SetMix)" tvg-logo="https://persianagroup.tv/assets/logos/setmix.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا ست میکس (SetMix)
+#EXTINF:-1 tvg-id="PersianaSetMix.fr" tvg-name="پرشیانا ست میکس (SetMix)" tvg-logo="https://persianagroup.tv/assets/logos/setmix.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا ست میکس (SetMix)
 https://setmixhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaTravel.fr" tvg-name="پرشیانا سفر (Travel)" tvg-logo="https://persianagroup.tv/assets/logos/travel.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا سفر (Travel)
+#EXTINF:-1 tvg-id="PersianaTravel.fr" tvg-name="پرشیانا سفر (Travel)" tvg-logo="https://persianagroup.tv/assets/logos/travel.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا سفر (Travel)
 https://ptravelhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaPodcast.fr" tvg-name="پرشیانا پادکست (Podcast)" tvg-logo="https://persianagroup.tv/assets/logos/podcast.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا پادکست (Podcast)
+#EXTINF:-1 tvg-id="PersianaPodcast.fr" tvg-name="پرشیانا پادکست (Podcast)" tvg-logo="https://persianagroup.tv/assets/logos/podcast.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا پادکست (Podcast)
 https://podhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaRap.fr" tvg-name="پرشیانا رپ (Rap)" tvg-logo="https://persianagroup.tv/assets/logos/rap.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا رپ (Rap)
+#EXTINF:-1 tvg-id="PersianaRap.fr" tvg-name="پرشیانا رپ (Rap)" tvg-logo="https://persianagroup.tv/assets/logos/rap.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا رپ (Rap)
 https://raphls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaVoyage.fr" tvg-name="پرشیانا ویاژ (Voyage)" tvg-logo="https://persianagroup.tv/assets/logos/voyage.png" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا ویاژ (Voyage)
+#EXTINF:-1 tvg-id="PersianaVoyage.fr" tvg-name="پرشیانا ویاژ (Voyage)" tvg-logo="https://persianagroup.tv/assets/logos/voyage.png" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا ویاژ (Voyage)
 https://voyhls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="PersianaChina.fr" tvg-name="پرشیانا چین" tvg-logo="https://www.aparatchii.com/images/chanells-logo/persiana/persiana-china.svg" tvg-country="FR" tvg-language="Persian" group-title="گروه پرشیانا",پرشیانا چین
+#EXTINF:-1 tvg-id="PersianaChina.fr" tvg-name="پرشیانا چین" tvg-logo="https://www.aparatchii.com/images/chanells-logo/persiana/persiana-china.svg" tvg-country="FR" tvg-language="Persian" media-type="tv" group-title="گروه پرشیانا",پرشیانا چین
 https://chinahls.persiana.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="TapeshTV.us" tvg-name="طپش (علیرضا امیرقاسمی)" tvg-logo="https://yt3.ggpht.com/RkeMn_bcoZln1x7U1llNpdpE-oEDeWFdrvOjV6IXgKVqbRNNPY3gDR20lzqM0p8gDQmOKymycg=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="عمومی و سرگرمی",طپش (علیرضا امیرقاسمی)
+#EXTINF:-1 tvg-id="TapeshTV.us" tvg-name="طپش (علیرضا امیرقاسمی)" tvg-logo="https://yt3.ggpht.com/RkeMn_bcoZln1x7U1llNpdpE-oEDeWFdrvOjV6IXgKVqbRNNPY3gDR20lzqM0p8gDQmOKymycg=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",طپش (علیرضا امیرقاسمی)
 https://hls.tapeshtv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="ITN.us" tvg-name="آی‌تی‌ان (حمید شب‌خیز)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nm4vFW_YRIQATpXHMQQMPMAK68EEXeodTVDppMR2gg4g=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="عمومی و سرگرمی",آی‌تی‌ان (حمید شب‌خیز)
+#EXTINF:-1 tvg-id="ITN.us" tvg-name="آی‌تی‌ان (حمید شب‌خیز)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nm4vFW_YRIQATpXHMQQMPMAK68EEXeodTVDppMR2gg4g=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",آی‌تی‌ان (حمید شب‌خیز)
 https://itnhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="OmideIran.us" tvg-name="امید ایران (نادر رفیعی)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_ljxMZVY_p-1aAMRsMqwB1qttrr_4z2hsHKeg3St-MaiQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" group-title="عمومی و سرگرمی",امید ایران (نادر رفیعی)
+#EXTINF:-1 tvg-id="OmideIran.us" tvg-name="امید ایران (نادر رفیعی)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_ljxMZVY_p-1aAMRsMqwB1qttrr_4z2hsHKeg3St-MaiQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",امید ایران (نادر رفیعی)
 https://oitnhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="TinTV.us" tvg-name="تصویر ایران (TIN TV)" tvg-logo="https://i.imgur.com/hMqGs94.png" tvg-country="US" tvg-language="Persian" group-title="عمومی و سرگرمی",تصویر ایران (TIN TV)
+#EXTINF:-1 tvg-id="TinTV.us" tvg-name="تصویر ایران (TIN TV)" tvg-logo="https://i.imgur.com/hMqGs94.png" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",تصویر ایران (TIN TV)
 https://bozztv.com/1gbw5/tintv/tintv/chunklist.m3u8
-#EXTINF:-1 tvg-id="AVAFamily.ir" tvg-name="آوا فمیلی" tvg-logo="https://i.pinimg.com/736x/16/96/5a/16965ad632bc23692c8c1a946bd15f2a.jpg" tvg-country="IR" tvg-language="Persian" group-title="عمومی و سرگرمی",آوا فمیلی
+#EXTINF:-1 tvg-id="AVAFamily.ir" tvg-name="آوا فمیلی" tvg-logo="https://i.pinimg.com/736x/16/96/5a/16965ad632bc23692c8c1a946bd15f2a.jpg" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",آوا فمیلی
 https://familyhls.avatv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="4UTV.tr" tvg-name="فوریو تی‌وی (4U TV HD)" tvg-logo="https://yt3.ggpht.com/FU_4ZlMYJErpK90yVbvaHjtaRlw-fpr_ElXXXyQiHtnCoE9_A50qa-G5kI20APZHxq6wI-D3gto=s88-c-k-c0x00ffffff-no-rj" tvg-country="TR" tvg-language="Persian" group-title="عمومی و سرگرمی",فوریو تی‌وی (4U TV HD)
+#EXTINF:-1 tvg-id="4UTV.tr" tvg-name="فوریو تی‌وی (4U TV HD)" tvg-logo="https://yt3.ggpht.com/FU_4ZlMYJErpK90yVbvaHjtaRlw-fpr_ElXXXyQiHtnCoE9_A50qa-G5kI20APZHxq6wI-D3gto=s88-c-k-c0x00ffffff-no-rj" tvg-country="TR" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",فوریو تی‌وی (4U TV HD)
 https://hls.4utv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="4UFamily.tr" tvg-name="فوریو فمیلی (4U Family HD)" tvg-logo="https://yt3.ggpht.com/FU_4ZlMYJErpK90yVbvaHjtaRlw-fpr_ElXXXyQiHtnCoE9_A50qa-G5kI20APZHxq6wI-D3gto=s88-c-k-c0x00ffffff-no-rj" tvg-country="TR" tvg-language="Persian" group-title="عمومی و سرگرمی",فوریو فمیلی (4U Family HD)
+#EXTINF:-1 tvg-id="4UFamily.tr" tvg-name="فوریو فمیلی (4U Family HD)" tvg-logo="https://yt3.ggpht.com/FU_4ZlMYJErpK90yVbvaHjtaRlw-fpr_ElXXXyQiHtnCoE9_A50qa-G5kI20APZHxq6wI-D3gto=s88-c-k-c0x00ffffff-no-rj" tvg-country="TR" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",فوریو فمیلی (4U Family HD)
 https://familyhls.4utv.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="SetarehTV.uk" tvg-name="ستاره تی‌وی" tvg-logo="https://yt3.googleusercontent.com/dWBoCBFgVxs8ZxglwQTw8O-E4lx-1cEtyUD7lnt4-6GG9pfFu0hMOO0hV1gUO9iCWUriXYkqGTM=s900-c-k-c0x00ffffff-no-rj" tvg-country="GB" tvg-language="Persian" group-title="عمومی و سرگرمی",ستاره تی‌وی
+#EXTINF:-1 tvg-id="SetarehTV.uk" tvg-name="ستاره تی‌وی" tvg-logo="https://yt3.googleusercontent.com/dWBoCBFgVxs8ZxglwQTw8O-E4lx-1cEtyUD7lnt4-6GG9pfFu0hMOO0hV1gUO9iCWUriXYkqGTM=s900-c-k-c0x00ffffff-no-rj" tvg-country="GB" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",ستاره تی‌وی
 https://setarehhls.wns.live/hls/stream.m3u8
-#EXTINF:-1 tvg-id="YourTimeTV.ir" tvg-name="یور تایم تی‌وی" tvg-logo="https://yt3.ggpht.com/sBMgEqn2FTrnfmHuQx_UIGIqLVTHaYVlOvqW5zlJO5fQPz7JCtpytbUu0mJtIbDm_1PXWk0F=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" group-title="عمومی و سرگرمی",یور تایم تی‌وی
+#EXTINF:-1 tvg-id="YourTimeTV.ir" tvg-name="یور تایم تی‌وی" tvg-logo="https://yt3.ggpht.com/sBMgEqn2FTrnfmHuQx_UIGIqLVTHaYVlOvqW5zlJO5fQPz7JCtpytbUu0mJtIbDm_1PXWk0F=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",یور تایم تی‌وی
 https://live.yourtime.tv/hls/stream_ssd.m3u8
-#EXTINF:-1 tvg-id="RadioMojahed.ir" tvg-name="رادیو مجاهد" tvg-logo="https://radio.mojahedin.org/favicon.ico" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو مجاهد
+#EXTINF:-1 tvg-id="RadioMojahed.ir" tvg-name="رادیو مجاهد" tvg-logo="https://images.radio.co/station_logos/s830691c74.20180919070332.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو مجاهد
 https://s2.radio.co/s830691c74/listen
-#EXTINF:-1 tvg-id="RadioHamrah.us" tvg-name="رادیو همراه (Radio Hamrah)" tvg-logo="https://www.parsatv.com/index_files/channels/radiohamrah.jpg" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو همراه (Radio Hamrah)
+#EXTINF:-1 tvg-id="RadioHamrah.us" tvg-name="رادیو همراه (Radio Hamrah)" tvg-logo="https://www.parsatv.com/index_files/channels/radiohamrah.jpg" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو همراه (Radio Hamrah)
 https://stream-148.zeno.fm/nezaycc28vzuv
-#EXTINF:-1 tvg-id="RadioYar.us" tvg-name="رادیو یار (Radio Yar)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو یار (Radio Yar)
+#EXTINF:-1 tvg-id="RadioYar.us" tvg-name="رادیو یار (Radio Yar)" tvg-logo="https://images.zeno.fm/7XCVsr_ZE1q3fpPcrCpQD1prYmMrjHoCWo2u7sHhGYU/rs:fill:288:288/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvZDYxZWM4ZjMtZTI1NC00ODBmLWE1NzAtNTZhNjYxYjY0ZTllL2ltYWdlLz91PTE3MzgxNTc4NTMwMDA.webp" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو یار (Radio Yar)
 https://stream-170.zeno.fm/oyb5oh6ne3tuv
-#EXTINF:-1 tvg-id="RadioSarcheshmeh.us" tvg-name="رادیو سرچشمه (Sarcheshmeh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو سرچشمه (Sarcheshmeh)
+#EXTINF:-1 tvg-id="RadioSarcheshmeh.us" tvg-name="رادیو سرچشمه (Sarcheshmeh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو سرچشمه (Sarcheshmeh)
 http://sarcheshmeh.icdndhcp.com:18452/stream
-#EXTINF:-1 tvg-id="KIRN670.us" tvg-name="رادیو ۶۷۰ (KIRN 670 Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو ۶۷۰ (KIRN 670 Radio)
+#EXTINF:-1 tvg-id="KIRN670.us" tvg-name="رادیو ۶۷۰ (KIRN 670 Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو ۶۷۰ (KIRN 670 Radio)
 http://ice41.securenetsystems.net/KIRN
-#EXTINF:-1 tvg-id="RadioShadi.us" tvg-name="رادیو شادی (Radio Shadi)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو شادی (Radio Shadi)
+#EXTINF:-1 tvg-id="RadioShadi.us" tvg-name="رادیو شادی (Radio Shadi)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو شادی (Radio Shadi)
 https://ice9.securenetsystems.net/SHADI
-#EXTINF:-1 tvg-id="RadioNavahang.us" tvg-name="رادیو نواهنگ (Radio Navahang)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نواهنگ (Radio Navahang)
+#EXTINF:-1 tvg-id="RadioNavahang.us" tvg-name="رادیو نواهنگ (Radio Navahang)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو نواهنگ (Radio Navahang)
 https://navairan.com/;stream.nsv
-#EXTINF:-1 tvg-id="RadioFaaz.ir" tvg-name="رادیو فاز (Radio Faaz)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو فاز (Radio Faaz)
+#EXTINF:-1 tvg-id="RadioFaaz.ir" tvg-name="رادیو فاز (Radio Faaz)" tvg-logo="https://u.jimcdn.com/cms/o/s2b5bb3bcc3909d4b/userlayout/img/logo-faaz.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو فاز (Radio Faaz)
 http://www.radiofaaz.com:8000/radiofaaz
-#EXTINF:-1 tvg-id="RadioShoma.ae" tvg-name="رادیو شما (Radio Shoma)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو شما (Radio Shoma)
+#EXTINF:-1 tvg-id="RadioShoma.ae" tvg-name="رادیو شما (Radio Shoma)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو شما (Radio Shoma)
 https://stream.radiojar.com/rzcfw4cbsxquv
-#EXTINF:-1 tvg-id="RadioSrood.us" tvg-name="رادیو سرود (Radio Srood)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو سرود (Radio Srood)
+#EXTINF:-1 tvg-id="RadioSrood.us" tvg-name="رادیو سرود (Radio Srood)" tvg-logo="https://assets.cdn.srood.ca/static/icon/rs-main-page-logo.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو سرود (Radio Srood)
 http://stream.cloud.radiosrood.com:8000/live
-#EXTINF:-1 tvg-id="RadioFarda.cz" tvg-name="رادیو فردا (Radio Farda)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو فردا (Radio Farda)
+#EXTINF:-1 tvg-id="RadioFarda.cz" tvg-name="رادیو فردا (Radio Farda)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/6/6e/Radio_Farda_logo.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو فردا (Radio Farda)
 http://rfe21.akacast.akamaistream.net/7/751/437779/v1/ibb.akacast.akamaistream.net/rfe21
-#EXTINF:-1 tvg-id="IranIntlRadio.uk" tvg-name="رادیو ایران اینترنشنال (Iran Intl Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو ایران اینترنشنال (Iran Intl Radio)
+#EXTINF:-1 tvg-id="IranIntlRadio.uk" tvg-name="رادیو ایران اینترنشنال (Iran Intl Radio)" tvg-logo="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Iran_International.svg/960px-Iran_International.svg.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو ایران اینترنشنال (Iran Intl Radio)
 https://radio.iraninternational.app/iintl_c
-#EXTINF:-1 tvg-id="RadioParsa.us" tvg-name="رادیو پارسا (Radio Parsa)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو پارسا (Radio Parsa)
+#EXTINF:-1 tvg-id="RadioParsa.us" tvg-name="رادیو پارسا (Radio Parsa)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو پارسا (Radio Parsa)
 http://parsa.icdndhcp.com:18000/stream
-#EXTINF:-1 tvg-id="RadioMojdeh.us" tvg-name="رادیو مژده (Radio Mojdeh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو مژده (Radio Mojdeh)
+#EXTINF:-1 tvg-id="RadioMojdeh.us" tvg-name="رادیو مژده (Radio Mojdeh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو مژده (Radio Mojdeh)
 https://ic2326.c1261.fastserv.com/rm128
-#EXTINF:-1 tvg-id="SupremeMasterRadio.us" tvg-name="رادیو سوپریم مستر (SM Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو سوپریم مستر (SM Radio)
+#EXTINF:-1 tvg-id="SupremeMasterRadio.us" tvg-name="رادیو سوپریم مستر (SM Radio)" tvg-logo="https://suprememastertv.com/images/logo.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو سوپریم مستر (SM Radio)
 http://radio.suprememastertv.com:8000/128K
-#EXTINF:-1 tvg-id="RadioAvaTR.tr" tvg-name="رادیو آوا ترکیه (Radio Ava TR)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو آوا ترکیه (Radio Ava TR)
+#EXTINF:-1 tvg-id="RadioAvaTR.tr" tvg-name="رادیو آوا ترکیه (Radio Ava TR)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو آوا ترکیه (Radio Ava TR)
 http://play.markaradyo.com:8002/stream
-#EXTINF:-1 tvg-id="HamsafarRadio.se" tvg-name="رادیو همسفر (Hamsafar Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو همسفر (Hamsafar Radio)
+#EXTINF:-1 tvg-id="HamsafarRadio.se" tvg-name="رادیو همسفر (Hamsafar Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو همسفر (Hamsafar Radio)
 http://n07.radiojar.com/pyea7q9h5ehvv
-#EXTINF:-1 tvg-id="KalamehOmid.us" tvg-name="رادیو کلمه امید (Kalameh Omid)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو کلمه امید (Kalameh Omid)
+#EXTINF:-1 tvg-id="KalamehOmid.us" tvg-name="رادیو کلمه امید (Kalameh Omid)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو کلمه امید (Kalameh Omid)
 https://listen.radioking.com/radio/330505/stream/378796
-#EXTINF:-1 tvg-id="RadioSimorgh.ir" tvg-name="رادیو سیمرغ (موسیقی اصیل ایرانی)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو سیمرغ (موسیقی اصیل ایرانی)
+#EXTINF:-1 tvg-id="RadioSimorgh.ir" tvg-name="رادیو سیمرغ (موسیقی اصیل ایرانی)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو سیمرغ (موسیقی اصیل ایرانی)
 https://stream.zeno.fm/9svfnobkrxrvv
-#EXTINF:-1 tvg-id="RadioZZA.ir" tvg-name="رادیو زن زندگی آزادی (Radio ZZA)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو زن زندگی آزادی (Radio ZZA)
+#EXTINF:-1 tvg-id="RadioZZA.ir" tvg-name="رادیو زن زندگی آزادی (Radio ZZA)" tvg-logo="https://image.radioking.io/radios/526993/logo/0586ce95-5dac-4996-ba76-2a051f3dffe4.jpeg" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو زن زندگی آزادی (Radio ZZA)
 https://listen.radioking.com/radio/526993/stream/585379
-#EXTINF:-1 tvg-id="RadioYarPlus2AI.ir" tvg-name="رادیو یار پلاس ۲ (هوش مصنوعی) (Radio Yar Plus 2 (AI))" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو یار پلاس ۲ (هوش مصنوعی) (Radio Yar Plus 2 (AI))
+#EXTINF:-1 tvg-id="RadioYarPlus2AI.ir" tvg-name="رادیو یار پلاس ۲ (هوش مصنوعی) (Radio Yar Plus 2 (AI))" tvg-logo="https://images.zeno.fm/uqBFFhHClAuDfVunuQIJoSXPy3OlnXHUGEyXhzY-vqU/rs:fill:288:288/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvMWNjYzgzNTQtOWFkYi00ZjJjLTg4NmUtZmU4YzA5MDhiMWM5L2ltYWdlLz91PTE3NTc2MTE4MzkwMDA.webp" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو یار پلاس ۲ (هوش مصنوعی) (Radio Yar Plus 2 (AI))
 https://stream.zeno.fm/yxemzpoaocavv
-#EXTINF:-1 tvg-id="RadioYarPlus.ir" tvg-name="رادیو یار پلاس (Radio Yar Plus)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو یار پلاس (Radio Yar Plus)
+#EXTINF:-1 tvg-id="RadioYarPlus.ir" tvg-name="رادیو یار پلاس (Radio Yar Plus)" tvg-logo="https://images.zeno.fm/7XCVsr_ZE1q3fpPcrCpQD1prYmMrjHoCWo2u7sHhGYU/rs:fill:288:288/g:ce:0:0/aHR0cHM6Ly9wcm94eS56ZW5vLmZtL2NvbnRlbnQvc3RhdGlvbnMvZDYxZWM4ZjMtZTI1NC00ODBmLWE1NzAtNTZhNjYxYjY0ZTllL2ltYWdlLz91PTE3MzgxNTc4NTMwMDA.webp" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو یار پلاس (Radio Yar Plus)
 https://stream-171.zeno.fm/2jwyo983y49vv
-#EXTINF:-1 tvg-id="PersianNostalgiaRadio1.ir" tvg-name="رادیو نوستالژی فارسی ۱ (Persian Nostalgia Radio 1)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نوستالژی فارسی ۱ (Persian Nostalgia Radio 1)
+#EXTINF:-1 tvg-id="PersianNostalgiaRadio1.ir" tvg-name="رادیو نوستالژی فارسی ۱ (Persian Nostalgia Radio 1)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو نوستالژی فارسی ۱ (Persian Nostalgia Radio 1)
 https://stream.zeno.fm/yjq14yrnqiavv
-#EXTINF:-1 tvg-id="PersianNostalgiaRadio2.ir" tvg-name="رادیو نوستالژی فارسی ۲ (Persian Nostalgia Radio 2)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نوستالژی فارسی ۲ (Persian Nostalgia Radio 2)
+#EXTINF:-1 tvg-id="PersianNostalgiaRadio2.ir" tvg-name="رادیو نوستالژی فارسی ۲ (Persian Nostalgia Radio 2)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو نوستالژی فارسی ۲ (Persian Nostalgia Radio 2)
 https://stream.zeno.fm/zgnryqpihulvv
-#EXTINF:-1 tvg-id="PersianNostalgiaRadio3.ir" tvg-name="رادیو نوستالژی فارسی ۳ (Persian Nostalgia Radio 3)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نوستالژی فارسی ۳ (Persian Nostalgia Radio 3)
+#EXTINF:-1 tvg-id="PersianNostalgiaRadio3.ir" tvg-name="رادیو نوستالژی فارسی ۳ (Persian Nostalgia Radio 3)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو نوستالژی فارسی ۳ (Persian Nostalgia Radio 3)
 https://stream.zeno.fm/uzcveonohb4vv
-#EXTINF:-1 tvg-id="PersianNostalgiaRadio4.ir" tvg-name="رادیو نوستالژی فارسی ۴ (Persian Nostalgia Radio 4)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نوستالژی فارسی ۴ (Persian Nostalgia Radio 4)
+#EXTINF:-1 tvg-id="PersianNostalgiaRadio4.ir" tvg-name="رادیو نوستالژی فارسی ۴ (Persian Nostalgia Radio 4)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو نوستالژی فارسی ۴ (Persian Nostalgia Radio 4)
 https://stream.zeno.fm/ss1rybwmkauvv
-#EXTINF:-1 tvg-id="NavayeIranRadio.ir" tvg-name="رادیو نوای ایران (Navaye Iran Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو نوای ایران (Navaye Iran Radio)
+#EXTINF:-1 tvg-id="NavayeIranRadio.ir" tvg-name="رادیو نوای ایران (Navaye Iran Radio)" tvg-logo="https://images.radio.co/station_logos/sd07c718f1.20200726084749.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو نوای ایران (Navaye Iran Radio)
 https://s3.radio.co/sd07c718f1/listen
-#EXTINF:-1 tvg-id="LondonPersianRadio.ir" tvg-name="لندن پرشین رادیو (London Persian Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",لندن پرشین رادیو (London Persian Radio)
+#EXTINF:-1 tvg-id="LondonPersianRadio.ir" tvg-name="لندن پرشین رادیو (London Persian Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",لندن پرشین رادیو (London Persian Radio)
 https://stream.zeno.fm/c3kkavhhzd0uv
-#EXTINF:-1 tvg-id="RadioMelodieIran.ir" tvg-name="رادیو ملودی ایران (Radio Melodie Iran)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو ملودی ایران (Radio Melodie Iran)
+#EXTINF:-1 tvg-id="RadioMelodieIran.ir" tvg-name="رادیو ملودی ایران (Radio Melodie Iran)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو ملودی ایران (Radio Melodie Iran)
 http://global.citrus3.com:8234/stream
-#EXTINF:-1 tvg-id="RadioGavazang.ir" tvg-name="رادیو گاوازنگ (Radio Gavazang)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو گاوازنگ (Radio Gavazang)
+#EXTINF:-1 tvg-id="RadioGavazang.ir" tvg-name="رادیو گاوازنگ (Radio Gavazang)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو گاوازنگ (Radio Gavazang)
 https://stream.farsiradio.com/gavazang/index.m3u8
-#EXTINF:-1 tvg-id="PersianMixRadio.ir" tvg-name="رادیو پرژن میکس (Persian Mix Radio)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو پرژن میکس (Persian Mix Radio)
+#EXTINF:-1 tvg-id="PersianMixRadio.ir" tvg-name="رادیو پرژن میکس (Persian Mix Radio)" tvg-logo="https://images.radio.co/station_logos/s94270680e.20251011091354.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو پرژن میکس (Persian Mix Radio)
 https://s4.radio.co/s94270680e/listen
-#EXTINF:-1 tvg-id="RadioDel.ir" tvg-name="رادیو دل (Radio Del)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو دل (Radio Del)
+#EXTINF:-1 tvg-id="RadioDel.ir" tvg-name="رادیو دل (Radio Del)" tvg-logo="https://images.radio.co/station_logos/s7a9d101c1.20240105061355.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو دل (Radio Del)
 https://s3.radio.co/s7a9d101c1/listen
-#EXTINF:-1 tvg-id="RadioRooz.ir" tvg-name="رادیو روز (Radio Rooz)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو روز (Radio Rooz)
+#EXTINF:-1 tvg-id="RadioRooz.ir" tvg-name="رادیو روز (Radio Rooz)" tvg-logo="https://images.radio.co/station_logos/s44c31f45b.20201016020748.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو روز (Radio Rooz)
 https://streams.radio.co/s44c31f45b/listen
-#EXTINF:-1 tvg-id="RadioGheseh.ir" tvg-name="رادیو قصه (Radio Gheseh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو قصه (Radio Gheseh)
+#EXTINF:-1 tvg-id="RadioGheseh.ir" tvg-name="رادیو قصه (Radio Gheseh)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو قصه (Radio Gheseh)
 https://audio.radiogheseh.com/gheseh
-#EXTINF:-1 tvg-id="RadioShemroon.ir" tvg-name="رادیو شمیرون (Radio Shemroon)" tvg-logo="" tvg-country="IR" tvg-language="Persian" group-title="رادیو",رادیو شمیرون (Radio Shemroon)
+#EXTINF:-1 tvg-id="RadioShemroon.ir" tvg-name="رادیو شمیرون (Radio Shemroon)" tvg-logo="" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو شمیرون (Radio Shemroon)
 https://stream.zenolive.com/845mwpfnhvduv
