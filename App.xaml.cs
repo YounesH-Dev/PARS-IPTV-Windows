@@ -47,10 +47,10 @@ public partial class App : Application
             key.SetValue("URL Protocol", "");
 
             using var iconKey = key.CreateSubKey("DefaultIcon");
-            iconKey.SetValue("", $""{exePath}",0");
+            iconKey.SetValue("", $"\"{exePath}\",0");
 
             using var cmdKey = key.CreateSubKey(@"shell\open\command");
-            cmdKey.SetValue("", $""{exePath}" "%1"");
+            cmdKey.SetValue("", $"\"{exePath}\" \"%1\"");
         }
         catch
         {

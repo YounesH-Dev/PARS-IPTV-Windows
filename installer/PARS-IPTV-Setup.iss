@@ -44,4 +44,4 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChang
 Root: HKCR; Subkey: "parsiptv"; ValueType: string; ValueName: ""; ValueData: "URL:PARS IPTV Protocol"; Flags: uninsdeletekey
 Root: HKCR; Subkey: "parsiptv"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCR; Subkey: "parsiptv\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExeName},0"
-Root: HKCR; Subkey: "parsiptv\shell\open\command"; ValueType: string; ValueName: ""; ValueData: ""{app}\{#MyAppExeName}" "%1""
+Root: HKCR; Subkey: "parsiptv\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""
