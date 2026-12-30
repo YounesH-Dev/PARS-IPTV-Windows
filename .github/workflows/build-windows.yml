@@ -20,6 +20,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Read app version from csproj
+        id: ver
+        shell: pwsh
+        run: |
+          [xml]$proj = Get-Content "PARS-IPTV.csproj"
+          $v = $proj.Project.PropertyGroup.Version | Select-Object -First 1
+          if (-not $v) { $v = "2.2.0" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "tag=v$v" >> $env:GITHUB_OUTPUT
+
       - name: Set up .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -63,7 +73,6 @@ jobs:
             if (-not $src) {
               throw "Could not locate x64 libvlc.dll in build output or NuGet cache!"
             }
-            Write-Host "Copying LibVLC x64 runtime from $src to $targetLibVlc"
             New-Item -ItemType Directory -Force -Path $targetLibVlc | Out-Null
             Copy-Item -Path (Join-Path $src "*") -Destination $targetLibVlc -Recurse -Force
           }
@@ -90,13 +99,13 @@ jobs:
           }
           if (!(Test-Path $iscc)) { throw "Inno Setup compiler (ISCC.exe) not found!" }
           & $iscc "installer/PARS-IPTV-Setup.iss"
-          if (!(Test-Path "release_win/PARS-IPTV-Setup-v2.1.0.exe")) { throw "Setup EXE not generated!" }
+          if (!(Test-Path "release_win/PARS-IPTV-Setup-v${{ steps.ver.outputs.version }}.exe")) { throw "Setup EXE not generated!" }
 
       - name: Upload Windows Installer (Setup.exe)
         uses: actions/upload-artifact@v4
         with:
-          name: PARS-IPTV-Setup-v2.1.0
-          path: release_win/PARS-IPTV-Setup-v2.1.0.exe
+          name: PARS-IPTV-Setup-v${{ steps.ver.outputs.version }}
+          path: release_win/PARS-IPTV-Setup-v${{ steps.ver.outputs.version }}.exe
           retention-days: 30
 
       - name: Upload Portable Windows ZIP
@@ -106,10 +115,13 @@ jobs:
           path: release_win/PARS-IPTV-Windows-x64-Portable.zip
           retention-days: 30
 
-      - name: Create GitHub Release on Tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish GitHub Release (for In-App Auto-Updater)
+        if: github.event_name == 'push'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: PARS IPTV ${{ steps.ver.outputs.tag }}
+          make_latest: true
           files: |
-            release_win/PARS-IPTV-Setup-v2.1.0.exe
+            release_win/PARS-IPTV-Setup-v${{ steps.ver.outputs.version }}.exe
             release_win/PARS-IPTV-Windows-x64-Portable.zip

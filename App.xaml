@@ -7,6 +7,10 @@
         <SolidColorBrush x:Key="SurfaceCard" Color="#101726" />
         <SolidColorBrush x:Key="SurfaceElevated" Color="#182338" />
         <SolidColorBrush x:Key="BorderSubtle" Color="#243450" />
+        <SolidColorBrush x:Key="ChannelSelectedBg" Color="#1E3554" />
+        <SolidColorBrush x:Key="ChannelNumBg" Color="#0B1220" />
+        <SolidColorBrush x:Key="LogoPlaceholderBg" Color="#1E293B" />
+        <SolidColorBrush x:Key="ScrollThumbBrush" Color="#334155" />
         <SolidColorBrush x:Key="AccentSky" Color="#38BDF8" />
         <SolidColorBrush x:Key="AccentGold" Color="#F59E0B" />
         <SolidColorBrush x:Key="BoostGreen" Color="#22C55E" />
@@ -15,9 +19,9 @@
         <SolidColorBrush x:Key="TextSecondary" Color="#94A3B8" />
 
         <Style x:Key="ActionButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource SurfaceElevated}" />
-            <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
-            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceElevated}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtle}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Padding" Value="12,6" />
             <Setter Property="Margin" Value="3,0" />
@@ -37,11 +41,10 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentSky}" />
-                                <Setter TargetName="Bd" Property="Background" Value="#21314F" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentSky}" />
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.85" />
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.82" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -50,11 +53,36 @@
         </Style>
 
         <Style x:Key="PrimaryPlayButtonStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
-            <Setter Property="Background" Value="{StaticResource AccentSky}" />
-            <Setter Property="Foreground" Value="#070B14" />
-            <Setter Property="BorderBrush" Value="{StaticResource AccentSky}" />
+            <Setter Property="Background" Value="{DynamicResource AccentSky}" />
+            <Setter Property="Foreground" Value="#07101E" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentSky}" />
             <Setter Property="FontWeight" Value="Bold" />
             <Setter Property="Padding" Value="18,7" />
+        </Style>
+
+        <Style x:Key="CategoryChipStyle" TargetType="Button" BasedOn="{StaticResource ActionButtonStyle}">
+            <Setter Property="Padding" Value="11,5" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentSky}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
         <Style TargetType="ScrollBar">
@@ -70,7 +98,7 @@
                                     <Thumb>
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
-                                                <Border Background="#334155" CornerRadius="4" Margin="1" />
+                                                <Border Background="{DynamicResource ScrollThumbBrush}" CornerRadius="4" Margin="1" />
                                             </ControlTemplate>
                                         </Thumb.Template>
                                     </Thumb>
@@ -95,7 +123,7 @@
                                             <Thumb>
                                                 <Thumb.Template>
                                                     <ControlTemplate TargetType="Thumb">
-                                                        <Border Background="#334155" CornerRadius="3" Margin="1" />
+                                                        <Border Background="{DynamicResource ScrollThumbBrush}" CornerRadius="3" Margin="1" />
                                                     </ControlTemplate>
                                                 </Thumb.Template>
                                             </Thumb>

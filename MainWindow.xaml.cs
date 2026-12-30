@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -32,7 +33,9 @@ public partial class MainWindow : Window
     private string _selectedGroup = GroupAll;
     private readonly List<(string Group, Button Btn)> _categoryButtons = new();
 
-    private int _boostLevel = 0; // 0=OFF, 1=+4dB, 2=+8dB, 3=+12dB, 4=+15dB
+    private int _boostLevel = 0;
+    private Equalizer? _activeEqualizer;
+    private bool _isLightTheme = false; // 0=OFF, 1=+4dB, 2=+8dB, 3=+12dB, 4=+15dB
     private int _aspectIndex = 0;
     private bool _isFullscreen = false;
     private ResizeMode _prevResizeMode = ResizeMode.CanResize;
@@ -82,19 +85,31 @@ public partial class MainWindow : Window
                 Core.Initialize(AppContext.BaseDirectory);
             else
                 Core.Initialize();
+            var savedSettings = SettingsService.Load();
+            ApplyTheme(savedSettings.IsLightTheme, save: false);
+
             _libVlc = new LibVLC(
-                "--network-caching=1500",
+                "--network-caching=2000",
+                "--live-caching=1500",
                 "--http-reconnect",
+                "--aout=mmdevice,directsound",
+                "--audio-track=0",
                 $"--http-user-agent={HttpHelper.UserAgent}"
             );
             _mediaPlayer = new VlcMediaPlayer(_libVlc);
             VideoView.MediaPlayer = _mediaPlayer;
 
+            _mediaPlayer.ESAdded += (_, args) =>
+            {
+                if (args.Type == TrackType.Audio)
+                    Dispatcher.InvokeAsync(EnsureAudioTrackActive);
+            };
             _mediaPlayer.Playing += (_, _) => Dispatcher.Invoke(() =>
             {
                 BtnPlayPause.Content = "⏸ توقف";
                 if (_currentChannel != null)
                     TxtNowMeta.Text = $"{_currentChannel.Group} • در حال پخش";
+                EnsureAudioTrackActive();
             });
             _mediaPlayer.Paused += (_, _) => Dispatcher.Invoke(() =>
             {
@@ -262,7 +277,7 @@ public partial class MainWindow : Window
         }
     }
 
-    private void PlayChannel(Channel channel, string? overrideStreamUrl = null, string? qualityShortLabel = null)
+    private void PlayChannel(Channel channel, string? overrideStreamUrl = null, string? qualityShortLabel = null, string? audioSlaveUrl = null)
     {
         if (_libVlc == null || _mediaPlayer == null) return;
         if (_recorder.IsRecording && overrideStreamUrl == null) _recorder.Stop();
@@ -274,14 +289,53 @@ public partial class MainWindow : Window
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
         using var media = new Media(_libVlc, new Uri(urlToPlay));
+        media.AddOption(":audio-track=0");
+        if (!string.IsNullOrWhiteSpace(audioSlaveUrl))
+            media.AddOption($":input-slave={audioSlaveUrl}");
+
+        _mediaPlayer.Mute = false;
         _mediaPlayer.Play(media);
         ApplyBoostPreset(_boostLevel);
+        _ = EnsureAudioAfterDelayAsync(channel);
 
         if (overrideStreamUrl == null)
         {
             _ = LoadVariantsForCurrentChannelAsync(channel);
             _ = LoadEpgForCurrentChannelAsync(channel);
         }
+    }
+
+    private async Task EnsureAudioAfterDelayAsync(Channel expectedChannel)
+    {
+        foreach (var delayMs in new[] { 1200, 3000 })
+        {
+            await Task.Delay(delayMs);
+            if (_currentChannel != expectedChannel) return;
+            await Dispatcher.InvokeAsync(EnsureAudioTrackActive);
+        }
+    }
+
+    private void EnsureAudioTrackActive()
+    {
+        if (_mediaPlayer == null) return;
+        try
+        {
+            if (_mediaPlayer.Mute) _mediaPlayer.Mute = false;
+            var targetVol = BoostPresets[_boostLevel].Volume;
+            if (_mediaPlayer.Volume <= 0) _mediaPlayer.Volume = targetVol;
+
+            var tracks = _mediaPlayer.AudioTrackDescription;
+            if (tracks == null || tracks.Length == 0) return;
+
+            var validTracks = tracks.Where(t => t.Id != -1).ToList();
+            if (validTracks.Count == 0) return;
+
+            if (_mediaPlayer.AudioTrack == -1 || !validTracks.Any(t => t.Id == _mediaPlayer.AudioTrack))
+            {
+                _mediaPlayer.SetAudioTrack(validTracks[0].Id);
+            }
+        }
+        catch { }
     }
 
     private async Task LoadVariantsForCurrentChannelAsync(Channel channel)
@@ -372,22 +426,46 @@ public partial class MainWindow : Window
         if (_boostLevel == 0)
         {
             _mediaPlayer.UnsetEqualizer();
+            _activeEqualizer?.Dispose();
+            _activeEqualizer = null;
         }
         else
         {
-            using var eq = new Equalizer();
-            eq.SetPreamp(p.PreampDb);
-            eq.SetAmp(p.SubCut, 0);    // 60Hz sub-bass cut to prevent laptop speaker rattle
-            eq.SetAmp(p.VoiceLift, 4); // 1kHz speech clarity
-            eq.SetAmp(p.VoiceLift, 5); // 3kHz speech presence
-            _mediaPlayer.SetEqualizer(eq);
+            _activeEqualizer?.Dispose();
+            _activeEqualizer = new Equalizer();
+            _activeEqualizer.SetPreamp(p.PreampDb);
+            _activeEqualizer.SetAmp(p.SubCut, 0);    // 60Hz sub-bass cut to prevent laptop speaker rattle
+            _activeEqualizer.SetAmp(p.VoiceLift, 4); // 1kHz speech clarity
+            _activeEqualizer.SetAmp(p.VoiceLift, 5); // 3kHz speech presence
+            _mediaPlayer.SetEqualizer(_activeEqualizer);
         }
     }
 
     private void BtnBoost_Click(object sender, RoutedEventArgs e)
     {
         var items = BoostPresets.Select((p, idx) => (p.Label, idx == _boostLevel, (Action)(() => ApplyBoostPreset(idx)))).ToList();
-        ShowButtonMenuDialog("تقویت واقعی و تمیز صدا", "اکولایزر شفافیت گفتار + تقویت گین بدون خش‌خش برای اسپیکر لپ‌تاپ", items);
+        if (_mediaPlayer != null)
+        {
+            try
+            {
+                var tracks = _mediaPlayer.AudioTrackDescription?.Where(t => t.Id != -1).ToList();
+                if (tracks != null && tracks.Count > 0)
+                {
+                    foreach (var tr in tracks)
+                    {
+                        var tid = tr.Id;
+                        var label = $"🎵 ترک صدا: {tr.Name}";
+                        items.Add((label, _mediaPlayer.AudioTrack == tid, () =>
+                        {
+                            _mediaPlayer.Mute = false;
+                            _mediaPlayer.SetAudioTrack(tid);
+                        }));
+                    }
+                }
+            }
+            catch { }
+        }
+        ShowButtonMenuDialog("تقویت واقعی صدا و ترک صوتی", "اکولایزر شفافیت گفتار + انتخاب ترک صوتی شبکه", items);
     }
 
     // --- Manual Quality Selection ---
@@ -707,6 +785,170 @@ public partial class MainWindow : Window
             _fsHoverTimer.Stop();
             _fsHoverTimer = null;
         }
+    }
+
+    // --- Day / Night Theme ---
+    private void BtnTheme_Click(object sender, RoutedEventArgs e) => ApplyTheme(!_isLightTheme, save: true);
+
+    private void ApplyTheme(bool isLight, bool save = true)
+    {
+        _isLightTheme = isLight;
+        var res = Application.Current.Resources;
+
+        void SetBrush(string key, string hex) =>
+            res[key] = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));
+
+        if (isLight)
+        {
+            SetBrush("BgDark", "#F1F5F9");
+            SetBrush("SurfaceCard", "#FFFFFF");
+            SetBrush("SurfaceElevated", "#E2E8F0");
+            SetBrush("BorderSubtle", "#CBD5E1");
+            SetBrush("ChannelSelectedBg", "#DBEAFE");
+            SetBrush("ChannelNumBg", "#E0F2FE");
+            SetBrush("LogoPlaceholderBg", "#E2E8F0");
+            SetBrush("ScrollThumbBrush", "#94A3B8");
+            SetBrush("TextPrimary", "#0F172A");
+            SetBrush("TextSecondary", "#475569");
+            SetBrush("AccentSky", "#0284C7");
+            BtnTheme.Content = "🌙 تم شب";
+        }
+        else
+        {
+            SetBrush("BgDark", "#070B14");
+            SetBrush("SurfaceCard", "#101726");
+            SetBrush("SurfaceElevated", "#182338");
+            SetBrush("BorderSubtle", "#243450");
+            SetBrush("ChannelSelectedBg", "#1E3554");
+            SetBrush("ChannelNumBg", "#0B1220");
+            SetBrush("LogoPlaceholderBg", "#1E293B");
+            SetBrush("ScrollThumbBrush", "#334155");
+            SetBrush("TextPrimary", "#F8FAFC");
+            SetBrush("TextSecondary", "#94A3B8");
+            SetBrush("AccentSky", "#38BDF8");
+            BtnTheme.Content = "☀️ تم روز";
+        }
+
+        if (save)
+            SettingsService.Save(new AppSettings { IsLightTheme = isLight });
+    }
+
+    // --- In-App Update ---
+    private void BtnUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        var curVer = UpdateService.GetCurrentVersion();
+        var win = new Window
+        {
+            Title = "به‌روزرسانی PARS IPTV",
+            Width = 430,
+            SizeToContent = SizeToContent.Height,
+            Owner = this,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            FlowDirection = FlowDirection.RightToLeft,
+            Background = (Brush)FindResource("SurfaceCard"),
+            ResizeMode = ResizeMode.NoResize
+        };
+
+        var panel = new StackPanel { Margin = new Thickness(20) };
+        panel.Children.Add(new TextBlock
+        {
+            Text = "بررسی به‌روزرسانی برنامه",
+            Foreground = (Brush)FindResource("TextPrimary"),
+            FontSize = 15,
+            FontWeight = FontWeights.Bold
+        });
+        panel.Children.Add(new TextBlock
+        {
+            Text = $"نسخه فعلی نصب‌شده: {M3uParser.ToPersianDigits($"{curVer.Major}.{curVer.Minor}.{curVer.Build}")}",
+            Foreground = (Brush)FindResource("TextSecondary"),
+            FontSize = 12,
+            Margin = new Thickness(0, 6, 0, 10)
+        });
+
+        var statusTxt = new TextBlock
+        {
+            Text = "در حال اتصال به گیت‌هاب و بررسی آخرین نسخه...",
+            Foreground = (Brush)FindResource("AccentSky"),
+            FontSize = 12.5,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, 12)
+        };
+        panel.Children.Add(statusTxt);
+
+        var progressBar = new ProgressBar
+        {
+            Height = 10,
+            Minimum = 0,
+            Maximum = 100,
+            Visibility = Visibility.Collapsed,
+            Margin = new Thickness(0, 0, 0, 12)
+        };
+        panel.Children.Add(progressBar);
+
+        var btnInstall = new Button
+        {
+            Content = "⬇ دانلود و نصب خودکار نسخه جدید",
+            Style = (Style)FindResource("PrimaryPlayButtonStyle"),
+            Height = 40,
+            Margin = new Thickness(0, 0, 0, 8),
+            Visibility = Visibility.Collapsed
+        };
+        panel.Children.Add(btnInstall);
+
+        var btnOpenGitHub = new Button
+        {
+            Content = "🌐 باز کردن صفحه انتشار گیت‌هاب",
+            Style = (Style)FindResource("ActionButtonStyle"),
+            Height = 38,
+            Margin = new Thickness(0, 0, 0, 8)
+        };
+        btnOpenGitHub.Click += (_, _) => UpdateService.LaunchUrl(UpdateService.ReleasesPageUrl);
+        panel.Children.Add(btnOpenGitHub);
+
+        var btnClose = new Button
+        {
+            Content = "بستن",
+            Style = (Style)FindResource("ActionButtonStyle"),
+            Height = 36
+        };
+        btnClose.Click += (_, _) => win.Close();
+        panel.Children.Add(btnClose);
+
+        win.Content = panel;
+        win.Loaded += async (_, _) =>
+        {
+            var res = await UpdateService.CheckForUpdatesAsync();
+            statusTxt.Text = res.Message;
+            if (res.HasUpdate && !string.IsNullOrWhiteSpace(res.SetupDownloadUrl))
+            {
+                btnInstall.Visibility = Visibility.Visible;
+                btnInstall.Click += async (_, _) =>
+                {
+                    btnInstall.IsEnabled = false;
+                    progressBar.Visibility = Visibility.Visible;
+                    statusTxt.Text = "در حال دانلود فایل نصاب نسخه جدید...";
+                    try
+                    {
+                        var prog = new Progress<int>(p =>
+                        {
+                            progressBar.Value = p;
+                            statusTxt.Text = $"در حال دانلود نسخه جدید: {M3uParser.ToPersianDigits(p.ToString())}٪";
+                        });
+                        var setupPath = await UpdateService.DownloadInstallerAsync(res.SetupDownloadUrl, prog);
+                        statusTxt.Text = "دانلود کامل شد! در حال اجرای نصاب...";
+                        Process.Start(new ProcessStartInfo(setupPath) { UseShellExecute = true });
+                        Application.Current.Shutdown();
+                    }
+                    catch (Exception ex)
+                    {
+                        statusTxt.Text = $"خطا در دانلود: {ex.Message}";
+                        btnInstall.IsEnabled = true;
+                    }
+                };
+            }
+        };
+
+        win.ShowDialog();
     }
 
     // --- Reusable Disciplined Button Menu Dialog ---
