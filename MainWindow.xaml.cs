@@ -1,43 +1,34 @@
 using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Threading;
-using LibVLCSharp.Shared;
 using ParsIptvWin.Models;
 using ParsIptvWin.Services;
-using VlcMediaPlayer = LibVLCSharp.Shared.MediaPlayer;
 
 namespace ParsIptvWin;
 
 public partial class MainWindow : Window
 {
-    private const string GroupAll = "همه شبکه‌ها";
-
-    private LibVLC? _libVlc;
-    private VlcMediaPlayer? _mediaPlayer;
-    private readonly HlsStreamRecorder _recorder = new();
-
     private List<Channel> _allChannels = new();
     private List<Channel> _filteredChannels = new();
     private Channel? _currentChannel;
-    private ChannelEpg? _currentEpg;
-    private List<HlsQualityOption> _currentVariants = new();
+    private string _selectedGroup = "همه شبکه‌ها";
 
-    private string _selectedGroup = GroupAll;
-    private readonly List<(string Group, Button Btn)> _categoryButtons = new();
+    private List<HlsQualityOption> _currentVariants = new();
+    private ChannelEpg? _currentEpg;
+    private readonly HlsStreamRecorder _recorder = new();
 
     private int _boostLevel = 0;
-    private Equalizer? _activeEqualizer;
-    private bool _isLightTheme = false; // 0=OFF, 1=+4dB, 2=+8dB, 3=+12dB, 4=+15dB
+    private bool _isLightTheme = false;
     private int _aspectIndex = 0;
     private bool _isFullscreen = false;
+    private WindowState _prevWindowState = WindowState.Normal;
+    private WindowStyle _prevWindowStyle = WindowStyle.SingleBorderWindow;
     private ResizeMode _prevResizeMode = ResizeMode.CanResize;
     private DispatcherTimer? _fsHoverTimer;
     private DateTime _fsLastHoverUtc = DateTime.MinValue;
@@ -47,19 +38,16 @@ public partial class MainWindow : Window
 
     [DllImport("user32.dll")]
     private static extern bool GetCursorPos(out NativePoint lpPoint);
-    private WindowState _prevWindowState;
-    private WindowStyle _prevWindowStyle;
 
-    private static readonly (string Label, string ShortLabel, int Volume, float PreampDb, float SubCut, float VoiceLift)[] BoostPresets =
+    private static readonly (string Label, string ShortLabel, int Volume, string AfFilter)[] BoostPresets =
     {
-        ("خاموش (عادی ۱۰۰٪)", "تقویت صدا: خاموش", 100, 0f, 0f, 0f),
-        ("ملایم (+۴ dB)", "تقویت: +۴dB", 125, 3.5f, -1.0f, 1.0f),
-        ("متوسط (+۸ dB)", "تقویت: +۸dB", 150, 7.0f, -2.0f, 1.8f),
-        ("قوی (+۱۲ dB)", "تقویت: +۱۲dB", 175, 10.0f, -3.0f, 2.4f),
-        ("حداکثر تمیز (+۱۵ dB)", "تقویت: +۱۵dB", 200, 12.0f, -4.0f, 3.0f)
+        ("خاموش — صدای عادی (۱۰۰٪)", "تقویت صدا: خاموش", 100, ""),
+        ("تقویت ملایم (+۳۵٪ + شفافیت گفتار)", "تقویت صدا: +۳۵٪", 135, "lavfi=[equalizer=f=60:t=h:w=80:g=-3,equalizer=f=1000:t=q:w=1.5:g=3,equalizer=f=3000:t=q:w=1.5:g=3,alimiter=limit=0.95]"),
+        ("تقویت قوی (+۷۰٪ + لیمیتر ضدخش‌خش)", "تقویت صدا: +۷۰٪", 170, "lavfi=[equalizer=f=60:t=h:w=80:g=-4,equalizer=f=1000:t=q:w=1.5:g=5,equalizer=f=3000:t=q:w=1.5:g=5,volume=4dB,alimiter=limit=0.95]"),
+        ("حداکثر توان (+۱۰۰٪ برای اسپیکر ضعیف)", "تقویت صدا: +۱۰۰٪", 200, "lavfi=[equalizer=f=60:t=h:w=80:g=-5,equalizer=f=1000:t=q:w=1.5:g=6,equalizer=f=3000:t=q:w=1.5:g=6,volume=8dB,alimiter=limit=0.95]")
     };
 
-    private static readonly (string Label, string? VlcRatio)[] AspectModes =
+    private static readonly (string Label, string? MpvRatio)[] AspectModes =
     {
         ("⛶ متناسب", null),
         ("⛶ ۱۶:۹", "16:9"),
@@ -76,60 +64,30 @@ public partial class MainWindow : Window
 
     private void MainWindow_Loaded(object sender, RoutedEventArgs e)
     {
-        try
-        {
-            var libvlcDir = Path.Combine(AppContext.BaseDirectory, "libvlc", "win-x64");
-            if (File.Exists(Path.Combine(libvlcDir, "libvlc.dll")))
-                Core.Initialize(libvlcDir);
-            else if (File.Exists(Path.Combine(AppContext.BaseDirectory, "libvlc.dll")))
-                Core.Initialize(AppContext.BaseDirectory);
-            else
-                Core.Initialize();
-            var savedSettings = SettingsService.Load();
-            ApplyTheme(savedSettings.IsLightTheme, save: false);
+        var savedSettings = SettingsService.Load();
+        ApplyTheme(savedSettings.IsLightTheme, save: false);
 
-            _libVlc = new LibVLC(
-                "--network-caching=2000",
-                "--live-caching=1500",
-                "--http-reconnect",
-                "--aout=mmdevice,directsound",
-                $"--http-user-agent={HttpHelper.UserAgent}"
-            );
-            _mediaPlayer = new VlcMediaPlayer(_libVlc);
-            VideoView.MediaPlayer = _mediaPlayer;
+        MpvPlayer.EngineInitFailed += msg => Dispatcher.Invoke(() =>
+            MessageBox.Show(msg, "PARS IPTV", MessageBoxButton.OK, MessageBoxImage.Error));
 
-            _mediaPlayer.ESAdded += (_, args) =>
-            {
-                if (args.Type == TrackType.Audio)
-                    Dispatcher.InvokeAsync(EnsureAudioTrackActive);
-            };
-            _mediaPlayer.Playing += (_, _) => Dispatcher.Invoke(() =>
-            {
-                BtnPlayPause.Content = "⏸ توقف";
-                if (_currentChannel != null)
-                    TxtNowMeta.Text = $"{_currentChannel.Group} • در حال پخش";
-                EnsureAudioTrackActive();
-            });
-            _mediaPlayer.Paused += (_, _) => Dispatcher.Invoke(() =>
-            {
-                BtnPlayPause.Content = "▶ پخش";
-                if (_currentChannel != null)
-                    TxtNowMeta.Text = $"{_currentChannel.Group} • متوقف‌شده";
-            });
-            _mediaPlayer.Buffering += (_, args) => Dispatcher.Invoke(() =>
-            {
-                if (_currentChannel != null && args.Cache < 100f)
-                    TxtNowMeta.Text = $"{_currentChannel.Group} • در حال بافر ({M3uParser.ToPersianDigits(((int)args.Cache).ToString())}٪)";
-            });
-            _mediaPlayer.EncounteredError += (_, _) => Dispatcher.Invoke(() =>
-            {
-                TxtNowMeta.Text = "خطا در اتصال به شبکه — اتصال اینترنت یا فیلترشکن را بررسی کنید";
-            });
-        }
-        catch (Exception ex)
+        MpvPlayer.PlaybackStarted += () => Dispatcher.Invoke(() =>
         {
-            MessageBox.Show($"خطا در راه‌اندازی موتور پخش LibVLC:\n{ex.Message}", "PARS IPTV", MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+            BtnPlayPause.Content = "⏸ توقف";
+            if (_currentChannel != null)
+                TxtNowMeta.Text = $"{_currentChannel.Group} • در حال پخش (MPV)";
+        });
+
+        MpvPlayer.PausedChanged += paused => Dispatcher.Invoke(() =>
+        {
+            BtnPlayPause.Content = paused ? "▶ پخش" : "⏸ توقف";
+            if (_currentChannel != null)
+                TxtNowMeta.Text = paused ? $"{_currentChannel.Group} • متوقف‌شده" : $"{_currentChannel.Group} • در حال پخش (MPV)";
+        });
+
+        MpvPlayer.PlaybackError += err => Dispatcher.Invoke(() =>
+        {
+            TxtNowMeta.Text = err;
+        });
 
         _allChannels = M3uParser.LoadChannels();
         BuildCategoryButtons();
@@ -140,74 +98,65 @@ public partial class MainWindow : Window
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        StopFullscreenHoverMonitor();
         if (_recorder.IsRecording) _recorder.Stop();
-        try
-        {
-            _mediaPlayer?.Stop();
-            _mediaPlayer?.Dispose();
-            _libVlc?.Dispose();
-        }
-        catch { }
+        MpvPlayer.ShutdownMpv();
     }
 
     private void BuildCategoryButtons()
     {
         CategoryButtonsPanel.Children.Clear();
-        _categoryButtons.Clear();
-
-        var groups = new List<string> { GroupAll };
-        foreach (var ch in _allChannels)
+        var groups = new List<string> { "همه شبکه‌ها" };
+        foreach (var g in _allChannels.Select(c => c.Group).Distinct())
         {
-            if (!groups.Contains(ch.Group)) groups.Add(ch.Group);
+            if (!string.IsNullOrWhiteSpace(g) && !groups.Contains(g))
+                groups.Add(g);
         }
 
-        foreach (var g in groups)
+        foreach (var grp in groups)
         {
             var btn = new Button
             {
-                Content = g,
-                Style = (Style)FindResource("ActionButtonStyle"),
-                Margin = new Thickness(0, 0, 6, 0),
-                Padding = new Thickness(12, 5, 12, 5)
+                Content = grp,
+                Tag = grp,
+                Style = (Style)FindResource("CategoryChipStyle")
             };
             btn.Click += (_, _) =>
             {
-                _selectedGroup = g;
-                UpdateCategoryStyles();
+                _selectedGroup = grp;
+                UpdateCategoryButtonStyles();
                 ApplyFilter();
             };
             CategoryButtonsPanel.Children.Add(btn);
-            _categoryButtons.Add((g, btn));
         }
-
-        UpdateCategoryStyles();
+        UpdateCategoryButtonStyles();
     }
 
-    private void UpdateCategoryStyles()
+    private void UpdateCategoryButtonStyles()
     {
-        var activeBg = (Brush)FindResource("AccentSky");
-        var activeFg = new SolidColorBrush(Color.FromRgb(7, 11, 20));
-        var idleBg = (Brush)FindResource("SurfaceElevated");
-        var idleFg = (Brush)FindResource("TextPrimary");
-
-        foreach (var (group, btn) in _categoryButtons)
+        foreach (var child in CategoryButtonsPanel.Children)
         {
-            var selected = group == _selectedGroup;
-            btn.Background = selected ? activeBg : idleBg;
-            btn.Foreground = selected ? activeFg : idleFg;
+            if (child is Button b && b.Tag is string grp)
+            {
+                var active = grp == _selectedGroup;
+                b.Background = (Brush)FindResource(active ? "AccentSky" : "SurfaceElevated");
+                b.Foreground = active ? new SolidColorBrush(Color.FromRgb(7, 16, 30)) : (Brush)FindResource("TextPrimary");
+                b.BorderBrush = (Brush)FindResource(active ? "AccentSky" : "BorderSubtle");
+            }
         }
     }
 
     private void ApplyFilter()
     {
-        var query = TxtSearch.Text.Trim();
-        _filteredChannels = _allChannels.Where(ch =>
+        var q = TxtSearch.Text.Trim();
+        _filteredChannels = _allChannels.Where(c =>
         {
-            var okGroup = _selectedGroup == GroupAll || ch.Group == _selectedGroup;
-            var okQuery = string.IsNullOrEmpty(query) ||
-                          ch.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                          ch.Group.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                          ch.TvgId.Contains(query, StringComparison.OrdinalIgnoreCase);
+            var okGroup = _selectedGroup == "همه شبکه‌ها" || c.Group == _selectedGroup;
+            var okQuery = string.IsNullOrEmpty(q)
+                || c.Name.Contains(q, StringComparison.OrdinalIgnoreCase)
+                || c.Group.Contains(q, StringComparison.OrdinalIgnoreCase)
+                || c.Number.ToString() == q
+                || c.NumberPersian == q;
             return okGroup && okQuery;
         }).ToList();
 
@@ -226,9 +175,7 @@ public partial class MainWindow : Window
             {
                 var bmp = await LogoLoaderService.LoadLogoAsync(ch.LogoUrl);
                 if (bmp != null)
-                {
                     await Dispatcher.InvokeAsync(() => ch.LogoImage = bmp);
-                }
             }
             catch { }
             finally
@@ -249,8 +196,8 @@ public partial class MainWindow : Window
 
             await Dispatcher.InvokeAsync(() =>
             {
-                var ch = _allChannels.FirstOrDefault(c => c.TvgId.Equals(id, StringComparison.OrdinalIgnoreCase));
-                if (ch != null) ch.EpgNow = $"● {now.Title}";
+                foreach (var ch in _allChannels.Where(c => c.TvgId.Equals(id, StringComparison.OrdinalIgnoreCase)))
+                    ch.EpgNow = $"اکنون: {now.Title}";
             });
         }
     }
@@ -263,22 +210,17 @@ public partial class MainWindow : Window
         ApplyFilter();
     }
 
-    private void BtnClearSearch_Click(object sender, RoutedEventArgs e)
-    {
-        TxtSearch.Clear();
-    }
+    private void BtnClearSearch_Click(object sender, RoutedEventArgs e) => TxtSearch.Clear();
 
     private void ChannelListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (ChannelListBox.SelectedItem is Channel ch)
-        {
             PlayChannel(ch);
-        }
     }
 
     private void PlayChannel(Channel channel, string? overrideStreamUrl = null, string? qualityShortLabel = null, string? audioSlaveUrl = null)
     {
-        if (_libVlc == null || _mediaPlayer == null) return;
+        if (!MpvPlayer.IsInitialized) return;
         if (_recorder.IsRecording && overrideStreamUrl == null) _recorder.Stop();
 
         _currentChannel = channel;
@@ -287,53 +229,14 @@ public partial class MainWindow : Window
         BtnQuality.Content = qualityShortLabel != null ? $"🎞 کیفیت: {qualityShortLabel}" : "🎞 کیفیت: خودکار";
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
-        using var media = new Media(_libVlc, new Uri(urlToPlay));
-        if (!string.IsNullOrWhiteSpace(audioSlaveUrl))
-            media.AddOption($":input-slave={audioSlaveUrl}");
-
-        _mediaPlayer.Mute = false;
-        _mediaPlayer.Play(media);
+        MpvPlayer.PlayUrl(urlToPlay, audioSlaveUrl);
         ApplyBoostPreset(_boostLevel);
-        _ = EnsureAudioAfterDelayAsync(channel);
 
         if (overrideStreamUrl == null)
         {
             _ = LoadVariantsForCurrentChannelAsync(channel);
             _ = LoadEpgForCurrentChannelAsync(channel);
         }
-    }
-
-    private async Task EnsureAudioAfterDelayAsync(Channel expectedChannel)
-    {
-        foreach (var delayMs in new[] { 1200, 3000 })
-        {
-            await Task.Delay(delayMs);
-            if (_currentChannel != expectedChannel) return;
-            await Dispatcher.InvokeAsync(EnsureAudioTrackActive);
-        }
-    }
-
-    private void EnsureAudioTrackActive()
-    {
-        if (_mediaPlayer == null) return;
-        try
-        {
-            if (_mediaPlayer.Mute) _mediaPlayer.Mute = false;
-            var targetVol = BoostPresets[_boostLevel].Volume;
-            if (_mediaPlayer.Volume <= 0) _mediaPlayer.Volume = targetVol;
-
-            var tracks = _mediaPlayer.AudioTrackDescription;
-            if (tracks == null || tracks.Length == 0) return;
-
-            var validTracks = tracks.Where(t => t.Id != -1).ToList();
-            if (validTracks.Count == 0) return;
-
-            if (_mediaPlayer.AudioTrack == -1 || !validTracks.Any(t => t.Id == _mediaPlayer.AudioTrack))
-            {
-                _mediaPlayer.SetAudioTrack(validTracks[0].Id);
-            }
-        }
-        catch { }
     }
 
     private async Task LoadVariantsForCurrentChannelAsync(Channel channel)
@@ -368,24 +271,9 @@ public partial class MainWindow : Window
     }
 
     // --- Transport Controls ---
-    private void BtnPlayPause_Click(object sender, RoutedEventArgs e)
-    {
-        if (_mediaPlayer == null) return;
-        if (_mediaPlayer.IsPlaying) _mediaPlayer.Pause();
-        else _mediaPlayer.Play();
-    }
-
-    private void BtnSeekBack_Click(object sender, RoutedEventArgs e)
-    {
-        if (_mediaPlayer == null) return;
-        _mediaPlayer.Time = Math.Max(0, _mediaPlayer.Time - 10_000);
-    }
-
-    private void BtnSeekForward_Click(object sender, RoutedEventArgs e)
-    {
-        if (_mediaPlayer == null) return;
-        _mediaPlayer.Time = _mediaPlayer.Time + 10_000;
-    }
+    private void BtnPlayPause_Click(object sender, RoutedEventArgs e) => MpvPlayer.TogglePause();
+    private void BtnSeekBack_Click(object sender, RoutedEventArgs e) => MpvPlayer.SeekRelative(-10);
+    private void BtnSeekForward_Click(object sender, RoutedEventArgs e) => MpvPlayer.SeekRelative(10);
 
     private void BtnLiveJump_Click(object sender, RoutedEventArgs e)
     {
@@ -410,60 +298,27 @@ public partial class MainWindow : Window
         PlayChannel(_allChannels[next]);
     }
 
-    // --- Clean Audio Boost ---
+    // --- Studio Audio Boost + Audio Track Picker ---
     private void ApplyBoostPreset(int level)
     {
         _boostLevel = Math.Clamp(level, 0, BoostPresets.Length - 1);
         var p = BoostPresets[_boostLevel];
         BtnBoost.Content = $"🔊 {p.ShortLabel}";
         BtnBoost.Foreground = (Brush)FindResource(_boostLevel == 0 ? "TextPrimary" : "BoostGreen");
-
-        if (_mediaPlayer == null) return;
-        _mediaPlayer.Volume = p.Volume;
-
-        if (_boostLevel == 0)
-        {
-            _mediaPlayer.UnsetEqualizer();
-            _activeEqualizer?.Dispose();
-            _activeEqualizer = null;
-        }
-        else
-        {
-            _activeEqualizer?.Dispose();
-            _activeEqualizer = new Equalizer();
-            _activeEqualizer.SetPreamp(p.PreampDb);
-            _activeEqualizer.SetAmp(p.SubCut, 0);    // 60Hz sub-bass cut to prevent laptop speaker rattle
-            _activeEqualizer.SetAmp(p.VoiceLift, 4); // 1kHz speech clarity
-            _activeEqualizer.SetAmp(p.VoiceLift, 5); // 3kHz speech presence
-            _mediaPlayer.SetEqualizer(_activeEqualizer);
-        }
+        MpvPlayer.SetAudioBoost(p.Volume, p.AfFilter);
     }
 
     private void BtnBoost_Click(object sender, RoutedEventArgs e)
     {
         var items = BoostPresets.Select((p, idx) => (p.Label, idx == _boostLevel, (Action)(() => ApplyBoostPreset(idx)))).ToList();
-        if (_mediaPlayer != null)
+        var tracks = MpvPlayer.GetAudioTracks();
+        foreach (var tr in tracks)
         {
-            try
-            {
-                var tracks = _mediaPlayer.AudioTrackDescription?.Where(t => t.Id != -1).ToList();
-                if (tracks != null && tracks.Count > 0)
-                {
-                    foreach (var tr in tracks)
-                    {
-                        var tid = tr.Id;
-                        var label = $"🎵 ترک صدا: {tr.Name}";
-                        items.Add((label, _mediaPlayer.AudioTrack == tid, () =>
-                        {
-                            _mediaPlayer.Mute = false;
-                            _mediaPlayer.SetAudioTrack(tid);
-                        }));
-                    }
-                }
-            }
-            catch { }
+            var tid = tr.Id;
+            var label = $"🎵 ترک صدا {M3uParser.ToPersianDigits(tid.ToString())}: {tr.Title}";
+            items.Add((label, tr.Selected, () => MpvPlayer.SetAudioTrack(tid)));
         }
-        ShowButtonMenuDialog("تقویت واقعی صدا و ترک صوتی", "اکولایزر شفافیت گفتار + انتخاب ترک صوتی شبکه", items);
+        ShowButtonMenuDialog("تقویت واقعی صدا و ترک صوتی", "اکولایزر + لیمیتر ضدخش‌خش FFmpeg و انتخاب ترک صوتی شبکه", items);
     }
 
     // --- Manual Quality Selection ---
@@ -472,125 +327,101 @@ public partial class MainWindow : Window
         if (_currentChannel == null) return;
         var items = new List<(string Label, bool Selected, Action OnClick)>
         {
-            ("خودکار (پیش‌فرض شبکه)", BtnQuality.Content?.ToString()?.Contains("خودکار") == true, () => PlayChannel(_currentChannel))
+            ("خودکار (بهترین کیفیت متناسب با اینترنت)", BtnQuality.Content?.ToString()?.Contains("خودکار") == true, () => PlayChannel(_currentChannel))
         };
 
-        foreach (var v in _currentVariants)
+        foreach (var opt in _currentVariants)
         {
-            var variant = v;
-            items.Add((variant.Label, BtnQuality.Content?.ToString()?.Contains(variant.ShortLabel) == true,
-                () => PlayChannel(_currentChannel, variant.Url, variant.ShortLabel)));
+            var captured = opt;
+            items.Add((captured.Label, BtnQuality.Content?.ToString()?.Contains(captured.ShortLabel) == true, () =>
+                PlayChannel(_currentChannel, captured.Url, captured.ShortLabel, captured.AudioUrl)));
         }
 
-        var subtitle = _currentVariants.Count == 0
-            ? "این شبکه فقط با یک کیفیت پخش می‌شود"
-            : "کیفیت موردنظر را برای پخش دستی انتخاب کنید";
+        if (items.Count == 1)
+        {
+            MessageBox.Show("این شبکه تنها یک کیفیت ثابت پخش دارد و به صورت خودکار با بالاترین کیفیت در حال پخش است.", "انتخاب کیفیت", MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
 
-        ShowButtonMenuDialog("انتخاب دستی کیفیت پخش", subtitle, items);
+        ShowButtonMenuDialog("انتخاب دستی کیفیت پخش", "کیفیت دلخواه را برای این شبکه انتخاب کنید", items);
     }
 
     // --- Screenshot ---
     private void BtnScreenshot_Click(object sender, RoutedEventArgs e)
     {
-        if (_mediaPlayer == null || _currentChannel == null) return;
-
-        var picsDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-            "PARS-IPTV"
-        );
-        Directory.CreateDirectory(picsDir);
-
+        if (!MpvPlayer.IsInitialized || _currentChannel == null) return;
+        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "PARS-IPTV");
+        Directory.CreateDirectory(dir);
         var safe = Regex.Replace(_currentChannel.Name, @"[^\p{L}\p{N}_-]+", "_").Trim('_');
-        if (safe.Length > 24) safe = safe[..24];
-        var file = Path.Combine(picsDir, $"PARS_IPTV_{safe}_{DateTime.Now:yyyyMMdd_HHmmss}.png");
+        if (safe.Length > 28) safe = safe[..28];
+        if (string.IsNullOrEmpty(safe)) safe = "Channel";
+        var file = Path.Combine(dir, $"PARS_IPTV_{safe}_{DateTime.Now:yyyyMMdd_HHmmss}.png");
 
-        var ok = _mediaPlayer.TakeSnapshot(0, file, 0, 0);
-        TxtNowMeta.Text = ok
-            ? $"اسکرین‌شات ذخیره شد: Pictures\\PARS-IPTV\\{Path.GetFileName(file)}"
-            : "فریم تصویر برای اسکرین‌شات هنوز آماده نیست";
+        var ok = MpvPlayer.TakeScreenshot(file);
+        if (ok)
+            MessageBox.Show($"اسکرین‌شات با موفقیت ذخیره شد:\n{file}", "اسکرین‌شات", MessageBoxButton.OK, MessageBoxImage.Information);
+        else
+            MessageBox.Show("ابتدا پخش تصویر شبکه شروع شود، سپس اسکرین‌شات بگیرید.", "اسکرین‌شات", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
-    // --- Live Video Recording ---
+    // --- Video Recording ---
     private void BtnRecord_Click(object sender, RoutedEventArgs e)
     {
         if (_currentChannel == null) return;
-
         if (_recorder.IsRecording)
         {
             _recorder.Stop();
             return;
         }
 
+        RecBadge.Visibility = Visibility.Visible;
         BtnRecord.Content = "⏹ توقف ضبط";
         BtnRecord.Foreground = (Brush)FindResource("LiveRed");
-        RecBadge.Visibility = Visibility.Visible;
-        TxtRecStatus.Text = "● ضبط ۰۰:۰۰";
 
         _recorder.Start(
             _currentChannel.StreamUrl,
             _currentChannel.Name,
             onProgress: (elapsed, bytes) => Dispatcher.Invoke(() =>
             {
+                var mm = (int)elapsed.TotalMinutes;
+                var ss = elapsed.Seconds;
                 var mb = bytes / (1024.0 * 1024.0);
-                TxtRecStatus.Text = $"● ضبط {M3uParser.ToPersianDigits(elapsed.ToString(@"mm\:ss"))} ({mb:0.0} MB)";
+                TxtRecStatus.Text = $"● ضبط {M3uParser.ToPersianDigits($"{mm:00}:{ss:00}")} ({mb:0.1} MB)";
             }),
             onFinished: (ok, path, bytes, err) => Dispatcher.Invoke(() =>
             {
+                RecBadge.Visibility = Visibility.Collapsed;
                 BtnRecord.Content = "⏺ ضبط ویدیو";
                 BtnRecord.Foreground = (Brush)FindResource("TextPrimary");
-                RecBadge.Visibility = Visibility.Collapsed;
-                TxtNowMeta.Text = ok
-                    ? $"ویدیو ذخیره شد: Videos\\PARS-IPTV\\{Path.GetFileName(path)}"
-                    : $"ضبط انجام نشد: {err}";
+
+                if (ok)
+                    MessageBox.Show($"ویدیو با موفقیت ذخیره شد:\n{path}\nحجم: {bytes / (1024.0 * 1024.0):0.2} مگابایت", "ضبط ویدیو", MessageBoxButton.OK, MessageBoxImage.Information);
+                else
+                    MessageBox.Show($"ضبط انجام نشد: {err ?? "خطای نامشخص"}", "ضبط ویدیو", MessageBoxButton.OK, MessageBoxImage.Warning);
             })
         );
     }
 
-    // --- Codec Info Dialog ---
+    // --- Codec / Stream Info ---
     private void BtnCodecInfo_Click(object sender, RoutedEventArgs e)
     {
-        if (_mediaPlayer == null || _currentChannel == null) return;
-        var tracks = _mediaPlayer.Media?.Tracks ?? Array.Empty<MediaTrack>();
-        var vTrack = tracks.FirstOrDefault(t => t.TrackType == TrackType.Video);
-        var aTrack = tracks.FirstOrDefault(t => t.TrackType == TrackType.Audio);
-
-        string FourCc(uint c) => c == 0 ? "نامشخص" : Encoding.ASCII.GetString(BitConverter.GetBytes(c)).Trim('\0');
-
-        var res = vTrack.TrackType == TrackType.Video && vTrack.Data.Video.Width > 0
-            ? $"{vTrack.Data.Video.Width} × {vTrack.Data.Video.Height}"
-            : "نامشخص";
-        var fps = vTrack.TrackType == TrackType.Video && vTrack.Data.Video.FrameRateDen > 0
-            ? $"{(double)vTrack.Data.Video.FrameRateNum / vTrack.Data.Video.FrameRateDen:0.00} fps"
-            : "نامشخص";
-        var vCodec = vTrack.TrackType == TrackType.Video ? FourCc(vTrack.Codec) : "نامشخص";
-        var vBitrate = vTrack.Bitrate > 0 ? $"{vTrack.Bitrate / 1000} Kbps" : "متغیر (HLS)";
-        var aCodec = aTrack.TrackType == TrackType.Audio ? FourCc(aTrack.Codec) : "نامشخص";
-        var aSpec = aTrack.TrackType == TrackType.Audio && aTrack.Data.Audio.Rate > 0
-            ? $"{aTrack.Data.Audio.Channels} کانال • {aTrack.Data.Audio.Rate} Hz"
-            : "نامشخص";
-
-        var info =
-            $"شبکه: {_currentChannel.Name}\n" +
-            $"رزولوشن تصویر: {res}\n" +
-            $"کدک ویدیو: {vCodec}\n" +
-            $"نرخ فریم (FPS): {fps}\n" +
-            $"بیت‌ریت ویدیو: {vBitrate}\n" +
-            $"کدک صدا: {aCodec}\n" +
-            $"مشخصات صدا: {aSpec}\n" +
-            $"تقویت صدا: {BoostPresets[_boostLevel].Label}\n" +
-            $"موتور پخش: LibVLC 3.0.21";
-
-        MessageBox.Show(info, "اطلاعات کدک و استریم — PARS IPTV", MessageBoxButton.OK, MessageBoxImage.Information);
+        if (_currentChannel == null) return;
+        var summary = MpvPlayer.GetCodecInfoSummary(
+            _currentChannel.Name,
+            BoostPresets[_boostLevel].ShortLabel,
+            BtnQuality.Content?.ToString() ?? "خودکار"
+        );
+        MessageBox.Show(summary, "اطلاعات کدک و استریم شبکه", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
-    // --- EPG Dialog ---
+    // --- EPG Schedule Dialog ---
     private void BtnEpg_Click(object sender, RoutedEventArgs e)
     {
         if (_currentChannel == null) return;
         var win = new Window
         {
-            Title = $"جدول پخش {_currentChannel.Name}",
-            Width = 480,
+            Title = $"جدول پخش (EPG) — {_currentChannel.Name}",
+            Width = 520,
             Height = 520,
             Owner = this,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -600,32 +431,26 @@ public partial class MainWindow : Window
         };
 
         var root = new DockPanel { Margin = new Thickness(16) };
-
-        var header = new TextBlock
-        {
-            Text = $"منبع EPG: {_currentEpg?.SourceLabel ?? "در دسترس نیست"}",
-            Foreground = (Brush)FindResource("TextSecondary"),
-            FontSize = 11,
-            Margin = new Thickness(0, 0, 0, 10)
-        };
+        var header = new StackPanel { Margin = new Thickness(0, 0, 0, 10) };
+        header.Children.Add(new TextBlock { Text = _currentChannel.Name, Foreground = (Brush)FindResource("TextPrimary"), FontSize = 16, FontWeight = FontWeights.Bold });
+        header.Children.Add(new TextBlock { Text = _currentEpg?.SourceLabel ?? "منبع EPG", Foreground = (Brush)FindResource("AccentSky"), FontSize = 11, Margin = new Thickness(0, 2, 0, 0) });
         DockPanel.SetDock(header, Dock.Top);
         root.Children.Add(header);
 
         var bottomPanel = new StackPanel { Margin = new Thickness(0, 10, 0, 0) };
         var urlBox = new TextBox
         {
-            Text = EpgService.GetCustomXmltvUrl(),
+            Text = EpgService.GetCustomXmltvUrl() ?? "",
             Background = (Brush)FindResource("BgDark"),
             Foreground = (Brush)FindResource("TextPrimary"),
             BorderBrush = (Brush)FindResource("BorderSubtle"),
-            Padding = new Thickness(8, 6, 8, 6),
-            ToolTip = "لینک دلخواه XMLTV (.xml یا .xml.gz)"
+            Padding = new Thickness(8, 5, 8, 5),
+            Margin = new Thickness(0, 0, 0, 8)
         };
         var saveBtn = new Button
         {
-            Content = "ذخیره لینک XMLTV و به‌روزرسانی EPG",
-            Style = (Style)FindResource("PrimaryPlayButtonStyle"),
-            Margin = new Thickness(0, 8, 0, 0)
+            Content = "ذخیره لینک دلخواه XMLTV و بروزرسانی",
+            Style = (Style)FindResource("PrimaryPlayButtonStyle")
         };
         saveBtn.Click += async (_, _) =>
         {
@@ -648,9 +473,7 @@ public partial class MainWindow : Window
 
         var programs = _currentEpg?.Programs ?? new List<EpgProgram>();
         if (programs.Count == 0)
-        {
             list.Items.Add("جدول پخش زنده برای این شبکه اکنون در دسترس نیست.");
-        }
         else
         {
             var now = DateTimeOffset.Now;
@@ -666,13 +489,13 @@ public partial class MainWindow : Window
         win.ShowDialog();
     }
 
-    // --- Aspect & Fullscreen ---
+    // --- Aspect & True Fullscreen ---
     private void BtnAspect_Click(object sender, RoutedEventArgs e)
     {
         _aspectIndex = (_aspectIndex + 1) % AspectModes.Length;
         var mode = AspectModes[_aspectIndex];
         BtnAspect.Content = mode.Label;
-        if (_mediaPlayer != null) _mediaPlayer.AspectRatio = mode.VlcRatio;
+        MpvPlayer.SetAspectRatio(mode.MpvRatio);
     }
 
     private void BtnFullscreen_Click(object sender, RoutedEventArgs e) => ToggleFullscreen();
@@ -719,7 +542,6 @@ public partial class MainWindow : Window
             TopBar.Visibility = Visibility.Collapsed;
             BottomDeck.Visibility = Visibility.Collapsed;
 
-            // Classic WPF sequence so fullscreen covers the Windows Taskbar 100% edge-to-edge
             WindowState = WindowState.Normal;
             WindowStyle = WindowStyle.None;
             ResizeMode = ResizeMode.NoResize;
@@ -955,7 +777,7 @@ public partial class MainWindow : Window
         var win = new Window
         {
             Title = title,
-            Width = 380,
+            Width = 390,
             SizeToContent = SizeToContent.Height,
             Owner = this,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,

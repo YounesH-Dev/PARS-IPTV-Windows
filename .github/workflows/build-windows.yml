@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows 10/11 Setup & Portable (x64)
+    name: Build Windows 10/11 Setup & Portable (MPV Engine x64)
     runs-on: windows-latest
 
     steps:
@@ -26,7 +26,7 @@ jobs:
         run: |
           [xml]$proj = Get-Content "PARS-IPTV.csproj"
           $v = $proj.Project.PropertyGroup.Version | Select-Object -First 1
-          if (-not $v) { $v = "2.2.0" }
+          if (-not $v) { $v = "2.3.0" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "tag=v$v" >> $env:GITHUB_OUTPUT
 
@@ -49,39 +49,24 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -o publish/PARS-IPTV
 
-      - name: Ensure LibVLC native runtime is bundled and verify output
+      - name: Download and bundle official libmpv-2.dll (x86_64 compatible)
         shell: pwsh
         run: |
-          $targetLibVlc = "publish/PARS-IPTV/libvlc/win-x64"
-          if (!(Test-Path "$targetLibVlc/libvlc.dll")) {
-            Write-Host "LibVLC not in publish dir; locating VideoLAN.LibVLC.Windows x64 binaries..."
-            $candidates = @(
-              "bin/Release/net8.0-windows/win-x64/libvlc/win-x64",
-              (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows/3.0.24/build/x64")
-            )
-            $src = $null
-            foreach ($c in $candidates) {
-              if (Test-Path (Join-Path $c "libvlc.dll")) {
-                $src = $c
-                break
-              }
-            }
-            if (-not $src) {
-              $found = Get-ChildItem -Path (Join-Path $env:USERPROFILE ".nuget/packages/videolan.libvlc.windows") -Recurse -Filter "libvlc.dll" -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match "x64" } | Select-Object -First 1
-              if ($found) { $src = $found.DirectoryName }
-            }
-            if (-not $src) {
-              throw "Could not locate x64 libvlc.dll in build output or NuGet cache!"
-            }
-            New-Item -ItemType Directory -Force -Path $targetLibVlc | Out-Null
-            Copy-Item -Path (Join-Path $src "*") -Destination $targetLibVlc -Recurse -Force
-          }
+          $headers = @{ "User-Agent" = "PARS-IPTV-Builder/2.3" }
+          $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/shinchiro/mpv-winbuild-cmake/releases/latest" -Headers $headers
+          $asset = $rel.assets | Where-Object { $_.name -like "mpv-dev-x86_64-*.7z" -and $_.name -notlike "*v3*" } | Select-Object -First 1
+          if (-not $asset) { throw "Could not find standard x86_64 mpv-dev archive in latest release!" }
+          Write-Host "Downloading $($asset.name)..."
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "mpv-dev.7z" -Headers $headers
+          New-Item -ItemType Directory -Force -Path "mpv_extract" | Out-Null
+          7z x "mpv-dev.7z" -o"mpv_extract" -y | Out-Null
+          $dll = Get-ChildItem -Path "mpv_extract" -Recurse -Filter "libmpv-2.dll" | Select-Object -First 1
+          if (-not $dll) { throw "libmpv-2.dll not found inside mpv-dev archive!" }
+          Copy-Item -Path $dll.FullName -Destination "publish/PARS-IPTV/libmpv-2.dll" -Force
 
           if (!(Test-Path "publish/PARS-IPTV/PARS-IPTV.exe")) { throw "PARS-IPTV.exe not found!" }
           if (!(Test-Path "publish/PARS-IPTV/IR_IPTV_final.m3u")) { throw "IR_IPTV_final.m3u not found!" }
-          if (!(Test-Path "$targetLibVlc/libvlc.dll")) { throw "libvlc.dll missing!" }
-          if (!(Test-Path "$targetLibVlc/libvlccore.dll")) { throw "libvlccore.dll missing!" }
-          if (!(Test-Path "$targetLibVlc/plugins")) { throw "LibVLC plugins directory missing!" }
+          if (!(Test-Path "publish/PARS-IPTV/libmpv-2.dll")) { throw "libmpv-2.dll missing!" }
 
           New-Item -ItemType Directory -Force -Path release_win | Out-Null
           Compress-Archive -Path "publish/PARS-IPTV/*" -DestinationPath "release_win/PARS-IPTV-Windows-x64-Portable.zip" -Force
