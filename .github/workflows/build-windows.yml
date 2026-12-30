@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows 10/11 EXE (x64)
+    name: Build Windows 10/11 Setup & Portable (x64)
     runs-on: windows-latest
 
     steps:
@@ -75,17 +75,41 @@ jobs:
           if (!(Test-Path "$targetLibVlc/plugins")) { throw "LibVLC plugins directory missing!" }
 
           New-Item -ItemType Directory -Force -Path release_win | Out-Null
-          Compress-Archive -Path "publish/PARS-IPTV/*" -DestinationPath "release_win/PARS-IPTV-Windows-x64.zip" -Force
+          Compress-Archive -Path "publish/PARS-IPTV/*" -DestinationPath "release_win/PARS-IPTV-Windows-x64-Portable.zip" -Force
 
-      - name: Upload PARS IPTV Windows EXE
+      - name: Build Windows System Installer (Setup.exe via Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (!(Test-Path $iscc)) {
+            $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler (ISCC.exe) not found!" }
+          & $iscc "installer/PARS-IPTV-Setup.iss"
+          if (!(Test-Path "release_win/PARS-IPTV-Setup-v2.1.0.exe")) { throw "Setup EXE not generated!" }
+
+      - name: Upload Windows Installer (Setup.exe)
         uses: actions/upload-artifact@v4
         with:
-          name: PARS-IPTV-Windows-EXE
-          path: release_win/PARS-IPTV-Windows-x64.zip
+          name: PARS-IPTV-Setup-v2.1.0
+          path: release_win/PARS-IPTV-Setup-v2.1.0.exe
+          retention-days: 30
+
+      - name: Upload Portable Windows ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: PARS-IPTV-Windows-Portable
+          path: release_win/PARS-IPTV-Windows-x64-Portable.zip
           retention-days: 30
 
       - name: Create GitHub Release on Tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: release_win/PARS-IPTV-Windows-x64.zip
+          files: |
+            release_win/PARS-IPTV-Setup-v2.1.0.exe
+            release_win/PARS-IPTV-Windows-x64-Portable.zip

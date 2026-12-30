@@ -6,13 +6,40 @@ namespace ParsIptvWin.Models;
 
 public class Channel : INotifyPropertyChanged
 {
-    public int Number { get; init; }
-    public string NumberPersian { get; init; } = "";
-    public string TvgId { get; init; } = "";
-    public string Name { get; init; } = "";
-    public string LogoUrl { get; init; } = "";
-    public string Group { get; init; } = "";
-    public string StreamUrl { get; init; } = "";
+    public int Number { get; set; }
+    public string NumberPersian { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string TvgId { get; set; } = "";
+    public string LogoUrl { get; set; } = "";
+    public string Group { get; set; } = "سایر";
+    public string StreamUrl { get; set; } = "";
+
+    public string Initials
+    {
+        get
+        {
+            var trimmed = (Name ?? "").Trim();
+            if (trimmed.Length == 0) return "TV";
+            var parts = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length >= 2)
+                return $"{parts[0][0]}{parts[1][0]}";
+            return trimmed.Length >= 2 ? trimmed[..2] : trimmed;
+        }
+    }
+
+    private BitmapSource? _logoImage;
+    public BitmapSource? LogoImage
+    {
+        get => _logoImage;
+        set
+        {
+            _logoImage = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasLogo));
+        }
+    }
+
+    public bool HasLogo => _logoImage != null;
 
     private string _epgNow = "";
     public string EpgNow
@@ -20,32 +47,16 @@ public class Channel : INotifyPropertyChanged
         get => _epgNow;
         set
         {
-            if (_epgNow != value)
-            {
-                _epgNow = value;
-                OnPropertyChanged();
-                OnPropertyChanged(nameof(HasEpgNow));
-            }
+            if (_epgNow == value) return;
+            _epgNow = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HasEpgNow));
         }
     }
 
     public bool HasEpgNow => !string.IsNullOrWhiteSpace(_epgNow);
 
-    private BitmapImage? _logoImage;
-    public BitmapImage? LogoImage
-    {
-        get => _logoImage;
-        set
-        {
-            if (_logoImage != value)
-            {
-                _logoImage = value;
-                OnPropertyChanged();
-            }
-        }
-    }
-
     public event PropertyChangedEventHandler? PropertyChanged;
-    private void OnPropertyChanged([CallerMemberName] string? prop = null)
-        => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(prop));
+    private void OnPropertyChanged([CallerMemberName] string? name = null) =>
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

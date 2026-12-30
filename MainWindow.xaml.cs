@@ -1,4 +1,5 @@
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows;
@@ -6,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using LibVLCSharp.Shared;
 using ParsIptvWin.Models;
 using ParsIptvWin.Services;
@@ -33,6 +35,15 @@ public partial class MainWindow : Window
     private int _boostLevel = 0; // 0=OFF, 1=+4dB, 2=+8dB, 3=+12dB, 4=+15dB
     private int _aspectIndex = 0;
     private bool _isFullscreen = false;
+    private ResizeMode _prevResizeMode = ResizeMode.CanResize;
+    private DispatcherTimer? _fsHoverTimer;
+    private DateTime _fsLastHoverUtc = DateTime.MinValue;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint { public int X; public int Y; }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out NativePoint lpPoint);
     private WindowState _prevWindowState;
     private WindowStyle _prevWindowStyle;
 
@@ -192,33 +203,18 @@ public partial class MainWindow : Window
 
     private async Task LoadLogosAsync()
     {
-        using var gate = new SemaphoreSlim(8);
+        using var gate = new SemaphoreSlim(6);
         var tasks = _allChannels.Select(async ch =>
         {
-            if (string.IsNullOrWhiteSpace(ch.LogoUrl) || ch.LogoUrl.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
-                return;
-
+            if (string.IsNullOrWhiteSpace(ch.LogoUrl)) return;
             await gate.WaitAsync();
             try
             {
-                using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(6));
-                var bytes = await HttpHelper.Client.GetByteArrayAsync(ch.LogoUrl, cts.Token);
-                await Dispatcher.InvokeAsync(() =>
+                var bmp = await LogoLoaderService.LoadLogoAsync(ch.LogoUrl);
+                if (bmp != null)
                 {
-                    try
-                    {
-                        using var ms = new MemoryStream(bytes);
-                        var bmp = new BitmapImage();
-                        bmp.BeginInit();
-                        bmp.CacheOption = BitmapCacheOption.OnLoad;
-                        bmp.DecodePixelWidth = 96;
-                        bmp.StreamSource = ms;
-                        bmp.EndInit();
-                        bmp.Freeze();
-                        ch.LogoImage = bmp;
-                    }
-                    catch { }
-                });
+                    await Dispatcher.InvokeAsync(() => ch.LogoImage = bmp);
+                }
             }
             catch { }
             finally
@@ -605,10 +601,33 @@ public partial class MainWindow : Window
 
     private void BtnFullscreen_Click(object sender, RoutedEventArgs e) => ToggleFullscreen();
 
-    private void Window_KeyDown(object sender, KeyEventArgs e)
+    private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
-        if (e.Key == Key.F11) ToggleFullscreen();
-        else if (e.Key == Key.Escape && _isFullscreen) ToggleFullscreen();
+        if (e.Key == Key.F11)
+        {
+            ToggleFullscreen();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && _isFullscreen)
+        {
+            ToggleFullscreen();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Space && !TxtSearch.IsKeyboardFocused)
+        {
+            BtnPlayPause_Click(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Right && !TxtSearch.IsKeyboardFocused && _isFullscreen)
+        {
+            BtnSeekForward_Click(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Left && !TxtSearch.IsKeyboardFocused && _isFullscreen)
+        {
+            BtnSeekBack_Click(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
     }
 
     private void ToggleFullscreen()
@@ -617,23 +636,76 @@ public partial class MainWindow : Window
         {
             _prevWindowState = WindowState;
             _prevWindowStyle = WindowStyle;
+            _prevResizeMode = ResizeMode;
+
             SidebarColumn.Width = new GridLength(0);
             SidebarPanel.Visibility = Visibility.Collapsed;
             TopBar.Visibility = Visibility.Collapsed;
+            BottomDeck.Visibility = Visibility.Collapsed;
+
+            // Classic WPF sequence so fullscreen covers the Windows Taskbar 100% edge-to-edge
+            WindowState = WindowState.Normal;
             WindowStyle = WindowStyle.None;
+            ResizeMode = ResizeMode.NoResize;
             WindowState = WindowState.Maximized;
+
             BtnFullscreen.Content = "🗗 خروج از تمام‌صفحه (Esc)";
             _isFullscreen = true;
+            StartFullscreenHoverMonitor();
         }
         else
         {
+            StopFullscreenHoverMonitor();
+
             SidebarColumn.Width = new GridLength(340);
             SidebarPanel.Visibility = Visibility.Visible;
             TopBar.Visibility = Visibility.Visible;
+            BottomDeck.Visibility = Visibility.Visible;
+
+            ResizeMode = _prevResizeMode;
             WindowStyle = _prevWindowStyle;
             WindowState = _prevWindowState;
+
             BtnFullscreen.Content = "🗖 تمام‌صفحه (F11)";
             _isFullscreen = false;
+        }
+    }
+
+    private void StartFullscreenHoverMonitor()
+    {
+        StopFullscreenHoverMonitor();
+        _fsLastHoverUtc = DateTime.MinValue;
+        _fsHoverTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+        _fsHoverTimer.Tick += (_, _) =>
+        {
+            if (!_isFullscreen) return;
+            if (!GetCursorPos(out var pt)) return;
+
+            var source = PresentationSource.FromVisual(this);
+            double dpiY = source?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
+            double screenBottomPx = (Top + ActualHeight) * dpiY;
+            double triggerZonePx = BottomDeck.Visibility == Visibility.Visible ? 150 * dpiY : 36 * dpiY;
+
+            if (pt.Y >= screenBottomPx - triggerZonePx)
+            {
+                _fsLastHoverUtc = DateTime.UtcNow;
+                if (BottomDeck.Visibility != Visibility.Visible)
+                    BottomDeck.Visibility = Visibility.Visible;
+            }
+            else if (BottomDeck.Visibility == Visibility.Visible && (DateTime.UtcNow - _fsLastHoverUtc).TotalSeconds >= 2.2)
+            {
+                BottomDeck.Visibility = Visibility.Collapsed;
+            }
+        };
+        _fsHoverTimer.Start();
+    }
+
+    private void StopFullscreenHoverMonitor()
+    {
+        if (_fsHoverTimer != null)
+        {
+            _fsHoverTimer.Stop();
+            _fsHoverTimer = null;
         }
     }
 
