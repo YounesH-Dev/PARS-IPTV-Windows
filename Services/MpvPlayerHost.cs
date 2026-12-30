@@ -154,6 +154,8 @@ public sealed class MpvPlayerHost : HwndHost
             SetOption("volume", "100");
             SetOption("alang", "fa,per,ar,en");
             SetOption("user-agent", HttpHelper.UserAgent);
+            if (!string.IsNullOrWhiteSpace(ProxyManager.EffectiveMpvProxyUrl))
+                SetOption("http-proxy", ProxyManager.EffectiveMpvProxyUrl);
 
             var initRes = mpv_initialize(_mpv);
             if (initRes < 0)
@@ -287,6 +289,12 @@ public sealed class MpvPlayerHost : HwndHost
         SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
         SetProperty("volume", CurrentVolume.ToString());
         SetProperty("af", afFilter ?? "");
+    }
+
+    public void SetProxy(string? httpProxyUrl)
+    {
+        if (_mpv == IntPtr.Zero) return;
+        SetProperty("http-proxy", httpProxyUrl ?? "");
     }
 
     public void SetAspectRatio(string? aspect)

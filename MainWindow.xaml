@@ -404,6 +404,15 @@
                                 FontSize="11"
                                 Click="BtnUpdate_Click" />
 
+                        <Button x:Name="BtnProxy"
+                                Content="🌐 پراکسی"
+                                ToolTip="تنظیمات پراکسی SOCKS5 و HTTP"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Margin="0,0,5,0"
+                                Padding="9,4"
+                                FontSize="11"
+                                Click="BtnProxy_Click" />
+
                         <Button x:Name="BtnTheme"
                                 Content="☀️ تم روز"
                                 Style="{StaticResource ActionButtonStyle}"

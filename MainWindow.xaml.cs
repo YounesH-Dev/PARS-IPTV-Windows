@@ -87,7 +87,9 @@ public partial class MainWindow : Window
         LocationChanged += (_, _) => UpdateCenterRotateOverlay();
         SizeChanged += (_, _) => UpdateCenterRotateOverlay();
         StateChanged += (_, _) => UpdateCenterRotateOverlay();
-        Closed += (_, _) => { try { _centerRotateOverlay?.Close(); } catch { } };
+        ProxyManager.Apply(ProxyManager.Current);
+        UpdateProxyButtonUi();
+        Closed += (_, _) => { try { _centerRotateOverlay?.Close(); } catch { } ProxyManager.Shutdown(); };
         PreviewMouseWheel += MainWindow_PreviewMouseWheel;
         MpvPlayer.MouseWheelScrolled += delta => Dispatcher.BeginInvoke(new Action(() => AdjustVolumeByWheel(delta)));
         SourceInitialized += (_, _) =>
@@ -1531,5 +1533,235 @@ public partial class MainWindow : Window
                 _centerRotateOverlay.Show();
         }
         catch { }
+    }
+
+    private void UpdateProxyButtonUi()
+    {
+        if (BtnProxy == null) return;
+        var cfg = ProxyManager.Current;
+        if (cfg.IsValid)
+        {
+            var tag = cfg.IsSocks5 ? "SOCKS5" : "HTTP";
+            BtnProxy.Content = $"🌐 پراکسی ({tag})";
+            BtnProxy.Foreground = (Brush)FindResource("AccentSky");
+        }
+        else
+        {
+            BtnProxy.Content = "🌐 پراکسی";
+            BtnProxy.ClearValue(ForegroundProperty);
+        }
+    }
+
+    private void BtnProxy_Click(object sender, RoutedEventArgs e)
+    {
+        var cfg = ProxyManager.Current;
+
+        var win = new Window
+        {
+            Title = "تنظیمات پراکسی (SOCKS5 / HTTP) — PARS IPTV",
+            Width = 430,
+            SizeToContent = SizeToContent.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Owner = this,
+            FlowDirection = FlowDirection.RightToLeft,
+            FontFamily = (FontFamily)FindResource("FontBody"),
+            Background = (Brush)FindResource("SurfaceCard"),
+            ResizeMode = ResizeMode.NoResize
+        };
+
+        var root = new StackPanel { Margin = new Thickness(20) };
+        root.Children.Add(new TextBlock
+        {
+            Text = "🌐 تنظیمات پراکسی شبکه",
+            FontFamily = (FontFamily)FindResource("FontHeading"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            FontSize = 16,
+            FontWeight = FontWeights.Bold
+        });
+        root.Children.Add(new TextBlock
+        {
+            Text = "پشتیبانی کامل از SOCKS5 و HTTP برای پخش زنده MPV، کیفیت‌ها، EPG و آپدیت برنامه",
+            Foreground = (Brush)FindResource("TextSecondary"),
+            FontSize = 11.5,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 14)
+        });
+
+        var chkEnable = new CheckBox
+        {
+            Content = "فعال‌سازی پراکسی",
+            IsChecked = cfg.Enabled,
+            Foreground = (Brush)FindResource("TextPrimary"),
+            FontWeight = FontWeights.SemiBold,
+            Margin = new Thickness(0, 0, 0, 12)
+        };
+        root.Children.Add(chkEnable);
+
+        root.Children.Add(new TextBlock { Text = "نوع پراکسی:", Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) });
+        var cmbType = new ComboBox
+        {
+            Height = 36,
+            Margin = new Thickness(0, 0, 0, 10),
+            FlowDirection = FlowDirection.LeftToRight
+        };
+        cmbType.Items.Add("SOCKS5");
+        cmbType.Items.Add("HTTP");
+        cmbType.SelectedIndex = cfg.IsSocks5 ? 0 : 1;
+        root.Children.Add(cmbType);
+
+        var hostPortGrid = new Grid { Margin = new Thickness(0, 0, 0, 10) };
+        hostPortGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(2, GridUnitType.Star) });
+        hostPortGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(10) });
+        hostPortGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var hostPanel = new StackPanel();
+        hostPanel.Children.Add(new TextBlock { Text = "آدرس سرور (Host / IP):", Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) });
+        var txtHost = new TextBox
+        {
+            Text = string.IsNullOrWhiteSpace(cfg.Host) ? "127.0.0.1" : cfg.Host,
+            Height = 36,
+            Padding = new Thickness(8, 6, 8, 6),
+            FlowDirection = FlowDirection.LeftToRight,
+            Background = (Brush)FindResource("BgDark"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            BorderBrush = (Brush)FindResource("BorderSubtle")
+        };
+        hostPanel.Children.Add(txtHost);
+        Grid.SetColumn(hostPanel, 0);
+        hostPortGrid.Children.Add(hostPanel);
+
+        var portPanel = new StackPanel();
+        portPanel.Children.Add(new TextBlock { Text = "پورت (Port):", Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) });
+        var txtPort = new TextBox
+        {
+            Text = cfg.Port > 0 ? cfg.Port.ToString() : "10808",
+            Height = 36,
+            Padding = new Thickness(8, 6, 8, 6),
+            FlowDirection = FlowDirection.LeftToRight,
+            Background = (Brush)FindResource("BgDark"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            BorderBrush = (Brush)FindResource("BorderSubtle")
+        };
+        portPanel.Children.Add(txtPort);
+        Grid.SetColumn(portPanel, 2);
+        hostPortGrid.Children.Add(portPanel);
+        root.Children.Add(hostPortGrid);
+
+        root.Children.Add(new TextBlock { Text = "نام کاربری (اختیاری):", Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) });
+        var txtUser = new TextBox
+        {
+            Text = cfg.Username ?? "",
+            Height = 34,
+            Padding = new Thickness(8, 5, 8, 5),
+            Margin = new Thickness(0, 0, 0, 10),
+            FlowDirection = FlowDirection.LeftToRight,
+            Background = (Brush)FindResource("BgDark"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            BorderBrush = (Brush)FindResource("BorderSubtle")
+        };
+        root.Children.Add(txtUser);
+
+        root.Children.Add(new TextBlock { Text = "رمز عبور (اختیاری):", Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11.5, Margin = new Thickness(0, 0, 0, 4) });
+        var txtPass = new PasswordBox
+        {
+            Password = cfg.Password ?? "",
+            Height = 34,
+            Padding = new Thickness(8, 5, 8, 5),
+            Margin = new Thickness(0, 0, 0, 12),
+            FlowDirection = FlowDirection.LeftToRight,
+            Background = (Brush)FindResource("BgDark"),
+            Foreground = (Brush)FindResource("TextPrimary"),
+            BorderBrush = (Brush)FindResource("BorderSubtle")
+        };
+        root.Children.Add(txtPass);
+
+        var txtStatus = new TextBlock
+        {
+            Text = "",
+            Foreground = (Brush)FindResource("AccentSky"),
+            FontSize = 11.5,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, 10)
+        };
+        root.Children.Add(txtStatus);
+
+        ProxyConfig BuildDraft()
+        {
+            int.TryParse(txtPort.Text.Trim(), out int portVal);
+            return new ProxyConfig
+            {
+                Enabled = chkEnable.IsChecked == true,
+                Type = cmbType.SelectedIndex == 1 ? "http" : "socks5",
+                Host = txtHost.Text.Trim(),
+                Port = portVal,
+                Username = txtUser.Text.Trim(),
+                Password = txtPass.Password
+            };
+        }
+
+        var btnRow = new Grid();
+        btnRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        btnRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(8) });
+        btnRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        var btnTest = new Button
+        {
+            Content = "🔍 تست اتصال",
+            Style = (Style)FindResource("ActionButtonStyle"),
+            Height = 38
+        };
+        btnTest.Click += async (_, _) =>
+        {
+            var draft = BuildDraft();
+            draft.Enabled = true;
+            btnTest.IsEnabled = false;
+            txtStatus.Foreground = (Brush)FindResource("AccentSky");
+            txtStatus.Text = "در حال تست اتصال به پراکسی...";
+            var (ok, msg) = await ProxyManager.TestProxyAsync(draft);
+            txtStatus.Foreground = ok ? Brushes.LimeGreen : (Brush)FindResource("LiveRed");
+            txtStatus.Text = (ok ? "✓ " : "✕ ") + msg;
+            btnTest.IsEnabled = true;
+        };
+        Grid.SetColumn(btnTest, 0);
+        btnRow.Children.Add(btnTest);
+
+        var btnSave = new Button
+        {
+            Content = "💾 ذخیره و اعمال",
+            Style = (Style)FindResource("PrimaryPlayButtonStyle"),
+            Height = 38
+        };
+        btnSave.Click += (_, _) =>
+        {
+            var draft = BuildDraft();
+            if (draft.Enabled && !draft.IsValid)
+            {
+                txtStatus.Foreground = (Brush)FindResource("LiveRed");
+                txtStatus.Text = "✕ لطفاً آدرس سرور و پورت معتبر (۱ تا ۶۵۵۳۵) وارد کنید.";
+                return;
+            }
+            ProxyManager.SaveAndApply(draft);
+            MpvPlayer.SetProxy(ProxyManager.EffectiveMpvProxyUrl);
+            UpdateProxyButtonUi();
+            if (_currentChannel != null && !_isStopped)
+                PlayChannel(_currentChannel);
+            win.Close();
+        };
+        Grid.SetColumn(btnSave, 2);
+        btnRow.Children.Add(btnSave);
+        root.Children.Add(btnRow);
+
+        var btnCancel = new Button
+        {
+            Content = "بستن",
+            Style = (Style)FindResource("ActionButtonStyle"),
+            Height = 34,
+            Margin = new Thickness(0, 8, 0, 0)
+        };
+        btnCancel.Click += (_, _) => win.Close();
+        root.Children.Add(btnCancel);
+
+        win.Content = root;
+        win.ShowDialog();
     }
 }
