@@ -34,6 +34,7 @@ public sealed class MpvPlayerHost : HwndHost
     public event Action<bool>? PausedChanged;
     public event Action<string>? PlaybackError;
     public event Action<string>? EngineInitFailed;
+    public event Action<int>? MouseWheelScrolled;
 
     #region Win32 & libmpv-2.dll P/Invoke
 
@@ -96,6 +97,22 @@ public sealed class MpvPlayerHost : HwndHost
         if (hwnd.Handle != IntPtr.Zero)
             DestroyWindow(hwnd.Handle);
         _hwnd = IntPtr.Zero;
+    }
+
+    protected override IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        const int WM_MOUSEWHEEL = 0x020A;
+        if (msg == WM_MOUSEWHEEL)
+        {
+            int delta = (short)((wParam.ToInt64() >> 16) & 0xFFFF);
+            if (delta != 0)
+            {
+                MouseWheelScrolled?.Invoke(delta);
+                handled = true;
+                return IntPtr.Zero;
+            }
+        }
+        return base.WndProc(hwnd, msg, wParam, lParam, ref handled);
     }
 
     private void InitializeMpv()

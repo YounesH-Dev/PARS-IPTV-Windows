@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using ParsIptvWin.Models;
@@ -87,6 +88,13 @@ public partial class MainWindow : Window
         SizeChanged += (_, _) => UpdateCenterRotateOverlay();
         StateChanged += (_, _) => UpdateCenterRotateOverlay();
         Closed += (_, _) => { try { _centerRotateOverlay?.Close(); } catch { } };
+        PreviewMouseWheel += MainWindow_PreviewMouseWheel;
+        MpvPlayer.MouseWheelScrolled += delta => Dispatcher.BeginInvoke(new Action(() => AdjustVolumeByWheel(delta)));
+        SourceInitialized += (_, _) =>
+        {
+            if (PresentationSource.FromVisual(this) is HwndSource hs)
+                hs.AddHook(MainWindowHwndHook);
+        };
         Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
     }
@@ -613,6 +621,66 @@ public partial class MainWindow : Window
         TxtVolPercent.Text = $"{M3uParser.ToPersianDigits(vol.ToString())}٪";
     }
 
+    private DateTime _lastWheelUtc = DateTime.MinValue;
+
+    private void AdjustVolumeByWheel(int wheelDelta)
+    {
+        if (_currentChannel == null || wheelDelta == 0) return;
+        // Deduplicate if both HwndSource hook and PreviewMouseWheel fire for the same tick
+        var now = DateTime.UtcNow;
+        if ((now - _lastWheelUtc).TotalMilliseconds < 25) return;
+        _lastWheelUtc = now;
+
+        int step = wheelDelta > 0 ? +5 : -5;
+        var vol = MpvPlayer.AdjustVolume(step);
+        SyncVolumeUi(vol);
+    }
+
+    private bool IsCursorOverPlayerStage()
+    {
+        if (!IsLoaded || !IsVisible) return false;
+        if (!GetCursorPos(out var pt)) return false;
+        try
+        {
+            if (_isFullscreen) return true;
+            var tl = MpvHostBox.PointToScreen(new Point(0, 0));
+            var br = MpvHostBox.PointToScreen(new Point(MpvHostBox.ActualWidth, MpvHostBox.ActualHeight));
+            if (pt.X >= tl.X && pt.X <= br.X && pt.Y >= tl.Y && pt.Y <= br.Y) return true;
+            if (SidePlayerDock.Visibility == Visibility.Visible)
+            {
+                var stl = SidePlayerDock.PointToScreen(new Point(0, 0));
+                var sbr = SidePlayerDock.PointToScreen(new Point(SidePlayerDock.ActualWidth, SidePlayerDock.ActualHeight));
+                if (pt.X >= stl.X && pt.X <= sbr.X && pt.Y >= stl.Y && pt.Y <= sbr.Y) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    private IntPtr MainWindowHwndHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
+    {
+        const int WM_MOUSEWHEEL = 0x020A;
+        if (msg == WM_MOUSEWHEEL && _currentChannel != null && IsCursorOverPlayerStage())
+        {
+            int delta = (short)((wParam.ToInt64() >> 16) & 0xFFFF);
+            if (delta != 0)
+            {
+                AdjustVolumeByWheel(delta);
+                handled = true;
+            }
+        }
+        return IntPtr.Zero;
+    }
+
+    private void MainWindow_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if (_currentChannel == null) return;
+        // Let sidebar channel list & category chips scroll normally when mouse is over SidebarPanel
+        if (!_isFullscreen && SidebarPanel.IsMouseOver) return;
+        AdjustVolumeByWheel(e.Delta);
+        e.Handled = true;
+    }
+
     private void BtnStop_Click(object sender, RoutedEventArgs e)
     {
         if (_currentChannel == null) return;
@@ -1003,19 +1071,33 @@ public partial class MainWindow : Window
             if (!GetCursorPos(out var pt)) return;
 
             var source = PresentationSource.FromVisual(this);
-            double dpiY = source?.CompositionTarget?.TransformToDevice.M22 ?? 1.0;
-            double dpiX = source?.CompositionTarget?.TransformToDevice.M11 ?? dpiY;
-            double screenBottomPx = (Top + ActualHeight) * dpiY;
-            double screenLeftPx = Left * dpiX;
-            double screenRightPx = (Left + ActualWidth) * dpiX;
+            if (source?.CompositionTarget == null) return;
+            double dpiX = source.CompositionTarget.TransformToDevice.M11;
+            double dpiY = source.CompositionTarget.TransformToDevice.M22;
+
+            Point winTopLeftPx;
+            Point winBottomRightPx;
+            try
+            {
+                winTopLeftPx = PointToScreen(new Point(0, 0));
+                winBottomRightPx = PointToScreen(new Point(ActualWidth, ActualHeight));
+            }
+            catch { return; }
+
             bool hudShowing = BottomDeck.Visibility == Visibility.Visible || SidePlayerDock.Visibility == Visibility.Visible;
-            double triggerBottomPx = hudShowing ? 150 * dpiY : 36 * dpiY;
-            double triggerSidePx = hudShowing ? 96 * dpiX : 28 * dpiX;
+            double bottomZonePx = hudShowing
+                ? Math.Max(BottomDeck.ActualHeight * dpiY + 12 * dpiY, 130 * dpiY)
+                : 26 * dpiY;
+            double leftZonePx = hudShowing
+                ? Math.Max(SidePlayerDock.ActualWidth * dpiX + 20 * dpiX, 86 * dpiX)
+                : 24 * dpiX;
 
-            bool nearBottom = pt.Y >= screenBottomPx - triggerBottomPx;
-            bool nearSide = pt.X <= screenLeftPx + triggerSidePx || pt.X >= screenRightPx - triggerSidePx;
+            bool insideWindow = pt.X >= winTopLeftPx.X && pt.X <= winBottomRightPx.X
+                             && pt.Y >= winTopLeftPx.Y && pt.Y <= winBottomRightPx.Y;
+            bool nearBottom = insideWindow && pt.Y >= winBottomRightPx.Y - bottomZonePx;
+            bool nearLeftDock = insideWindow && pt.X <= winTopLeftPx.X + leftZonePx;
 
-            if (nearBottom || nearSide)
+            if (nearBottom || nearLeftDock)
             {
                 _fsLastHoverUtc = DateTime.UtcNow;
                 if (BottomDeck.Visibility != Visibility.Visible)
@@ -1023,7 +1105,7 @@ public partial class MainWindow : Window
                 if (_currentChannel != null && SidePlayerDock.Visibility != Visibility.Visible)
                     SidePlayerDock.Visibility = Visibility.Visible;
             }
-            else if (hudShowing && (DateTime.UtcNow - _fsLastHoverUtc).TotalSeconds >= 2.2)
+            else if (hudShowing && (DateTime.UtcNow - _fsLastHoverUtc).TotalSeconds >= 1.8)
             {
                 BottomDeck.Visibility = Visibility.Collapsed;
                 SidePlayerDock.Visibility = Visibility.Collapsed;
