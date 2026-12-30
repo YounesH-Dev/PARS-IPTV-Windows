@@ -108,8 +108,7 @@ public sealed class MpvPlayerHost : HwndHost
             var dllPath = Path.Combine(baseDir, "libmpv-2.dll");
             if (!File.Exists(dllPath))
             {
-                EngineInitFailed?.Invoke($"فایل موتور پخش libmpv-2.dll در مسیر برنامه یافت نشد:
-{dllPath}");
+                EngineInitFailed?.Invoke($"فایل موتور پخش libmpv-2.dll در مسیر برنامه یافت نشد:\n{dllPath}");
                 return;
             }
 
@@ -154,8 +153,7 @@ public sealed class MpvPlayerHost : HwndHost
         }
         catch (Exception ex)
         {
-            EngineInitFailed?.Invoke($"خطا در راه‌اندازی موتور پخش MPV:
-{ex.Message}");
+            EngineInitFailed?.Invoke($"خطا در راه‌اندازی موتور پخش MPV:\n{ex.Message}");
         }
     }
 
@@ -377,7 +375,7 @@ public sealed class MpvPlayerHost : HwndHost
         }
     }
 
-    private static byte[] ToUtf8(string s) => Encoding.UTF8.GetBytes(s + " ");
+    private static byte[] ToUtf8(string s) => Encoding.UTF8.GetBytes(s + "\0");
 
     public void ShutdownMpv()
     {
