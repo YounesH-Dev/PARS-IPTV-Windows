@@ -639,7 +639,7 @@ public partial class MainWindow : Window
         };
 
         var panel = new StackPanel { Margin = new Thickness(18) };
-        panel.Children.Add(new TextBlock { Text = title, Foreground = (Brush)FindResource("TextPrimary"), FontSize = 15, FontWeight = FontWeight.Bold });
+        panel.Children.Add(new TextBlock { Text = title, Foreground = (Brush)FindResource("TextPrimary"), FontSize = 15, FontWeight = FontWeights.Bold });
         panel.Children.Add(new TextBlock { Text = subtitle, Foreground = (Brush)FindResource("TextSecondary"), FontSize = 11, Margin = new Thickness(0, 4, 0, 12), TextWrapping = TextWrapping.Wrap });
 
         foreach (var opt in options)
