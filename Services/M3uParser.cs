@@ -21,6 +21,7 @@ public static class M3uParser
         var tvIndex = 1;
         var radioIndex = 1;
         var iribIndex = 1;
+        var iribRadioIndex = 1;
 
         foreach (var raw in lines)
         {
@@ -46,11 +47,13 @@ public static class M3uParser
 
                 var group = attrs.TryGetValue("group-title", out var g) && !string.IsNullOrEmpty(g) ? g : "سایر";
                 var mediaType = attrs.GetValueOrDefault("media-type", "");
-                var isRadio = mediaType.Equals("radio", StringComparison.OrdinalIgnoreCase)
+                var isIribRadio = mediaType.Equals("irib_radio", StringComparison.OrdinalIgnoreCase);
+                var isRadio = isIribRadio
+                    || mediaType.Equals("radio", StringComparison.OrdinalIgnoreCase)
                     || group.Equals("رادیو", StringComparison.OrdinalIgnoreCase);
-                var isIrib = !isRadio && mediaType.Equals("irib", StringComparison.OrdinalIgnoreCase);
+                var isIrib = isIribRadio || (!isRadio && mediaType.Equals("irib", StringComparison.OrdinalIgnoreCase));
 
-                var currentNum = isRadio ? radioIndex++ : (isIrib ? iribIndex++ : tvIndex++);
+                var currentNum = isIribRadio ? iribRadioIndex++ : (isRadio ? radioIndex++ : (isIrib ? iribIndex++ : tvIndex++));
 
                 var name = !string.IsNullOrEmpty(titleAfterComma)
                     ? titleAfterComma

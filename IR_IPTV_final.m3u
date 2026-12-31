@@ -434,3 +434,105 @@ https://live-aburayhan1107.telewebion.ir/ek/azarbayjangharbi/live/576p/index.m3u
 https://live-aburayhan1106.telewebion.ir/ek/taban/live/576p/index.m3u8
 #EXTINF:-1 tvg-id="ZagrosTV.ir" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/ZagrosTV.ir.png" group-title="استانی" media-type="irib",شبکه زاگرس
 https://live-aburayhan1109.telewebion.ir/ek/zagros/live/576p/index.m3u8
+
+# --- IRIB Radio National (سراسری) ---
+#EXTINF:-1 tvg-id="IRIBRadioIran.ir" tvg-name="رادیو ایران" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ایران
+https://s1.cdn1.iranseda.ir/liveedge/radio-iran/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioJavan.ir" tvg-name="رادیو جوان" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو جوان
+https://s1.cdn1.iranseda.ir/liveedge/radio-javan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioPayam.ir" tvg-name="رادیو پیام" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو پیام
+https://s1.cdn1.iranseda.ir/liveedge/radio-payam/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioVarzesh.ir" tvg-name="رادیو ورزش" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ورزش
+https://s1.cdn1.iranseda.ir/liveedge/radio-varzesh/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioAva.ir" tvg-name="رادیو آوا" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو آوا
+https://s1.cdn1.iranseda.ir/liveedge/radio-avaa/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioNamayesh.ir" tvg-name="رادیو نمایش" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو نمایش
+https://s1.cdn1.iranseda.ir/liveedge/radio-namayesh/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioFarhang.ir" tvg-name="رادیو فرهنگ" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو فرهنگ
+https://s1.cdn1.iranseda.ir/liveedge/radio-farhang/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioEghtesad.ir" tvg-name="رادیو اقتصاد" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو اقتصاد
+https://s1.cdn1.iranseda.ir/liveedge/radio-eghtesad/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioGoftego.ir" tvg-name="رادیو گفتگو" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو گفتگو
+https://s1.cdn1.iranseda.ir/liveedge/radio-goftego/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioSaba.ir" tvg-name="رادیو صبا" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو صبا
+https://s1.cdn1.iranseda.ir/liveedge/radio-saba/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioTehran.ir" tvg-name="رادیو تهران" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو تهران
+https://s1.cdn1.iranseda.ir/liveedge/radio-tehran/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioMaaref.ir" tvg-name="رادیو معارف" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو معارف
+https://s1.cdn1.iranseda.ir/liveedge/radio-maaref/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioQuran.ir" tvg-name="رادیو قرآن" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو قرآن
+https://s1.cdn1.iranseda.ir/liveedge/radio-quran/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioSalamat.ir" tvg-name="رادیو سلامت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو سلامت
+https://s1.cdn1.iranseda.ir/liveedge/radio-salamat/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioZiarat.ir" tvg-name="رادیو زیارت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو زیارت
+https://s1.cdn1.iranseda.ir/liveedge/radio-ziarat/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioTelavat.ir" tvg-name="رادیو تلاوت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو تلاوت
+https://s1.cdn1.iranseda.ir/liveedge/radio-telavat/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioTartil.ir" tvg-name="رادیو ترتیل" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ترتیل
+https://s1.cdn1.iranseda.ir/liveedge/radio-tartil/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioEnglish.ir" tvg-name="رادیو انگلیسی (IRIB English)" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو انگلیسی (IRIB English)
+https://s1.cdn1.iranseda.ir/liveedge/radio-english/playlist.m3u8
+
+# --- IRIB Radio Provincial (استانی) ---
+#EXTINF:-1 tvg-id="IRIBRadioEsfahan.ir" tvg-name="رادیو اصفهان" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/IsfahanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو اصفهان
+https://s1.cdn1.iranseda.ir/liveedge/radio-esfahan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioFars.ir" tvg-name="رادیو فارس (شیراز)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/FarsTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو فارس (شیراز)
+https://s1.cdn1.iranseda.ir/liveedge/radio-fars/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKhorasanRazavi.ir" tvg-name="رادیو خراسان رضوی (مشهد)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhorasanRazaviTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو خراسان رضوی (مشهد)
+https://s1.cdn1.iranseda.ir/liveedge/radio-khorasanrazavi/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioAzarbayjanSharghi.ir" tvg-name="رادیو آذربایجان شرقی (تبریز)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SahandTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو آذربایجان شرقی (تبریز)
+https://s1.cdn1.iranseda.ir/liveedge/radio-azarbayjansharghi/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioAzarbayjanGharbi.ir" tvg-name="رادیو آذربایجان غربی (ارومیه)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/WestAzerbaijanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو آذربایجان غربی (ارومیه)
+https://s1.cdn1.iranseda.ir/liveedge/radio-azarbayjangharbi/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioGilan.ir" tvg-name="رادیو گیلان (رشت)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/BaranTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو گیلان (رشت)
+https://s1.cdn1.iranseda.ir/liveedge/radio-gilan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioMazandaran.ir" tvg-name="رادیو مازندران (ساری)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/TabarestanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو مازندران (ساری)
+https://s1.cdn1.iranseda.ir/liveedge/radio-mazandaran/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKhoozestan.ir" tvg-name="رادیو خوزستان (اهواز)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhozestanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو خوزستان (اهواز)
+https://s1.cdn1.iranseda.ir/liveedge/radio-khoozestan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKermanshah.ir" tvg-name="رادیو کرمانشاه" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/ZagrosTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو کرمانشاه
+https://s1.cdn1.iranseda.ir/liveedge/radio-kermanshah/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKerman.ir" tvg-name="رادیو کرمان" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KermanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو کرمان
+https://s1.cdn1.iranseda.ir/liveedge/radio-kerman/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioYazd.ir" tvg-name="رادیو یزد" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/YazdTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو یزد
+https://s1.cdn1.iranseda.ir/liveedge/radio-yazd/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioHamedan.ir" tvg-name="رادیو همدان" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/HamedanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو همدان
+https://s1.cdn1.iranseda.ir/liveedge/radio-hamedan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKordestan.ir" tvg-name="رادیو کردستان (سنندج)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KordestanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو کردستان (سنندج)
+https://s1.cdn1.iranseda.ir/liveedge/radio-kordestan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioLorestan.ir" tvg-name="رادیو لرستان (خرم‌آباد)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AflakTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو لرستان (خرم‌آباد)
+https://s1.cdn1.iranseda.ir/liveedge/radio-lorestan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioBushehr.ir" tvg-name="رادیو بوشهر" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/BoushehrTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو بوشهر
+https://s1.cdn1.iranseda.ir/liveedge/radio-bushehr/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioHormozgan.ir" tvg-name="رادیو هرمزگان (بندرعباس)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhalijeFarsTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو هرمزگان (بندرعباس)
+https://s1.cdn1.iranseda.ir/liveedge/radio-hormozgan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioQazvin.ir" tvg-name="رادیو قزوین" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/QazvinTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو قزوین
+https://s1.cdn1.iranseda.ir/liveedge/radio-qazvin/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioSemnan.ir" tvg-name="رادیو سمنان" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SemnanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو سمنان
+https://s1.cdn1.iranseda.ir/liveedge/radio-semnan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioZanjan.ir" tvg-name="رادیو زنجان" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/EshraghNetwork.ir.jpg" group-title="استانی" media-type="irib_radio",رادیو زنجان
+https://s1.cdn1.iranseda.ir/liveedge/radio-zanjan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioArdebil.ir" tvg-name="رادیو اردبیل" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SabalanTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو اردبیل
+https://s1.cdn1.iranseda.ir/liveedge/radio-ardebil/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioAlborz.ir" tvg-name="رادیو البرز (کرج)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AlborzTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو البرز (کرج)
+https://s1.cdn1.iranseda.ir/liveedge/radio-alborz/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioQom.ir" tvg-name="رادیو قم" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/NoorTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو قم
+https://s1.cdn1.iranseda.ir/liveedge/radio-qom/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioMarkazi.ir" tvg-name="رادیو مرکزی (اراک)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AftabTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو مرکزی (اراک)
+https://s1.cdn1.iranseda.ir/liveedge/radio-markazi/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioIlam.ir" tvg-name="رادیو ایلام" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/IlamTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو ایلام
+https://s1.cdn1.iranseda.ir/liveedge/radio-ilam/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioGolestan.ir" tvg-name="رادیو گلستان (گرگان)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/SabzTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو گلستان (گرگان)
+https://s1.cdn1.iranseda.ir/liveedge/radio-golestan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioSistan.ir" tvg-name="رادیو سیستان و بلوچستان (زاهدان)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/HamoonTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو سیستان و بلوچستان (زاهدان)
+https://s1.cdn1.iranseda.ir/liveedge/radio-sistan/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioChaharmahal.ir" tvg-name="رادیو چهارمحال و بختیاری" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/JahanbinTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو چهارمحال و بختیاری
+https://s1.cdn1.iranseda.ir/liveedge/radio-chaharmahal/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKohgiluyeh.ir" tvg-name="رادیو کهگیلویه و بویراحمد" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/DenaTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو کهگیلویه و بویراحمد
+https://s1.cdn1.iranseda.ir/liveedge/radio-kohgiluyeh/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKhorasanShomali.ir" tvg-name="رادیو خراسان شمالی (بجنورد)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/AtrakTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو خراسان شمالی (بجنورد)
+https://s1.cdn1.iranseda.ir/liveedge/radio-khorasanshomali/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKhorasanJonoobi.ir" tvg-name="رادیو خراسان جنوبی (بیرجند)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhavaranTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو خراسان جنوبی (بیرجند)
+https://s1.cdn1.iranseda.ir/liveedge/radio-khorasanjonoobi/playlist.m3u8
+#EXTINF:-1 tvg-id="IRIBRadioKish.ir" tvg-name="رادیو کیش" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KishTV.ir.png" group-title="استانی" media-type="irib_radio",رادیو کیش
+https://s1.cdn1.iranseda.ir/liveedge/radio-kish/playlist.m3u8

@@ -20,6 +20,7 @@ public partial class MainWindow : Window
     private List<Channel> _tvChannels = new();
     private List<Channel> _radioChannels = new();
     private List<Channel> _iribChannels = new();
+    private List<Channel> _iribRadioChannels = new();
     private List<Channel> _filteredChannels = new();
     private Channel? _currentChannel;
 
@@ -143,22 +144,27 @@ public partial class MainWindow : Window
 
         _allChannels = M3uParser.LoadChannels();
         _tvChannels = _allChannels.Where(c => !c.IsRadio && !c.IsIrib).ToList();
-        _radioChannels = _allChannels.Where(c => c.IsRadio).ToList();
-        _iribChannels = _allChannels.Where(c => c.IsIrib).ToList();
+        _radioChannels = _allChannels.Where(c => c.IsRadio && !c.IsIrib).ToList();
+        _iribChannels = _allChannels.Where(c => c.IsIrib && !c.IsRadio).ToList();
+        _iribRadioChannels = _allChannels.Where(c => c.IsIrib && c.IsRadio).ToList();
 
         var tvCountFa = M3uParser.ToPersianDigits(_tvChannels.Count.ToString());
         var radioCountFa = M3uParser.ToPersianDigits(_radioChannels.Count.ToString());
         var iribCountFa = M3uParser.ToPersianDigits(_iribChannels.Count.ToString());
+        var iribRadioCountFa = M3uParser.ToPersianDigits(_iribRadioChannels.Count.ToString());
         var tvCatCountFa = M3uParser.ToPersianDigits(_tvChannels.Select(c => c.Group).Distinct().Count().ToString());
         var radioCatCountFa = M3uParser.ToPersianDigits(_radioChannels.Select(c => c.Group).Distinct().Count().ToString());
         var iribCatCountFa = M3uParser.ToPersianDigits(_iribChannels.Select(c => c.Group).Distinct().Count().ToString());
+        var iribRadioCatCountFa = M3uParser.ToPersianDigits(_iribRadioChannels.Select(c => c.Group).Distinct().Count().ToString());
 
         TxtModeTvLabel.Text = $"تلویزیون ({tvCountFa})";
         TxtModeRadioLabel.Text = $"رادیو ({radioCountFa})";
-        TxtModeIribLabel.Text = $"IRIB ({iribCountFa})";
+        TxtModeIribLabel.Text = $"تلویزیون IRIB ({iribCountFa})";
+        TxtModeIribRadioLabel.Text = $"رادیو IRIB ({iribRadioCountFa})";
         TxtWelcomeTvSub.Text = $"{tvCountFa} شبکه در {tvCatCountFa} دسته موضوعی";
         TxtWelcomeRadioSub.Text = $"{radioCountFa} ایستگاه در {radioCatCountFa} دسته موضوعی";
         TxtWelcomeIribSub.Text = $"{iribCountFa} شبکه در {iribCatCountFa} دسته موضوعی";
+        TxtWelcomeIribRadioSub.Text = $"{iribRadioCountFa} ایستگاه در {iribRadioCatCountFa} دسته موضوعی";
 
         InitRadioBeatVisualizer();
         SelectMediaMode("tv");
@@ -190,11 +196,12 @@ public partial class MainWindow : Window
         MpvPlayer.ShutdownMpv();
     }
 
-    // --- Separate TV | Radio | IRIB Mode Switching ---
+    // --- Separate TV | Radio | IRIB TV | IRIB Radio Mode Switching ---
     private List<Channel> GetSectionPool(string section) => section switch
     {
         "radio" => _radioChannels,
         "irib" => _iribChannels,
+        "irib_radio" => _iribRadioChannels,
         _ => _tvChannels
     };
 
@@ -202,12 +209,14 @@ public partial class MainWindow : Window
     {
         "radio" => "همه رادیوها",
         "irib" => "همه شبکه‌های IRIB",
+        "irib_radio" => "همه رادیوهای IRIB",
         _ => "همه شبکه‌ها"
     };
 
     private void BtnModeTv_Click(object sender, RoutedEventArgs e) => SelectMediaMode("tv");
     private void BtnModeRadio_Click(object sender, RoutedEventArgs e) => SelectMediaMode("radio");
     private void BtnModeIrib_Click(object sender, RoutedEventArgs e) => SelectMediaMode("irib");
+    private void BtnModeIribRadio_Click(object sender, RoutedEventArgs e) => SelectMediaMode("irib_radio");
 
     private void BtnWelcomeTv_Click(object sender, RoutedEventArgs e)
     {
@@ -227,6 +236,12 @@ public partial class MainWindow : Window
         if (_filteredChannels.Count > 0) ChannelListBox.ScrollIntoView(_filteredChannels[0]);
     }
 
+    private void BtnWelcomeIribRadio_Click(object sender, RoutedEventArgs e)
+    {
+        SelectMediaMode("irib_radio");
+        if (_filteredChannels.Count > 0) ChannelListBox.ScrollIntoView(_filteredChannels[0]);
+    }
+
     private void SelectMediaMode(string section)
     {
         _activeSection = section;
@@ -235,6 +250,7 @@ public partial class MainWindow : Window
         {
             "radio" => "جستجوی ایستگاه رادیویی...",
             "irib" => "جستجوی شبکه IRIB...",
+            "irib_radio" => "جستجوی رادیو IRIB...",
             _ => "جستجوی شبکه تلویزیونی..."
         };
 
@@ -257,6 +273,7 @@ public partial class MainWindow : Window
         StyleModeBtn(BtnModeTv, _activeSection == "tv");
         StyleModeBtn(BtnModeRadio, _activeSection == "radio");
         StyleModeBtn(BtnModeIrib, _activeSection == "irib");
+        StyleModeBtn(BtnModeIribRadio, _activeSection == "irib_radio");
     }
 
     private void BuildCategoryButtons()
@@ -323,7 +340,7 @@ public partial class MainWindow : Window
         }).ToList();
 
         ChannelListBox.ItemsSource = _filteredChannels;
-        var unit = _activeSection == "radio" ? "رادیو" : "شبکه";
+        var unit = (_activeSection == "radio" || _activeSection == "irib_radio") ? "رادیو" : "شبکه";
         TxtChannelCount.Text = $"{M3uParser.ToPersianDigits(_filteredChannels.Count.ToString())} {unit}";
     }
 
@@ -434,7 +451,10 @@ public partial class MainWindow : Window
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
         MpvPlayer.PlayUrl(urlToPlay, audioSlaveUrl);
-        ApplyBoostPreset(_boostLevel);
+        // Preserve user's chosen volume across channel switches (only re-apply active EQ filter)
+        MpvPlayer.SetAudioFilter(BoostPresets[_boostLevel].AfFilter);
+        MpvPlayer.SetVolume(MpvPlayer.CurrentVolume);
+        SyncVolumeUi(MpvPlayer.CurrentVolume);
 
         if (overrideStreamUrl == null)
         {
@@ -699,34 +719,73 @@ public partial class MainWindow : Window
     {
         if (_currentChannel == null) return;
         var kind = _currentChannel.MediaSection;
-        var deepLink = $"parsiptv://channel/{kind}/{_currentChannel.Number}";
-        try { Clipboard.SetText(deepLink); } catch { }
+        var shareUrl = $"https://younesh-dev.github.io/PARS-IPTV/open/?s={kind}&n={_currentChannel.Number}";
+        try { Clipboard.SetText(shareUrl); } catch { }
         MessageBox.Show(
-            $"لینک اختصاصی پخش «{_currentChannel.Name}» فقط مخصوص اپلیکیشن PARS IPTV ساخته و در حافظه کپی شد:\n\n{deepLink}\n\nبا کلیک روی این لینک، شبکه مستقیماً داخل برنامه PARS IPTV باز می‌شود.",
-            "اشتراک‌گذاری لینک اختصاصی شبکه",
+            $"لینک مستقیم پخش «{_currentChannel.Name}» ساخته و در حافظه کپی شد:\n\n{shareUrl}\n\nاین لینک در تلگرام، واتساپ و پیامک کاملاً قابل کلیک است و شبکه را مستقیماً داخل PARS IPTV باز می‌کند.",
+            "اشتراک‌گذاری لینک مستقیم شبکه",
             MessageBoxButton.OK,
             MessageBoxImage.Information
         );
     }
+
+    public void HandleExternalDeepLink(string? rawUri)
+    {
+        try
+        {
+            if (WindowState == WindowState.Minimized)
+                WindowState = WindowState.Normal;
+            Activate();
+            Topmost = true;
+            Topmost = false;
+            Focus();
+        }
+        catch { }
+
+        if (!string.IsNullOrWhiteSpace(rawUri))
+            OpenDeepLink(rawUri);
+    }
+
+    private static string NormalizeSection(string? raw) => (raw ?? "").Trim().ToLowerInvariant() switch
+    {
+        "radio" => "radio",
+        "irib" => "irib",
+        "irib_radio" or "irib-radio" => "irib_radio",
+        _ => "tv"
+    };
 
     private void OpenDeepLink(string rawUri)
     {
         try
         {
             if (!Uri.TryCreate(rawUri.Trim(), UriKind.Absolute, out var uri)) return;
-            if (!uri.Scheme.Equals("parsiptv", StringComparison.OrdinalIgnoreCase)) return;
 
-            var parts = uri.AbsolutePath.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length < 2) return;
+            string? rawSection = null;
+            int num = -1;
 
-            var section = parts[0].ToLowerInvariant() switch
+            if (uri.Scheme.Equals("parsiptv", StringComparison.OrdinalIgnoreCase))
             {
-                "radio" => "radio",
-                "irib" => "irib",
-                _ => "tv"
-            };
-            if (!int.TryParse(parts[1], out int num)) return;
+                var parts = uri.AbsolutePath.Trim('/').Split('/', StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length >= 2 && int.TryParse(parts[1], out num))
+                    rawSection = parts[0];
+            }
+            else if (uri.Scheme.Equals("https", StringComparison.OrdinalIgnoreCase) || uri.Scheme.Equals("http", StringComparison.OrdinalIgnoreCase))
+            {
+                var query = uri.Query.TrimStart('?');
+                foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    var kv = pair.Split('=', 2);
+                    if (kv.Length != 2) continue;
+                    var k = Uri.UnescapeDataString(kv[0]).ToLowerInvariant();
+                    var v = Uri.UnescapeDataString(kv[1]);
+                    if (k is "s" or "section") rawSection = v;
+                    else if (k is "n" or "num" or "number") int.TryParse(v, out num);
+                }
+            }
 
+            if (string.IsNullOrWhiteSpace(rawSection) || num <= 0) return;
+
+            var section = NormalizeSection(rawSection);
             SelectMediaMode(section);
             var pool = GetSectionPool(section);
             var target = pool.FirstOrDefault(c => c.Number == num);
@@ -778,7 +837,7 @@ public partial class MainWindow : Window
         BtnBoost.Content = $"🔊 {p.ShortLabel}";
         BtnBoost.Foreground = (Brush)FindResource(_boostLevel == 0 ? "TextPrimary" : "BoostGreen");
         MpvPlayer.SetAudioBoost(p.Volume, p.AfFilter);
-        TxtVolPercent.Text = $"{M3uParser.ToPersianDigits(MpvPlayer.CurrentVolume.ToString())}٪";
+        SyncVolumeUi(MpvPlayer.CurrentVolume);
     }
 
     private void BtnBoost_Click(object sender, RoutedEventArgs e)
@@ -1386,7 +1445,7 @@ public partial class MainWindow : Window
                         Process.Start(new ProcessStartInfo(setupPath) { UseShellExecute = true });
                         Application.Current.Shutdown();
                     }
-                    catch (Exception ex)
+                    catch
                     {
                         statusTxt.Text = "خطا در دانلود نسخه جدید. لطفاً اتصال اینترنت را بررسی کنید.";
                         btnInstall.IsEnabled = true;

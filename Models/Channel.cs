@@ -16,8 +16,8 @@ public class Channel : INotifyPropertyChanged
     public bool IsIrib { get; set; }
     public string StreamUrl { get; set; } = "";
 
-    public string MediaSection => IsRadio ? "radio" : (IsIrib ? "irib" : "tv");
-    public string MediaKindLabel => IsRadio ? "رادیو" : (IsIrib ? "IRIB حکومت ملایان" : "تلویزیون");
+    public string MediaSection => (IsRadio && IsIrib) ? "irib_radio" : (IsRadio ? "radio" : (IsIrib ? "irib" : "tv"));
+    public string MediaKindLabel => (IsRadio && IsIrib) ? "رادیو IRIB حکومت ملایان" : (IsRadio ? "رادیو" : (IsIrib ? "IRIB حکومت ملایان" : "تلویزیون"));
 
     public string Initials
     {

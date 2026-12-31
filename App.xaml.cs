@@ -1,3 +1,6 @@
+using System.IO;
+using System.IO.Pipes;
+using System.Text;
 using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
@@ -7,12 +10,35 @@ namespace ParsIptvWin;
 
 public partial class App : Application
 {
+    private const string SingleInstanceMutexName = "PARS_IPTV_SINGLE_INSTANCE_V6";
+    private const string DeepLinkPipeName = "PARS_IPTV_DEEPLINK_PIPE";
+
+    private Mutex? _instanceMutex;
+    private CancellationTokenSource? _pipeCts;
+
+    private static bool IsSupportedDeepLink(string? arg)
+    {
+        if (string.IsNullOrWhiteSpace(arg)) return false;
+        return arg.StartsWith("parsiptv://", StringComparison.OrdinalIgnoreCase)
+            || arg.Contains("younesh-dev.github.io/PARS-IPTV/open", StringComparison.OrdinalIgnoreCase);
+    }
+
     private void Application_Startup(object sender, StartupEventArgs e)
     {
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
         RegisterCustomUriProtocol();
 
-        string? deepLink = e.Args.FirstOrDefault(a => a.StartsWith("parsiptv://", StringComparison.OrdinalIgnoreCase));
+        string? deepLink = e.Args.FirstOrDefault(IsSupportedDeepLink);
+
+        _instanceMutex = new Mutex(true, SingleInstanceMutexName, out bool isFirstInstance);
+        if (!isFirstInstance)
+        {
+            TryForwardDeepLinkToRunningInstance(deepLink ?? "ACTIVATE");
+            Shutdown();
+            return;
+        }
+
+        StartDeepLinkPipeServer();
 
         var saved = SettingsService.Load();
         ApplyThemeResources(saved.IsLightTheme);
@@ -33,6 +59,64 @@ public partial class App : Application
         MainWindow = mainWin;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         mainWin.Show();
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        try { _pipeCts?.Cancel(); } catch { }
+        try { _instanceMutex?.ReleaseMutex(); _instanceMutex?.Dispose(); } catch { }
+        base.OnExit(e);
+    }
+
+    private static void TryForwardDeepLinkToRunningInstance(string payload)
+    {
+        try
+        {
+            using var client = new NamedPipeClientStream(".", DeepLinkPipeName, PipeDirection.Out);
+            client.Connect(1500);
+            var bytes = Encoding.UTF8.GetBytes(payload);
+            client.Write(bytes, 0, bytes.Length);
+            client.Flush();
+        }
+        catch
+        {
+            // Running instance may be closing or busy
+        }
+    }
+
+    private void StartDeepLinkPipeServer()
+    {
+        _pipeCts = new CancellationTokenSource();
+        var ct = _pipeCts.Token;
+        Task.Run(async () =>
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                try
+                {
+                    using var server = new NamedPipeServerStream(DeepLinkPipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+                    await server.WaitForConnectionAsync(ct);
+                    using var reader = new StreamReader(server, Encoding.UTF8);
+                    var msg = (await reader.ReadToEndAsync(ct)).Trim();
+                    if (!string.IsNullOrWhiteSpace(msg))
+                    {
+                        Dispatcher.BeginInvoke(new Action(() =>
+                        {
+                            if (MainWindow is MainWindow mw)
+                                mw.HandleExternalDeepLink(msg == "ACTIVATE" ? null : msg);
+                        }));
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+                catch
+                {
+                    await Task.Delay(250, ct);
+                }
+            }
+        }, ct);
     }
 
     private static void RegisterCustomUriProtocol()

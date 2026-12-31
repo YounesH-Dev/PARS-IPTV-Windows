@@ -27,7 +27,7 @@ public sealed class MpvPlayerHost : HwndHost
     private Task? _eventTask;
     private bool _disposed;
 
-    public bool IsInitialized => _mpv != IntPtr.Zero;
+    public new bool IsInitialized => _mpv != IntPtr.Zero;
     public bool IsPaused { get; private set; }
 
     public event Action? PlaybackStarted;
@@ -217,7 +217,8 @@ public sealed class MpvPlayerHost : HwndHost
     public void PlayUrl(string url, string? audioSlaveUrl = null)
     {
         if (_mpv == IntPtr.Zero) return;
-        SetProperty("mute", "no");
+        SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
+        SetProperty("volume", CurrentVolume.ToString());
         SetProperty("pause", "no");
         IsPaused = false;
 
@@ -288,6 +289,12 @@ public sealed class MpvPlayerHost : HwndHost
         if (_mpv == IntPtr.Zero) return;
         SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
         SetProperty("volume", CurrentVolume.ToString());
+        SetProperty("af", afFilter ?? "");
+    }
+
+    public void SetAudioFilter(string afFilter)
+    {
+        if (_mpv == IntPtr.Zero) return;
         SetProperty("af", afFilter ?? "");
     }
 
