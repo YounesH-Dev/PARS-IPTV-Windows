@@ -133,6 +133,8 @@ https://chinahls.persiana.live/hls/stream.m3u8
 https://hls.tapeshtv.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="ITN.us" tvg-name="آی‌تی‌ان (حمید شب‌خیز)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_nm4vFW_YRIQATpXHMQQMPMAK68EEXeodTVDppMR2gg4g=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",آی‌تی‌ان (حمید شب‌خیز)
 https://itnhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="OnTodayTV.us" tvg-name="تودی (فرزان دلجو)" tvg-logo="" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",تودی (فرزان دلجو)
+https://live.ontodaytv.com/hls/ontoday.m3u8
 #EXTINF:-1 tvg-id="OmideIran.us" tvg-name="امید ایران (نادر رفیعی)" tvg-logo="https://yt3.googleusercontent.com/ytc/AIdro_ljxMZVY_p-1aAMRsMqwB1qttrr_4z2hsHKeg3St-MaiQ=s88-c-k-c0x00ffffff-no-rj" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",امید ایران (نادر رفیعی)
 https://oitnhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="TinTV.us" tvg-name="تصویر ایران (TIN TV)" tvg-logo="https://i.imgur.com/hMqGs94.png" tvg-country="US" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",تصویر ایران (TIN TV)
@@ -147,6 +149,64 @@ https://familyhls.4utv.live/hls/stream.m3u8
 https://setarehhls.wns.live/hls/stream.m3u8
 #EXTINF:-1 tvg-id="YourTimeTV.ir" tvg-name="یور تایم تی‌وی" tvg-logo="https://yt3.ggpht.com/sBMgEqn2FTrnfmHuQx_UIGIqLVTHaYVlOvqW5zlJO5fQPz7JCtpytbUu0mJtIbDm_1PXWk0F=s88-c-k-c0x00ffffff-no-rj" tvg-country="IR" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",یور تایم تی‌وی
 https://live.yourtime.tv/hls/stream_ssd.m3u8
+
+# --- v5.0.0 New Verified TV Channels ---
+#EXTINF:-1 tvg-id="MojTV.ir" tvg-name="موج" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",موج
+https://mojhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="IranComedy.ir" tvg-name="ایران کمدی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",ایران کمدی
+https://irnamahls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="IranFilm.ir" tvg-name="ایران فیلم" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",ایران فیلم
+https://ifilmhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="DatisTV.ir" tvg-name="داتیس" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",داتیس
+https://dathls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="RaviTV.ir" tvg-name="راوی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",راوی
+https://hls.ravitv.com/hls/stream.m3u8
+#EXTINF:-1 tvg-id="DidanihaTV.ir" tvg-name="دیدنیها" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",دیدنیها
+https://932y493eljv8-hls-live.5centscdn.com/did/a5a78758611d40a8beef13f803dd816b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="EkranMovies.ir" tvg-name="اکران موویز" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",اکران موویز
+https://spf-onetv-9i4j.cfberry.workers.dev/?url=https://ca-rt.onetv.app/EkranMovies/index-0.m3u8
+#EXTINF:-1 tvg-id="DerakhtZendegi.ir" tvg-name="درخت زندگی (یهودیت)" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",درخت زندگی (یهودیت)
+https://derakhtzhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="IranJewishTV.ir" tvg-name="تلویزیون یهودیان ایران" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",تلویزیون یهودیان ایران
+https://corsply-v0s4.cfberry.workers.dev/?url=http://iran620.com:1935/live/IranJewishTv/playlist.m3u8
+#EXTINF:-1 tvg-id="ICNet1.ir" tvg-name="آی سی نت یک" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",آی سی نت یک
+https://icnet1hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ICNet2.ir" tvg-name="آی سی نت دو" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",آی سی نت دو
+https://icnet2hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ICNet3.ir" tvg-name="آی سی نت سه" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",آی سی نت سه
+https://ic3hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="Shabakeh7.ir" tvg-name="شبکه هفت" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",شبکه هفت
+https://sh7hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="NejatTV.ir" tvg-name="نجات" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",نجات
+https://hls.nejat.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="SAT7Pars.ir" tvg-name="سات سون پارس" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",سات سون پارس
+https://sat7phls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="TV316.ir" tvg-name="تلویزیون 3.16" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="تلویزیون‌های ادیان",تلویزیون 3.16
+https://316hls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="TMTV.ir" tvg-name="تی ام تیوی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",تی ام تیوی
+https://hls.tmtv.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="ParsIsraelTV.il" tvg-name="تلویزیون پارس اسرائیل" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",تلویزیون پارس اسرائیل
+https://live.pars-israel.com/tmp_hls/iptv/index.m3u8
+#EXTINF:-1 tvg-id="HambastegiTV.ir" tvg-name="همبستگی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",همبستگی
+https://livestream.5centscdn.com/HambastegiTV/7f3e29c26468b5b1036c2fbe536b5c7b.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="NovinTV.ir" tvg-name="تلویزیون نوین شاهنشاهی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون نوین شاهنشاهی
+https://stream.novin.live/hls/playlist.m3u8
+#EXTINF:-1 tvg-id="ShoraiTV.ir" tvg-name="دموکراسی شورایی (چریک‌های فدایی)" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",دموکراسی شورایی (چریک‌های فدایی)
+https://hlspackager.akamaized.net/live/DB/ALTERNATIVE_SHORAI_TV/HLS/ALTERNATIVE_SHORAI_TV.m3u8
+#EXTINF:-1 tvg-id="DidgahTV.ir" tvg-name="دیدگاه (کوروش عرفانی)" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",دیدگاه (کوروش عرفانی)
+https://media.streambrothers.com:1936/8276/8276/playlist.m3u8
+#EXTINF:-1 tvg-id="WomanLifeFreedomTV.ir" tvg-name="تلویزیون زن زندگی آزادی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",تلویزیون زن زندگی آزادی
+https://wmtvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="KanalJadid.ir" tvg-name="کانال جدید (حزب کمونیست کارگری)" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",کانال جدید (حزب کمونیست کارگری)
+https://kjhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="KomalaFarsi.ir" tvg-name="کومله فارسی" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="خبری و سیاسی",کومله فارسی
+https://komhls.wns.live/hls/stream.m3u8
+
+#EXTINF:-1 tvg-id="ArvanTV.ir" tvg-name="آروان" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="فیلم و سریال",آروان
+https://arvhls.wns.live/hls/stream.m3u8
+#EXTINF:-1 tvg-id="AyenehTV.us" tvg-name="آینه" tvg-logo="" tvg-language="Persian" media-type="tv" group-title="عمومی و سرگرمی",آینه
+https://spf-ayeneh.cfberry.workers.dev/?url=https://2nbyjjx7y53k-hls-live.5centscdn.com/cls040318/b0d2763968fd0bdd2dc0d44ba2abf9ce.sdp/playlist.m3u8
+
 #EXTINF:-1 tvg-id="RadioMojahed.ir" tvg-name="رادیو مجاهد" tvg-logo="https://images.radio.co/station_logos/s830691c74.20180919070332.png" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو مجاهد
 https://s2.radio.co/s830691c74/listen
 #EXTINF:-1 tvg-id="RadioHamrah.us" tvg-name="رادیو همراه (Radio Hamrah)" tvg-logo="https://www.parsatv.com/index_files/channels/radiohamrah.jpg" tvg-country="IR" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو همراه (Radio Hamrah)
@@ -220,6 +280,40 @@ https://stream.zenolive.com/845mwpfnhvduv
 # =====================================================================
 # بخش تلویزیون IRIB حکومت ملایان (۲۵ شبکه با لینک مستقیم بدون توکن)
 # =====================================================================
+
+# --- v5.0.0 New Verified Radio Stations ---
+#EXTINF:-1 tvg-id="RadioJavanan.ir" tvg-name="رادیو جوانان" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو جوانان
+https://radio.cfberry.workers.dev/?url=http://radiojavanan.icdndhcp.com:8000/;
+#EXTINF:-1 tvg-id="RadioBahai.ir" tvg-name="رادیو بهایی" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو بهایی
+https://wlgi.streamguys1.com/live
+#EXTINF:-1 tvg-id="RadioNeshat.au" tvg-name="رادیو نشاط" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="گفتگو و اجتماعی",رادیو نشاط
+https://neshat2019.radioca.st/stream
+#EXTINF:-1 tvg-id="RadioGLWiz.ir" tvg-name="رادیو جی ال ویز" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو جی ال ویز
+https://shoutcast.glwiz.com/radio.mp3
+#EXTINF:-1 tvg-id="RadioMahoor.ir" tvg-name="رادیو ماهور" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="نوستالژی و سنتی",رادیو ماهور
+https://shoutcast.glwiz.com/shaer.mp3
+#EXTINF:-1 tvg-id="RadioDonya.ir" tvg-name="رادیو دنیا" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو دنیا
+https://stream.zeno.fm/v5kxmagseg0uv
+#EXTINF:-1 tvg-id="RadioDoShot.ir" tvg-name="رادیو دو شات" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو دو شات
+https://radio.cfberry.workers.dev/?url=http://dstt.ir:8000/dsradio.mp3
+#EXTINF:-1 tvg-id="RadioSedayeEnjil.ir" tvg-name="رادیو صدای انجیل" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="فرهنگی، قصه و معنوی",رادیو صدای انجیل
+https://streams.radio.co/se842665e9/low
+#EXTINF:-1 tvg-id="RadioPMCSelect.ir" tvg-name="رادیو پی ام سی سلکت" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو پی ام سی سلکت
+https://s5.radio.co/sf0a1af54c/listen
+#EXTINF:-1 tvg-id="RadioNovin.ir" tvg-name="رادیو نوین شاهنشاهی" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو نوین شاهنشاهی
+https://radio.novin.live/live
+#EXTINF:-1 tvg-id="RadioPersianVIP.ir" tvg-name="رادیو پرژن وی آی پی" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو پرژن وی آی پی
+https://radio.persianvip.com:8888/;
+#EXTINF:-1 tvg-id="RFIPersian.fr" tvg-name="رادیو بین‌المللی فرانسه (RFI)" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو بین‌المللی فرانسه (RFI)
+https://rfipersan96k.ice.infomaniak.ch/rfipersan-96k.mp3
+
+#EXTINF:-1 tvg-id="RadioArina.ir" tvg-name="رادیو آرینا" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو آرینا
+https://s5.voscast.com:10205/stream
+#EXTINF:-1 tvg-id="RadioJibi.ir" tvg-name="رادیو جیبی" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="موسیقی پاپ و شاد",رادیو جیبی
+https://radiolivestream.net/listen/radio/radio.mp3
+#EXTINF:-1 tvg-id="RadioIranianIsrael.il" tvg-name="رادیو ایرانیان اسرائیل" tvg-logo="" tvg-language="Persian" media-type="radio" group-title="خبری و سیاسی",رادیو ایرانیان اسرائیل
+https://ams1.reliastream.com/proxy/avico00?mp=/live
+
 #EXTINF:-1 tvg-id="IRIB1.ir" tvg-name="شبکه یک سیما" tvg-logo="https://i.imgur.com/rad9Guw.png" media-type="irib" group-title="سراسری",شبکه یک سیما
 https://ncdn.telewebion.ir/tv1/live/playlist.m3u8
 #EXTINF:-1 tvg-id="IRIB2.ir" tvg-name="شبکه دو سیما" tvg-logo="https://i.imgur.com/FKiTd3O.png" media-type="irib" group-title="سراسری",شبکه دو سیما
