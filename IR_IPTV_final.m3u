@@ -436,41 +436,41 @@ https://live-aburayhan1106.telewebion.ir/ek/taban/live/576p/index.m3u8
 https://live-aburayhan1109.telewebion.ir/ek/zagros/live/576p/index.m3u8
 
 # --- IRIB Radio National (سراسری) ---
-#EXTINF:-1 tvg-id="IRIBRadioIran.ir" tvg-name="رادیو ایران" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ایران
+#EXTINF:-1 tvg-id="IRIBRadioIran.ir" tvg-name="رادیو ایران" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/c/cc/Radio_iran.png" group-title="سراسری" media-type="irib_radio",رادیو ایران
 https://s1.cdn1.iranseda.ir/liveedge/radio-iran/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioJavan.ir" tvg-name="رادیو جوان" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو جوان
+#EXTINF:-1 tvg-id="IRIBRadioJavan.ir" tvg-name="رادیو جوان" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/41/Radiojavan.png" group-title="سراسری" media-type="irib_radio",رادیو جوان
 https://s1.cdn1.iranseda.ir/liveedge/radio-javan/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioPayam.ir" tvg-name="رادیو پیام" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو پیام
+#EXTINF:-1 tvg-id="IRIBRadioPayam.ir" tvg-name="رادیو پیام" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9b/Radiopayam.png" group-title="سراسری" media-type="irib_radio",رادیو پیام
 https://s1.cdn1.iranseda.ir/liveedge/radio-payam/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioVarzesh.ir" tvg-name="رادیو ورزش" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ورزش
+#EXTINF:-1 tvg-id="IRIBRadioVarzesh.ir" tvg-name="رادیو ورزش" tvg-logo="https://logoyab.com/wp-content/uploads/2024/08/Radio-Varzesh-Logo.png" group-title="سراسری" media-type="irib_radio",رادیو ورزش
 https://s1.cdn1.iranseda.ir/liveedge/radio-varzesh/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioAva.ir" tvg-name="رادیو آوا" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو آوا
+#EXTINF:-1 tvg-id="IRIBRadioAva.ir" tvg-name="رادیو آوا" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/25/Radioava.png" group-title="سراسری" media-type="irib_radio",رادیو آوا
 https://s1.cdn1.iranseda.ir/liveedge/radio-avaa/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioNamayesh.ir" tvg-name="رادیو نمایش" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو نمایش
+#EXTINF:-1 tvg-id="IRIBRadioNamayesh.ir" tvg-name="رادیو نمایش" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/27/Radio_namayesh.png" group-title="سراسری" media-type="irib_radio",رادیو نمایش
 https://s1.cdn1.iranseda.ir/liveedge/radio-namayesh/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioFarhang.ir" tvg-name="رادیو فرهنگ" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو فرهنگ
+#EXTINF:-1 tvg-id="IRIBRadioFarhang.ir" tvg-name="رادیو فرهنگ" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/3/3c/Radiofarhang.png" group-title="سراسری" media-type="irib_radio",رادیو فرهنگ
 https://s1.cdn1.iranseda.ir/liveedge/radio-farhang/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioEghtesad.ir" tvg-name="رادیو اقتصاد" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو اقتصاد
+#EXTINF:-1 tvg-id="IRIBRadioEghtesad.ir" tvg-name="رادیو اقتصاد" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2f/Radioeghtesad.png" group-title="سراسری" media-type="irib_radio",رادیو اقتصاد
 https://s1.cdn1.iranseda.ir/liveedge/radio-eghtesad/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioGoftego.ir" tvg-name="رادیو گفتگو" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو گفتگو
+#EXTINF:-1 tvg-id="IRIBRadioGoftego.ir" tvg-name="رادیو گفتگو" tvg-logo="https://logoyab.com/wp-content/uploads/2024/08/Radio-Goftogoo-Logo.png" group-title="سراسری" media-type="irib_radio",رادیو گفتگو
 https://s1.cdn1.iranseda.ir/liveedge/radio-goftego/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioSaba.ir" tvg-name="رادیو صبا" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو صبا
+#EXTINF:-1 tvg-id="IRIBRadioSaba.ir" tvg-name="رادیو صبا" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/4/4c/Radiosaba.png" group-title="سراسری" media-type="irib_radio",رادیو صبا
 https://s1.cdn1.iranseda.ir/liveedge/radio-saba/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioTehran.ir" tvg-name="رادیو تهران" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو تهران
+#EXTINF:-1 tvg-id="IRIBRadioTehran.ir" tvg-name="رادیو تهران" tvg-logo="https://upload.wikimedia.org/wikipedia/fa/d/d9/Logoradiotehran.png" group-title="سراسری" media-type="irib_radio",رادیو تهران
 https://s1.cdn1.iranseda.ir/liveedge/radio-tehran/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioMaaref.ir" tvg-name="رادیو معارف" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو معارف
+#EXTINF:-1 tvg-id="IRIBRadioMaaref.ir" tvg-name="رادیو معارف" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/74/Radiomaaref.png" group-title="سراسری" media-type="irib_radio",رادیو معارف
 https://s1.cdn1.iranseda.ir/liveedge/radio-maaref/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioQuran.ir" tvg-name="رادیو قرآن" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو قرآن
+#EXTINF:-1 tvg-id="IRIBRadioQuran.ir" tvg-name="رادیو قرآن" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Radioquran1.png" group-title="سراسری" media-type="irib_radio",رادیو قرآن
 https://s1.cdn1.iranseda.ir/liveedge/radio-quran/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioSalamat.ir" tvg-name="رادیو سلامت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو سلامت
+#EXTINF:-1 tvg-id="IRIBRadioSalamat.ir" tvg-name="رادیو سلامت" tvg-logo="https://logoyab.com/wp-content/uploads/2024/08/Radio-Salamat-Logo.png" group-title="سراسری" media-type="irib_radio",رادیو سلامت
 https://s1.cdn1.iranseda.ir/liveedge/radio-salamat/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioZiarat.ir" tvg-name="رادیو زیارت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو زیارت
+#EXTINF:-1 tvg-id="IRIBRadioZiarat.ir" tvg-name="رادیو زیارت" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/KhorasanRazaviTV.ir.png" group-title="سراسری" media-type="irib_radio",رادیو زیارت
 https://s1.cdn1.iranseda.ir/liveedge/radio-ziarat/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioTelavat.ir" tvg-name="رادیو تلاوت" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو تلاوت
+#EXTINF:-1 tvg-id="IRIBRadioTelavat.ir" tvg-name="رادیو تلاوت" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Radioquran1.png" group-title="سراسری" media-type="irib_radio",رادیو تلاوت
 https://s1.cdn1.iranseda.ir/liveedge/radio-telavat/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioTartil.ir" tvg-name="رادیو ترتیل" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو ترتیل
+#EXTINF:-1 tvg-id="IRIBRadioTartil.ir" tvg-name="رادیو ترتیل" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/2/2b/Radioquran1.png" group-title="سراسری" media-type="irib_radio",رادیو ترتیل
 https://s1.cdn1.iranseda.ir/liveedge/radio-tartil/playlist.m3u8
-#EXTINF:-1 tvg-id="IRIBRadioEnglish.ir" tvg-name="رادیو انگلیسی (IRIB English)" tvg-logo="" group-title="سراسری" media-type="irib_radio",رادیو انگلیسی (IRIB English)
+#EXTINF:-1 tvg-id="IRIBRadioEnglish.ir" tvg-name="رادیو انگلیسی (IRIB English)" tvg-logo="https://raw.githubusercontent.com/shayanline/iptv-iran/main/assets/logos/PressTV.ir.png" group-title="سراسری" media-type="irib_radio",رادیو انگلیسی (IRIB English)
 https://s1.cdn1.iranseda.ir/liveedge/radio-english/playlist.m3u8
 
 # --- IRIB Radio Provincial (استانی) ---
