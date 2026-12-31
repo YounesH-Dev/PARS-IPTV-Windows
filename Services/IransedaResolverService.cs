@@ -48,7 +48,7 @@ public static class IransedaResolverService
         {
             if (string.IsNullOrWhiteSpace(u)) return;
             var clean = u.Trim().Replace("&amp;", "&");
-            if (!result.Contains(clean, StringComparer.OrdinalIgnoreCase))
+            if (!result.Any(x => x.Equals(clean, StringComparison.OrdinalIgnoreCase)))
                 result.Add(clean);
         }
 
@@ -112,13 +112,13 @@ public static class IransedaResolverService
             foreach (Match m in OgVideoRegex.Matches(html))
             {
                 var u = m.Groups[1].Value.Trim();
-                if (!found.Contains(u, StringComparison.OrdinalIgnoreCase))
+                if (!found.Any(x => x.Equals(u, StringComparison.OrdinalIgnoreCase)))
                     found.Add(u);
             }
             foreach (Match m in AnyM3u8Regex.Matches(html))
             {
                 var u = m.Value.Trim();
-                if (!found.Contains(u, StringComparison.OrdinalIgnoreCase))
+                if (!found.Any(x => x.Equals(u, StringComparison.OrdinalIgnoreCase)))
                     found.Add(u);
             }
         }
