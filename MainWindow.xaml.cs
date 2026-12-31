@@ -78,6 +78,9 @@ public partial class MainWindow : Window
 
     private readonly string? _initialDeepLink;
     private bool _isStopped;
+    private bool _suppressSelectionChanged;
+    private DispatcherTimer? _osdTimer;
+    private bool _isOsdVisible;
 
     public MainWindow() : this(new AuthSession("guest", "کاربر", false), null) { }
 
@@ -121,7 +124,17 @@ public partial class MainWindow : Window
                 TxtRadioLivePill.Text = "📻 پخش زنده رادیو";
             }
             if (_currentChannel != null)
+            {
                 TxtNowMeta.Text = $"{_currentChannel.MediaKindLabel} • {_currentChannel.Group} • در حال پخش (MPV)";
+                var startedChannel = _currentChannel;
+                UpdateReceiverQualityBadge(startedChannel);
+                _ = Task.Delay(650).ContinueWith(_ =>
+                    Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        if (_currentChannel == startedChannel)
+                            UpdateReceiverQualityBadge(startedChannel);
+                    })));
+            }
         });
 
         MpvPlayer.PausedChanged += paused => Dispatcher.Invoke(() =>
@@ -194,6 +207,7 @@ public partial class MainWindow : Window
     {
         try { _windowCts.Cancel(); } catch { }
         StopFullscreenHoverMonitor();
+        StopOsdTimer();
         StopRadioBeatVisualizer();
         if (_recorder.IsRecording) _recorder.Stop();
         MpvPlayer.ShutdownMpv();
@@ -366,8 +380,13 @@ public partial class MainWindow : Window
                     _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
                     {
                         ch.LogoImage = bmp;
-                        if (_currentChannel == ch && ch.IsRadio)
-                            ImgRadioStageLogo.Source = bmp;
+                        if (_currentChannel == ch)
+                        {
+                            if (ch.IsRadio)
+                                ImgRadioStageLogo.Source = bmp;
+                            if (_isOsdVisible)
+                                ImgOsdLogo.Source = bmp;
+                        }
                     }));
                 }
             }
@@ -416,6 +435,7 @@ public partial class MainWindow : Window
 
     private void ChannelListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (_suppressSelectionChanged) return;
         if (ChannelListBox.SelectedItem is Channel ch)
             PlayChannel(ch);
     }
@@ -466,7 +486,17 @@ public partial class MainWindow : Window
         BtnQuality.Content = qualityShortLabel != null ? $"🎞 کیفیت: {qualityShortLabel}" : "🎞 کیفیت: خودکار";
 
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
-        MpvPlayer.PlayUrl(urlToPlay, audioSlaveUrl);
+        var audioToPlay = audioSlaveUrl;
+        if (overrideStreamUrl == null &&
+            urlToPlay.Contains("simaytv.akamaized.net/", StringComparison.OrdinalIgnoreCase) &&
+            urlToPlay.EndsWith("/simayhls/index.m3u8", StringComparison.OrdinalIgnoreCase))
+        {
+            // Fast direct-variant bypass: skips FFmpeg's slow sequential scan of all 9 Akamai HLS v6 sub-playlists
+            var baseDir = urlToPlay[..(urlToPlay.LastIndexOf('/') + 1)];
+            urlToPlay = baseDir + "42/media.m3u8";
+            audioToPlay = baseDir + "37/media.m3u8";
+        }
+        MpvPlayer.PlayUrl(urlToPlay, audioToPlay);
         // Preserve user's chosen volume across channel switches (only re-apply active EQ filter)
         MpvPlayer.SetAudioFilter(BoostPresets[_boostLevel].AfFilter);
         MpvPlayer.SetVolume(MpvPlayer.CurrentVolume);
@@ -474,6 +504,7 @@ public partial class MainWindow : Window
 
         if (overrideStreamUrl == null)
         {
+            ShowReceiverInfoBar(channel);
             _ = LoadVariantsForCurrentChannelAsync(channel);
             _ = LoadEpgForCurrentChannelAsync(channel);
         }
@@ -517,6 +548,145 @@ public partial class MainWindow : Window
         TxtEpgNext.Text = next != null ? $"بعدی ({next.TimeRange}): {next.Title}" : "";
         TxtEpgNext.Visibility = next != null ? Visibility.Visible : Visibility.Collapsed;
         EpgBanner.Visibility = Visibility.Visible;
+        if (_isOsdVisible && now != null)
+        {
+            TxtOsdEpgNow.Text = $"اکنون ({now.TimeRange}): {now.Title}";
+            TxtOsdEpgNow.Visibility = Visibility.Visible;
+        }
+    }
+
+
+    // --- Satellite Receiver-Style Channel Info Banner (OSD) ---
+    private void ShowReceiverInfoBar(Channel channel)
+    {
+        _isOsdVisible = true;
+        TxtOsdNumber.Text = channel.NumberPersian;
+        TxtOsdName.Text = channel.Name;
+        TxtOsdCategory.Text = $"دسته‌بندی: {channel.Group}";
+        TxtOsdSection.Text = channel.MediaKindLabel;
+        TxtOsdLive.Text = channel.IsRadio ? "📻 رادیو زنده" : "● پخش زنده";
+        TxtOsdTime.Text = M3uParser.ToPersianDigits(DateTime.Now.ToString("HH:mm"));
+        ImgOsdLogo.Source = channel.LogoImage
+            ?? LogoLoaderService.CreateBrandedFallbackLogo(channel.Name, channel.Group, channel.IsRadio);
+
+        if (!string.IsNullOrWhiteSpace(channel.EpgNow))
+        {
+            TxtOsdEpgNow.Text = channel.EpgNow;
+            TxtOsdEpgNow.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            TxtOsdEpgNow.Text = "";
+            TxtOsdEpgNow.Visibility = Visibility.Collapsed;
+        }
+
+        if (channel.IsRadio)
+        {
+            TxtOsdQuality.Text = "RADIO";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(124, 58, 237));
+            TxtOsdCodec.Text = "AUDIO LIVE";
+            OsdCodecBadge.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            TxtOsdQuality.Text = "در حال تشخیص...";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(71, 85, 105));
+            TxtOsdCodec.Text = "در حال اتصال...";
+            OsdCodecBadge.Visibility = Visibility.Visible;
+        }
+
+        BottomDeck.Visibility = Visibility.Collapsed;
+        ReceiverInfoBar.Visibility = Visibility.Visible;
+
+        StopOsdTimer();
+        _osdTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4.5) };
+        _osdTimer.Tick += (_, _) => HideReceiverInfoBar(restoreControls: !_isFullscreen);
+        _osdTimer.Start();
+    }
+
+    private void UpdateReceiverQualityBadge(Channel channel)
+    {
+        if (channel.IsRadio)
+        {
+            TxtOsdQuality.Text = "RADIO";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(124, 58, 237));
+            var aCodec = MpvPlayer.GetPropertyString("audio-codec-name") ?? MpvPlayer.GetPropertyString("audio-codec");
+            TxtOsdCodec.Text = string.IsNullOrWhiteSpace(aCodec) ? "AUDIO LIVE" : aCodec.ToUpperInvariant();
+            return;
+        }
+
+        var wStr = MpvPlayer.GetPropertyString("width");
+        var hStr = MpvPlayer.GetPropertyString("height");
+        var vCodec = MpvPlayer.GetPropertyString("video-codec-name") ?? MpvPlayer.GetPropertyString("video-codec") ?? "";
+        int.TryParse(wStr, out var w);
+        int.TryParse(hStr, out var h);
+
+        if (h >= 2160)
+        {
+            TxtOsdQuality.Text = "4K UHD";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(147, 51, 234));
+        }
+        else if (h >= 1080)
+        {
+            TxtOsdQuality.Text = "FHD • 1080p";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(16, 185, 129));
+        }
+        else if (h >= 720)
+        {
+            TxtOsdQuality.Text = "HD • 720p";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(14, 165, 233));
+        }
+        else if (h > 0)
+        {
+            TxtOsdQuality.Text = $"SD • {h}p";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(217, 119, 6));
+        }
+        else
+        {
+            TxtOsdQuality.Text = "LIVE TV";
+            OsdQualityBadge.Background = new SolidColorBrush(Color.FromRgb(59, 130, 246));
+        }
+
+        var shortCodec = vCodec.Contains("h264", StringComparison.OrdinalIgnoreCase) || vCodec.Contains("avc", StringComparison.OrdinalIgnoreCase)
+            ? "H.264"
+            : vCodec.Contains("hevc", StringComparison.OrdinalIgnoreCase) || vCodec.Contains("h265", StringComparison.OrdinalIgnoreCase)
+                ? "H.265"
+                : vCodec.Length > 12 ? vCodec[..12].ToUpperInvariant() : vCodec.ToUpperInvariant();
+
+        if (w > 0 && h > 0)
+            TxtOsdCodec.Text = string.IsNullOrWhiteSpace(shortCodec) ? $"{w}×{h}" : $"{w}×{h} • {shortCodec}";
+        else if (!string.IsNullOrWhiteSpace(shortCodec))
+            TxtOsdCodec.Text = shortCodec;
+        else
+            TxtOsdCodec.Text = "HLS LIVE";
+    }
+
+    private void HideReceiverInfoBar(bool restoreControls = true)
+    {
+        StopOsdTimer();
+        _isOsdVisible = false;
+        ReceiverInfoBar.Visibility = Visibility.Collapsed;
+        if (restoreControls && !_isFullscreen)
+            BottomDeck.Visibility = Visibility.Visible;
+    }
+
+    private void StopOsdTimer()
+    {
+        if (_osdTimer != null)
+        {
+            _osdTimer.Stop();
+            _osdTimer = null;
+        }
+    }
+
+    private void BtnOsdShowControls_Click(object sender, RoutedEventArgs e)
+    {
+        StopOsdTimer();
+        _isOsdVisible = false;
+        ReceiverInfoBar.Visibility = Visibility.Collapsed;
+        BottomDeck.Visibility = Visibility.Visible;
+        if (_isFullscreen)
+            _fsLastHoverUtc = DateTime.UtcNow;
     }
 
     // --- Radio Animated Beat Visualizer (رقص بیت) ---
@@ -811,8 +981,10 @@ public partial class MainWindow : Window
             var target = pool.FirstOrDefault(c => c.Number == num);
             if (target != null)
             {
+                _suppressSelectionChanged = true;
                 ChannelListBox.SelectedItem = target;
                 ChannelListBox.ScrollIntoView(target);
+                _suppressSelectionChanged = false;
                 PlayChannel(target);
             }
         }
@@ -835,7 +1007,10 @@ public partial class MainWindow : Window
         if (pool.Count == 0) return;
         var idx = _currentChannel != null ? pool.IndexOf(_currentChannel) : 0;
         var prev = idx > 0 ? idx - 1 : pool.Count - 1;
+        _suppressSelectionChanged = true;
         ChannelListBox.SelectedItem = pool[prev];
+        ChannelListBox.ScrollIntoView(pool[prev]);
+        _suppressSelectionChanged = false;
         PlayChannel(pool[prev]);
     }
 
@@ -845,7 +1020,10 @@ public partial class MainWindow : Window
         if (pool.Count == 0) return;
         var idx = _currentChannel != null ? pool.IndexOf(_currentChannel) : -1;
         var next = (idx + 1) % pool.Count;
+        _suppressSelectionChanged = true;
         ChannelListBox.SelectedItem = pool[next];
+        ChannelListBox.ScrollIntoView(pool[next]);
+        _suppressSelectionChanged = false;
         PlayChannel(pool[next]);
     }
 
@@ -1108,6 +1286,7 @@ public partial class MainWindow : Window
             SidebarColumn.Width = new GridLength(0);
             SidebarPanel.Visibility = Visibility.Collapsed;
             TopBar.Visibility = Visibility.Collapsed;
+            HideReceiverInfoBar(restoreControls: false);
             BottomDeck.Visibility = Visibility.Collapsed;
             SidePlayerDock.Visibility = Visibility.Collapsed;
 
@@ -1128,6 +1307,7 @@ public partial class MainWindow : Window
             SidebarColumn.Width = new GridLength(350);
             SidebarPanel.Visibility = Visibility.Visible;
             TopBar.Visibility = Visibility.Visible;
+            HideReceiverInfoBar(restoreControls: false);
             BottomDeck.Visibility = Visibility.Visible;
             SidePlayerDock.Visibility = _currentChannel != null ? Visibility.Visible : Visibility.Collapsed;
 
@@ -1181,7 +1361,7 @@ public partial class MainWindow : Window
             if (nearBottom || nearLeftDock)
             {
                 _fsLastHoverUtc = DateTime.UtcNow;
-                if (BottomDeck.Visibility != Visibility.Visible)
+                if (!_isOsdVisible && BottomDeck.Visibility != Visibility.Visible)
                     BottomDeck.Visibility = Visibility.Visible;
                 if (_currentChannel != null && SidePlayerDock.Visibility != Visibility.Visible)
                     SidePlayerDock.Visibility = Visibility.Visible;

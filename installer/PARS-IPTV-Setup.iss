@@ -1,5 +1,5 @@
 #define MyAppName "PARS IPTV"
-#define MyAppVersion "6.0.3"
+#define MyAppVersion "6.0.4"
 #define MyAppPublisher "Parsi Media Tech"
 #define MyAppExeName "PARS-IPTV.exe"
 

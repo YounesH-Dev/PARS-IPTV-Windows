@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="clr-namespace:ParsIptvWin.Services"
-        Title="PARS IPTV — نسخه ویندوز ۶.۰ (موتور MPV)"
+        Title="PARS IPTV — نسخه ویندوز ۶.۰.۴ (موتور MPV)"
         Icon="Assets/app.ico"
         Width="1260"
         Height="760"
@@ -835,6 +835,163 @@
                     </Border>
                 </Grid>
             </Grid>
+
+            <!-- Satellite Receiver-Style Channel Info Banner (OSD) shown in place of BottomDeck on channel switch -->
+            <Border x:Name="ReceiverInfoBar"
+                    Grid.Row="2"
+                    Visibility="Collapsed"
+                    Background="{DynamicResource SurfaceCard}"
+                    BorderBrush="{DynamicResource AccentSky}"
+                    BorderThickness="0,2,0,0"
+                    Padding="14,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Right (RTL): Channel Number Badge + Channel Logo -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
+                        <Border Background="{DynamicResource AccentSky}"
+                                CornerRadius="10"
+                                MinWidth="54"
+                                Height="54"
+                                Padding="8,0"
+                                Margin="0,0,10,0">
+                            <TextBlock x:Name="TxtOsdNumber"
+                                       Text="۱"
+                                       FontFamily="{StaticResource FontHeading}"
+                                       Foreground="#07101E"
+                                       FontSize="22"
+                                       FontWeight="Bold"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <Border Width="58"
+                                Height="54"
+                                CornerRadius="10"
+                                Background="#F1F5F9"
+                                BorderBrush="{DynamicResource BorderSubtle}"
+                                BorderThickness="1"
+                                Padding="4">
+                            <Image x:Name="ImgOsdLogo"
+                                   Stretch="Uniform"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Center: Channel Name, Live Pill, Thematic Category & EPG Now -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtOsdName"
+                                       Text="نام شبکه"
+                                       FontFamily="{StaticResource FontHeading}"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       TextTrimming="CharacterEllipsis"
+                                       VerticalAlignment="Center" />
+                            <Border x:Name="OsdLivePill"
+                                    Background="{DynamicResource LiveRed}"
+                                    CornerRadius="8"
+                                    Padding="8,2"
+                                    Margin="10,0,0,0"
+                                    VerticalAlignment="Center">
+                                <TextBlock x:Name="TxtOsdLive"
+                                           Text="● پخش زنده"
+                                           FontFamily="{StaticResource FontHeading}"
+                                           Foreground="#FFFFFF"
+                                           FontSize="10.5"
+                                           FontWeight="Bold" />
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0" VerticalAlignment="Center">
+                            <Border Background="{DynamicResource SurfaceElevated}"
+                                    BorderBrush="{DynamicResource BorderSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Padding="9,3"
+                                    Margin="0,0,8,0">
+                                <TextBlock x:Name="TxtOsdCategory"
+                                           Text="دسته‌بندی: عمومی"
+                                           Foreground="{DynamicResource AccentSky}"
+                                           FontSize="11.5"
+                                           FontWeight="SemiBold" />
+                            </Border>
+                            <TextBlock x:Name="TxtOsdSection"
+                                       Text="تلویزیون ماهواره‌ای"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       FontSize="11.5"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <TextBlock x:Name="TxtOsdEpgNow"
+                                   Visibility="Collapsed"
+                                   Foreground="{DynamicResource TextSecondary}"
+                                   FontSize="11"
+                                   Margin="0,4,0,0"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <!-- Left (RTL): HD/FHD/SD/RADIO Quality Badge, Resolution/Codec, Clock & Quick Actions -->
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border x:Name="OsdQualityBadge"
+                                    Background="#475569"
+                                    CornerRadius="7"
+                                    Padding="10,4"
+                                    Margin="0,0,8,0">
+                                <TextBlock x:Name="TxtOsdQuality"
+                                           Text="در حال تشخیص..."
+                                           FontFamily="{StaticResource FontHeading}"
+                                           Foreground="#FFFFFF"
+                                           FontSize="12"
+                                           FontWeight="Bold" />
+                            </Border>
+                            <Border x:Name="OsdCodecBadge"
+                                    Background="{DynamicResource SurfaceElevated}"
+                                    BorderBrush="{DynamicResource BorderSubtle}"
+                                    BorderThickness="1"
+                                    CornerRadius="7"
+                                    Padding="8,4"
+                                    Margin="0,0,10,0">
+                                <TextBlock x:Name="TxtOsdCodec"
+                                           Text="MPV"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           FontSize="11"
+                                           FlowDirection="LeftToRight" />
+                            </Border>
+                            <TextBlock x:Name="TxtOsdTime"
+                                       Text="۰۰:۰۰"
+                                       FontFamily="{StaticResource FontHeading}"
+                                       Foreground="{DynamicResource TextPrimary}"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,7,0,0">
+                            <Button Content="⏮ قبلی"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Padding="8,4"
+                                    FontSize="11"
+                                    Click="BtnPrev_Click" />
+                            <Button Content="بعدی ⏭"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Padding="8,4"
+                                    FontSize="11"
+                                    Click="BtnNext_Click" />
+                            <Button Content="🎛 نوار کنترل"
+                                    Style="{StaticResource ActionButtonStyle}"
+                                    Padding="9,4"
+                                    FontSize="11"
+                                    Click="BtnOsdShowControls_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
 
             <!-- Bottom Disciplined Control Deck -->
             <Border x:Name="BottomDeck"
