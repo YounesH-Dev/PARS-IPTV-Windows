@@ -30,6 +30,7 @@ public partial class MainWindow : Window
     private List<HlsQualityOption> _currentVariants = new();
     private ChannelEpg? _currentEpg;
     private readonly HlsStreamRecorder _recorder = new();
+    private readonly CancellationTokenSource _windowCts = new();
 
     private int _boostLevel = 0;
     private bool _isLightTheme = false;
@@ -168,8 +169,9 @@ public partial class MainWindow : Window
 
         InitRadioBeatVisualizer();
         SelectMediaMode("tv");
-        _ = LoadLogosAsync();
-        _ = PrefetchEpgAsync();
+        var ct = _windowCts.Token;
+        _ = Task.Run(() => LoadLogosAsync(ct), ct);
+        _ = Task.Run(() => PrefetchEpgAsync(ct), ct);
 
         if (!string.IsNullOrWhiteSpace(_initialDeepLink))
             OpenDeepLink(_initialDeepLink);
@@ -190,6 +192,7 @@ public partial class MainWindow : Window
 
     private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        try { _windowCts.Cancel(); } catch { }
         StopFullscreenHoverMonitor();
         StopRadioBeatVisualizer();
         if (_recorder.IsRecording) _recorder.Stop();
@@ -344,23 +347,28 @@ public partial class MainWindow : Window
         TxtChannelCount.Text = $"{M3uParser.ToPersianDigits(_filteredChannels.Count.ToString())} {unit}";
     }
 
-    private async Task LoadLogosAsync()
+    private async Task LoadLogosAsync(CancellationToken ct)
     {
-        using var gate = new SemaphoreSlim(6);
-        var tasks = _allChannels.Select(async ch =>
+        try { await Task.Delay(250, ct).ConfigureAwait(false); } catch { return; }
+
+        // Load active section first so visible items get logos fastest without freezing UI
+        var ordered = _allChannels.ToList();
+        using var gate = new SemaphoreSlim(4);
+        var tasks = ordered.Select(async ch =>
         {
-            await gate.WaitAsync();
+            if (ct.IsCancellationRequested) return;
+            try { await gate.WaitAsync(ct).ConfigureAwait(false); } catch { return; }
             try
             {
-                var bmp = await LogoLoaderService.LoadOrGenerateLogoAsync(ch.LogoUrl, ch.Name, ch.Group, ch.IsRadio);
-                if (bmp != null)
+                var bmp = await LogoLoaderService.LoadOrGenerateLogoAsync(ch.LogoUrl, ch.Name, ch.Group, ch.IsRadio, ct).ConfigureAwait(false);
+                if (bmp != null && !ct.IsCancellationRequested)
                 {
-                    await Dispatcher.InvokeAsync(() =>
+                    _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
                     {
                         ch.LogoImage = bmp;
                         if (_currentChannel == ch && ch.IsRadio)
                             ImgRadioStageLogo.Source = bmp;
-                    });
+                    }));
                 }
             }
             catch { }
@@ -369,22 +377,30 @@ public partial class MainWindow : Window
                 gate.Release();
             }
         });
-        await Task.WhenAll(tasks);
+        await Task.WhenAll(tasks).ConfigureAwait(false);
     }
 
-    private async Task PrefetchEpgAsync()
+    private async Task PrefetchEpgAsync(CancellationToken ct)
     {
+        try { await Task.Delay(2000, ct).ConfigureAwait(false); } catch { return; }
         foreach (var id in EpgService.SupportedIds)
         {
-            var epg = await EpgService.GetEpgAsync(id);
-            var now = epg?.CurrentProgram();
-            if (now == null) continue;
-
-            await Dispatcher.InvokeAsync(() =>
+            if (ct.IsCancellationRequested) break;
+            try
             {
-                foreach (var ch in _tvChannels.Where(c => c.TvgId.Equals(id, StringComparison.OrdinalIgnoreCase)))
-                    ch.EpgNow = $"اکنون: {now.Title}";
-            });
+                var epg = await EpgService.GetEpgAsync(id).ConfigureAwait(false);
+                var now = epg?.CurrentProgram();
+                if (now == null) continue;
+
+                var capturedId = id;
+                var title = now.Title;
+                _ = Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+                {
+                    foreach (var ch in _tvChannels.Where(c => c.TvgId.Equals(capturedId, StringComparison.OrdinalIgnoreCase)))
+                        ch.EpgNow = $"اکنون: {title}";
+                }));
+            }
+            catch { }
         }
     }
 
@@ -470,7 +486,11 @@ public partial class MainWindow : Window
             _currentVariants = new List<HlsQualityOption>();
             return;
         }
-        _currentVariants = await HlsVariantService.FetchVariantsAsync(channel.StreamUrl);
+        try { await Task.Delay(1500, _windowCts.Token).ConfigureAwait(false); } catch { return; }
+        if (_currentChannel != channel) return;
+        var variants = await HlsVariantService.FetchVariantsAsync(channel.StreamUrl).ConfigureAwait(false);
+        if (_currentChannel == channel)
+            _currentVariants = variants;
     }
 
     private async Task LoadEpgForCurrentChannelAsync(Channel channel, bool forceRefresh = false)

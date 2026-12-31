@@ -39,7 +39,7 @@ public static class LogoLoaderService
     {
         if (!string.IsNullOrWhiteSpace(url))
         {
-            var remote = await LoadLogoAsync(url, ct);
+            var remote = await LoadLogoAsync(url, ct).ConfigureAwait(false);
             if (remote != null) return remote;
         }
 
@@ -58,20 +58,20 @@ public static class LogoLoaderService
         {
             try
             {
-                var cachedBytes = await File.ReadAllBytesAsync(cachePath, ct);
+                var cachedBytes = await File.ReadAllBytesAsync(cachePath, ct).ConfigureAwait(false);
                 var bmp = BytesToWpfBitmap(cachedBytes);
                 if (bmp != null) return bmp;
             }
             catch { }
         }
 
-        byte[]? raw = await DownloadWithRetryAsync(url, ct);
+        byte[]? raw = await DownloadWithRetryAsync(url, ct).ConfigureAwait(false);
         if (raw == null || raw.Length < 16) return null;
 
         byte[]? pngBytes = DecodeToPngBytes(raw, url);
         if (pngBytes == null || pngBytes.Length == 0) return null;
 
-        try { await File.WriteAllBytesAsync(cachePath, pngBytes, ct); } catch { }
+        try { await File.WriteAllBytesAsync(cachePath, pngBytes, ct).ConfigureAwait(false); } catch { }
         return BytesToWpfBitmap(pngBytes);
     }
 
@@ -284,17 +284,20 @@ public static class LogoLoaderService
                 "PARS-IPTV/3.0 (Windows)"
             };
 
+        var http = ProxyManager.Current.IsValid ? HttpHelper.Client : LogoHttp;
         for (int attempt = 0; attempt < userAgents.Length; attempt++)
         {
             try
             {
+                using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                timeoutCts.CancelAfter(TimeSpan.FromSeconds(6));
                 using var req = new HttpRequestMessage(HttpMethod.Get, url);
                 req.Headers.TryAddWithoutValidation("User-Agent", userAgents[attempt]);
                 req.Headers.TryAddWithoutValidation("Accept", "image/webp,image/apng,image/svg+xml,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5");
-                using var resp = await LogoHttp.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, ct);
+                using var resp = await http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, timeoutCts.Token).ConfigureAwait(false);
                 if (resp.IsSuccessStatusCode)
                 {
-                    var data = await resp.Content.ReadAsByteArrayAsync(ct);
+                    var data = await resp.Content.ReadAsByteArrayAsync(timeoutCts.Token).ConfigureAwait(false);
                     if (data.Length >= 16) return data;
                 }
             }
@@ -302,7 +305,7 @@ public static class LogoLoaderService
 
             if (attempt + 1 < userAgents.Length)
             {
-                try { await Task.Delay(350, ct); } catch { break; }
+                try { await Task.Delay(200, ct).ConfigureAwait(false); } catch { break; }
             }
         }
         return null;

@@ -146,10 +146,14 @@ public sealed class MpvPlayerHost : HwndHost
             SetOption("osd-level", "0");
             SetOption("ytdl", "no");
             SetOption("cache", "yes");
-            SetOption("demuxer-max-bytes", "32MiB");
-            SetOption("demuxer-readahead-secs", "10");
-            SetOption("network-timeout", "15");
-            SetOption("hls-bitrate", "max");
+            SetOption("cache-secs", "4");
+            SetOption("demuxer-max-bytes", "24MiB");
+            SetOption("demuxer-readahead-secs", "5");
+            SetOption("demuxer-lavf-probesize", "524288");
+            SetOption("demuxer-lavf-analyzeduration", "1.2");
+            SetOption("demuxer-lavf-o", "http_persistent=1,http_multiple=1,live_start_index=-2,reconnect=1,reconnect_streamed=1,reconnect_delay_max=3");
+            SetOption("network-timeout", "12");
+            SetOption("hls-bitrate", "2200000");
             SetOption("volume-max", "200");
             SetOption("volume", "100");
             SetOption("alang", "fa,per,ar,en");
