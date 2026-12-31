@@ -222,6 +222,7 @@ public sealed class MpvPlayerHost : HwndHost
     {
         if (_mpv == IntPtr.Zero) return;
         SetProperty("vid", audioOnly ? "no" : "auto");
+        SetProperty("http-header-fields", url.Contains("iranseda.ir", StringComparison.OrdinalIgnoreCase) ? "Referer: https://radio.iranseda.ir/" : "");
         SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
         SetProperty("volume", CurrentVolume.ToString());
         SetProperty("pause", "no");
