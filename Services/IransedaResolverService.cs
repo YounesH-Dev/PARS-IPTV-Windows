@@ -10,7 +10,7 @@ public static class IransedaResolverService
     private static readonly ConcurrentDictionary<string, (DateTime ExpiresUtc, List<string> Urls)> Cache = new();
     private static readonly Regex OgVideoRegex1 = new(@"property=[""']og:video(?::url)?[""']\s+content=[""'](https?://[^""']+\.m3u8[^""']*)[""']", RegexOptions.IgnoreCase | RegexOptions.Compiled);
     private static readonly Regex OgVideoRegex2 = new(@"content=[""'](https?://[^""']+\.m3u8[^""']*)[""']\s+property=[""']og:video(?::url)?[""']", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-    private static readonly Regex AnyM3u8Regex = new(@"https?://[^""'\s<>\]+\.m3u8(?:\?[^""'\s<>\]*)?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    private static readonly Regex AnyM3u8Regex = new(@"https?://[^""'\s<>]+\.m3u8(?:\?[^""'\s<>]*)?", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     // Verified primary direct URLs for all 18 national IRIB radios (Telewebion CDN + PressTV English)
     private static readonly Dictionary<string, string[]> NationalDirectUrls = new(StringComparer.OrdinalIgnoreCase)

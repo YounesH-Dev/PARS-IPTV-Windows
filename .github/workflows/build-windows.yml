@@ -26,7 +26,7 @@ jobs:
         run: |
           [xml]$proj = Get-Content "PARS-IPTV.csproj"
           $v = $proj.Project.PropertyGroup.Version | Select-Object -First 1
-          if (-not $v) { $v = "6.0.6" }
+          if (-not $v) { $v = "6.0.7" }
           "version=$v" >> $env:GITHUB_OUTPUT
           "tag=v$v" >> $env:GITHUB_OUTPUT
 
@@ -55,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $headers = @{
-            "User-Agent" = "PARS-IPTV-Builder/6.0.6"
+            "User-Agent" = "PARS-IPTV-Builder/6.0.7"
             "Accept"     = "application/vnd.github+json"
           }
           if ($env:GH_TOKEN) {
@@ -76,7 +76,7 @@ jobs:
           }
           if (-not $asset) { throw "Could not find standard x86_64 mpv-dev archive in recent releases!" }
           Write-Host "Downloading $($asset.name)..."
-          $dlHeaders = @{ "User-Agent" = "PARS-IPTV-Builder/6.0.6" }
+          $dlHeaders = @{ "User-Agent" = "PARS-IPTV-Builder/6.0.7" }
           Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "mpv-dev.7z" -Headers $dlHeaders
           New-Item -ItemType Directory -Force -Path "mpv_extract" | Out-Null
           7z x "mpv-dev.7z" -o"mpv_extract" -y | Out-Null

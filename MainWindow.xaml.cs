@@ -540,7 +540,15 @@ public partial class MainWindow : Window
 
     private async Task ResolveAndPlayIransedaRadioAsync(Channel channel, long seq)
     {
-        var candidates = await Task.Run(() => IransedaResolverService.ResolveStreamCandidatesAsync(channel, _windowCts.Token)).ConfigureAwait(false);
+        List<string> candidates;
+        try
+        {
+            candidates = await Task.Run(() => IransedaResolverService.ResolveStreamCandidatesAsync(channel, _windowCts.Token)).ConfigureAwait(false);
+        }
+        catch
+        {
+            candidates = new List<string>();
+        }
         if (candidates.Count == 0) candidates.Add(channel.StreamUrl);
 
         _ = Dispatcher.BeginInvoke(new Action(() =>
