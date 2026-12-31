@@ -218,9 +218,10 @@ public sealed class MpvPlayerHost : HwndHost
         }
     }
 
-    public void PlayUrl(string url, string? audioSlaveUrl = null)
+    public void PlayUrl(string url, string? audioSlaveUrl = null, bool audioOnly = false)
     {
         if (_mpv == IntPtr.Zero) return;
+        SetProperty("vid", audioOnly ? "no" : "auto");
         SetProperty("mute", CurrentVolume == 0 ? "yes" : "no");
         SetProperty("volume", CurrentVolume.ToString());
         SetProperty("pause", "no");

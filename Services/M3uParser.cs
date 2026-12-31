@@ -71,7 +71,8 @@ public static class M3uParser
                     Group = group,
                     IsRadio = isRadio,
                     IsIrib = isIrib,
-                    StreamUrl = line
+                    StreamUrl = line,
+                    IransedaCh = attrs.GetValueOrDefault("iranseda-ch", "")
                 });
                 pendingExtInf = null;
             }

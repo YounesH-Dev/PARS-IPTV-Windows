@@ -81,6 +81,10 @@ public partial class MainWindow : Window
     private bool _suppressSelectionChanged;
     private DispatcherTimer? _osdTimer;
     private bool _isOsdVisible;
+    private int _osdDurationSeconds = 5; // 5, 10, -1 (pinned/always), 0 (manual only)
+    private List<string> _activeFallbackUrls = new();
+    private int _activeFallbackIndex = 0;
+    private long _playRequestSeq = 0;
 
     public MainWindow() : this(new AuthSession("guest", "کاربر", false), null) { }
 
@@ -153,6 +157,16 @@ public partial class MainWindow : Window
 
         MpvPlayer.PlaybackError += err => Dispatcher.Invoke(() =>
         {
+            if (_currentChannel != null && _activeFallbackIndex + 1 < _activeFallbackUrls.Count)
+            {
+                _activeFallbackIndex++;
+                var nextUrl = _activeFallbackUrls[_activeFallbackIndex];
+                TxtNowMeta.Text = $"{_currentChannel.MediaKindLabel} • {_currentChannel.Group} • تلاش با سرور جایگزین ({M3uParser.ToPersianDigits((_activeFallbackIndex + 1).ToString())})...";
+                MpvPlayer.PlayUrl(nextUrl, null, audioOnly: _currentChannel.IsRadio);
+                MpvPlayer.SetAudioFilter(BoostPresets[_boostLevel].AfFilter);
+                MpvPlayer.SetVolume(MpvPlayer.CurrentVolume);
+                return;
+            }
             TxtNowMeta.Text = err;
         });
 
@@ -485,6 +499,18 @@ public partial class MainWindow : Window
         TxtNowMeta.Text = $"{channel.MediaKindLabel} • {channel.Group} • در حال اتصال...";
         BtnQuality.Content = qualityShortLabel != null ? $"🎞 کیفیت: {qualityShortLabel}" : "🎞 کیفیت: خودکار";
 
+        _activeFallbackUrls.Clear();
+        _activeFallbackIndex = 0;
+        var seq = ++_playRequestSeq;
+
+        if (overrideStreamUrl == null && channel.IsRadio && channel.IsIrib && !string.IsNullOrWhiteSpace(channel.IransedaCh))
+        {
+            if (_osdDurationSeconds != 0)
+                ShowReceiverInfoBar(channel);
+            _ = ResolveAndPlayIransedaRadioAsync(channel, seq);
+            return;
+        }
+
         var urlToPlay = overrideStreamUrl ?? channel.StreamUrl;
         var audioToPlay = audioSlaveUrl;
         if (overrideStreamUrl == null &&
@@ -496,7 +522,7 @@ public partial class MainWindow : Window
             urlToPlay = baseDir + "42/media.m3u8";
             audioToPlay = baseDir + "37/media.m3u8";
         }
-        MpvPlayer.PlayUrl(urlToPlay, audioToPlay);
+        MpvPlayer.PlayUrl(urlToPlay, audioToPlay, audioOnly: channel.IsRadio);
         // Preserve user's chosen volume across channel switches (only re-apply active EQ filter)
         MpvPlayer.SetAudioFilter(BoostPresets[_boostLevel].AfFilter);
         MpvPlayer.SetVolume(MpvPlayer.CurrentVolume);
@@ -504,10 +530,29 @@ public partial class MainWindow : Window
 
         if (overrideStreamUrl == null)
         {
-            ShowReceiverInfoBar(channel);
+            if (_osdDurationSeconds != 0)
+                ShowReceiverInfoBar(channel);
             _ = LoadVariantsForCurrentChannelAsync(channel);
             _ = LoadEpgForCurrentChannelAsync(channel);
         }
+    }
+
+
+    private async Task ResolveAndPlayIransedaRadioAsync(Channel channel, long seq)
+    {
+        var candidates = await Task.Run(() => IransedaResolverService.ResolveStreamCandidatesAsync(channel, _windowCts.Token)).ConfigureAwait(false);
+        if (candidates.Count == 0) candidates.Add(channel.StreamUrl);
+
+        _ = Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (seq != _playRequestSeq || _currentChannel != channel) return;
+            _activeFallbackUrls = candidates;
+            _activeFallbackIndex = 0;
+            MpvPlayer.PlayUrl(candidates[0], null, audioOnly: true);
+            MpvPlayer.SetAudioFilter(BoostPresets[_boostLevel].AfFilter);
+            MpvPlayer.SetVolume(MpvPlayer.CurrentVolume);
+            SyncVolumeUi(MpvPlayer.CurrentVolume);
+        }));
     }
 
     private async Task LoadVariantsForCurrentChannelAsync(Channel channel)
@@ -599,9 +644,12 @@ public partial class MainWindow : Window
         ReceiverInfoBar.Visibility = Visibility.Visible;
 
         StopOsdTimer();
-        _osdTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4.5) };
-        _osdTimer.Tick += (_, _) => HideReceiverInfoBar(restoreControls: !_isFullscreen);
-        _osdTimer.Start();
+        if (_osdDurationSeconds > 0)
+        {
+            _osdTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(_osdDurationSeconds) };
+            _osdTimer.Tick += (_, _) => HideReceiverInfoBar(restoreControls: !_isFullscreen);
+            _osdTimer.Start();
+        }
     }
 
     private void UpdateReceiverQualityBadge(Channel channel)
@@ -688,6 +736,45 @@ public partial class MainWindow : Window
         if (_isFullscreen)
             _fsLastHoverUtc = DateTime.UtcNow;
     }
+
+    private void BtnInfoBarMenu_Click(object sender, RoutedEventArgs e)
+    {
+        var items = new List<(string Label, bool Selected, Action OnClick)>
+        {
+            ("📺 نمایش نوار اطلاعات شبکه همین حالا (کلید I)", _isOsdVisible, () =>
+            {
+                if (_currentChannel == null)
+                {
+                    MessageBox.Show("ابتدا یک شبکه یا رادیو را انتخاب کنید.", "نوار اطلاعات شبکه", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                ShowReceiverInfoBar(_currentChannel);
+                UpdateReceiverQualityBadge(_currentChannel);
+            }),
+            ("⏱ نمایش خودکار ۵ ثانیه هنگام تعویض کانال", _osdDurationSeconds == 5, () =>
+            {
+                _osdDurationSeconds = 5;
+                if (_currentChannel != null) { ShowReceiverInfoBar(_currentChannel); UpdateReceiverQualityBadge(_currentChannel); }
+            }),
+            ("⏱ نمایش خودکار ۱۰ ثانیه هنگام تعویض کانال", _osdDurationSeconds == 10, () =>
+            {
+                _osdDurationSeconds = 10;
+                if (_currentChannel != null) { ShowReceiverInfoBar(_currentChannel); UpdateReceiverQualityBadge(_currentChannel); }
+            }),
+            ("📌 نمایش ثابت (بدون مخفی شدن خودکار)", _osdDurationSeconds == -1, () =>
+            {
+                _osdDurationSeconds = -1;
+                if (_currentChannel != null) { ShowReceiverInfoBar(_currentChannel); UpdateReceiverQualityBadge(_currentChannel); }
+            }),
+            ("🚫 خاموش کردن نمایش خودکار (فقط با دکمه/کلید I)", _osdDurationSeconds == 0, () =>
+            {
+                _osdDurationSeconds = 0;
+                HideReceiverInfoBar(restoreControls: !_isFullscreen);
+            })
+        };
+        ShowButtonMenuDialog("منوی نوار اطلاعات رسیور (InfoBar)", "نحوه و مدت نمایش اطلاعات شبکه (لوگو، HD/SD و دسته‌بندی) را انتخاب کنید", items);
+    }
+
 
     // --- Radio Animated Beat Visualizer (رقص بیت) ---
     private void InitRadioBeatVisualizer()
@@ -1261,6 +1348,17 @@ public partial class MainWindow : Window
         else if (e.Key == Key.Space && !TxtSearch.IsKeyboardFocused)
         {
             BtnPlayPause_Click(this, new RoutedEventArgs());
+            e.Handled = true;
+        }
+        else if (e.Key == Key.I && !TxtSearch.IsKeyboardFocused && _currentChannel != null)
+        {
+            if (_isOsdVisible)
+                BtnOsdShowControls_Click(this, new RoutedEventArgs());
+            else
+            {
+                ShowReceiverInfoBar(_currentChannel);
+                UpdateReceiverQualityBadge(_currentChannel);
+            }
             e.Handled = true;
         }
         else if (e.Key == Key.Right && !TxtSearch.IsKeyboardFocused && _isFullscreen)
