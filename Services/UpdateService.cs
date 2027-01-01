@@ -23,16 +23,22 @@ public static class UpdateService
     private const string LatestApiUrl = $"https://api.github.com/repos/{RepoOwner}/{RepoName}/releases/latest";
     public const string ReleasesPageUrl = $"https://github.com/{RepoOwner}/{RepoName}/releases";
 
+    private static Version NormalizeVersion(Version v) =>
+        new(v.Major, v.Minor, Math.Max(0, v.Build), Math.Max(0, v.Revision));
+
+    private static string FormatVersion(Version v) =>
+        v.Revision > 0 ? $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}.{v.Revision}" : $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
+
     public static Version GetCurrentVersion()
     {
         var v = Assembly.GetExecutingAssembly().GetName().Version;
-        return v != null ? new Version(v.Major, v.Minor, Math.Max(0, v.Build)) : new Version(2, 2, 0);
+        return v != null ? NormalizeVersion(v) : new Version(6, 0, 9, 2);
     }
 
     public static async Task<UpdateCheckResult> CheckForUpdatesAsync(CancellationToken ct = default)
     {
         var current = GetCurrentVersion();
-        var currentStr = $"{current.Major}.{current.Minor}.{current.Build}";
+        var currentStr = FormatVersion(current);
 
         try
         {
@@ -58,9 +64,9 @@ public static class UpdateService
             var htmlUrl = root.TryGetProperty("html_url", out var urlEl) ? (urlEl.GetString() ?? ReleasesPageUrl) : ReleasesPageUrl;
 
             var cleanTag = tagName.TrimStart('v', 'V').Split('-')[0];
-            Version.TryParse(cleanTag, out var remoteVer);
-            remoteVer ??= current;
-            var latestStr = $"{remoteVer.Major}.{remoteVer.Minor}.{Math.Max(0, remoteVer.Build)}";
+            Version.TryParse(cleanTag, out var parsedRemote);
+            var remoteVer = parsedRemote != null ? NormalizeVersion(parsedRemote) : current;
+            var latestStr = FormatVersion(remoteVer);
 
             string? setupUrl = null;
             if (root.TryGetProperty("assets", out var assetsEl) && assetsEl.ValueKind == JsonValueKind.Array)

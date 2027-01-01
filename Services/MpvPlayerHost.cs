@@ -151,7 +151,8 @@ public sealed class MpvPlayerHost : HwndHost
             SetOption("demuxer-readahead-secs", "5");
             SetOption("demuxer-lavf-probesize", "524288");
             SetOption("demuxer-lavf-analyzeduration", "1.2");
-            SetOption("demuxer-lavf-o", "protocol_whitelist=file,http,https,tcp,tls,crypto,data,http_persistent=1,http_multiple=1,live_start_index=-2,reconnect=1,reconnect_streamed=1,reconnect_delay_max=3");
+            SetOption("demuxer-lavf-o", "protocol_whitelist=[file,http,https,tcp,tls,crypto,data,httpproxy],allowed_extensions=ALL,http_persistent=1,http_multiple=1,live_start_index=-2,reconnect=1,reconnect_streamed=1,reconnect_delay_max=3");
+            SetOption("stream-lavf-o", "protocol_whitelist=[file,http,https,tcp,tls,crypto,data,httpproxy]");
             SetOption("video-sync", "audio");
             SetOption("hr-seek", "yes");
             SetOption("network-timeout", "12");
