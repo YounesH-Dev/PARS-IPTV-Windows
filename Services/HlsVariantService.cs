@@ -1,3 +1,5 @@
+using System.IO;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace ParsIptvWin.Services;
@@ -81,5 +83,31 @@ public static class HlsVariantService
             .OrderByDescending(x => x.Height)
             .ThenByDescending(x => x.Bandwidth)
             .ToList();
+    }
+
+    private static int _syntheticSeq = 0;
+
+    /// <summary>
+    /// Creates a minimal local HLS v6 master playlist pairing a single video variant
+    /// with its separate audio rendition so FFmpeg/MPV opens ONE unified HLS demuxer
+    /// and synchronizes audio & video by exact PTS timestamps (zero A/V drift).
+    /// </summary>
+    public static string WriteSyntheticMasterPlaylist(string videoUrl, string audioUrl, int height = 0, long bandwidth = 0)
+    {
+        var slot = System.Threading.Interlocked.Increment(ref _syntheticSeq) & 1;
+        var tempPath = Path.Combine(Path.GetTempPath(), $"pars_iptv_hls_sync_{slot}.m3u8");
+        var bw = bandwidth > 0 ? bandwidth : 2_500_000;
+        var resPart = height > 0 ? $",RESOLUTION={(int)Math.Round(height * 16.0 / 9.0)}x{height}" : "";
+
+        var sb = new StringBuilder();
+        sb.Append("#EXTM3U\n");
+        sb.Append("#EXT-X-VERSION:6\n");
+        sb.Append("#EXT-X-INDEPENDENT-SEGMENTS\n");
+        sb.Append($"#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"aud\",NAME=\"Audio\",DEFAULT=YES,AUTOSELECT=YES,URI=\"{audioUrl}\"\n");
+        sb.Append($"#EXT-X-STREAM-INF:BANDWIDTH={bw}{resPart},AUDIO=\"aud\"\n");
+        sb.Append(videoUrl).Append('\n');
+
+        File.WriteAllText(tempPath, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        return tempPath;
     }
 }

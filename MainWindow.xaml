@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:svc="clr-namespace:ParsIptvWin.Services"
-        Title="PARS IPTV — نسخه ویندوز ۶.۰.۸ (موتور MPV)"
+        Title="PARS IPTV — نسخه ویندوز ۶.۰.۹ (موتور MPV)"
         Icon="Assets/app.ico"
         Width="1260"
         Height="760"

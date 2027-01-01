@@ -151,7 +151,9 @@ public sealed class MpvPlayerHost : HwndHost
             SetOption("demuxer-readahead-secs", "5");
             SetOption("demuxer-lavf-probesize", "524288");
             SetOption("demuxer-lavf-analyzeduration", "1.2");
-            SetOption("demuxer-lavf-o", "http_persistent=1,http_multiple=1,live_start_index=-2,reconnect=1,reconnect_streamed=1,reconnect_delay_max=3");
+            SetOption("demuxer-lavf-o", "protocol_whitelist=file,http,https,tcp,tls,crypto,data,http_persistent=1,http_multiple=1,live_start_index=-2,reconnect=1,reconnect_streamed=1,reconnect_delay_max=3");
+            SetOption("video-sync", "audio");
+            SetOption("hr-seek", "yes");
             SetOption("network-timeout", "12");
             SetOption("hls-bitrate", "2200000");
             SetOption("volume-max", "200");
@@ -231,7 +233,23 @@ public sealed class MpvPlayerHost : HwndHost
         // Clear any previous external audio track
         RunCommand("audio-remove", "all");
 
-        if (!string.IsNullOrWhiteSpace(audioSlaveUrl))
+        var targetUrl = url;
+        if (!string.IsNullOrWhiteSpace(audioSlaveUrl) &&
+            url.Contains(".m3u8", StringComparison.OrdinalIgnoreCase) &&
+            audioSlaveUrl.Contains(".m3u8", StringComparison.OrdinalIgnoreCase))
+        {
+            // Unified single-demuxer synthetic master playlist: prevents A/V desync on demuxed HLS quality switches
+            try
+            {
+                targetUrl = HlsVariantService.WriteSyntheticMasterPlaylist(url, audioSlaveUrl);
+                SetProperty("audio-files", "");
+            }
+            catch
+            {
+                SetProperty("audio-files", audioSlaveUrl);
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(audioSlaveUrl))
         {
             SetProperty("audio-files", audioSlaveUrl);
         }
@@ -240,7 +258,7 @@ public sealed class MpvPlayerHost : HwndHost
             SetProperty("audio-files", "");
         }
 
-        RunCommand("loadfile", url, "replace");
+        RunCommand("loadfile", targetUrl, "replace");
     }
 
     public void StopPlayback()
